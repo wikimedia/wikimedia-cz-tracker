@@ -2795,6 +2795,70 @@ class CofinancingFromAccountImportTests(TestCase):
         self.assertEqual(1, report['marked_paid'], report)
         self.assertTrue(self._reload_income().paid)
 
+    def _sync(self, mock_get, message, account='2000145399', transaction_id='88002'):
+        """Sync one outgoing payment of 500 from the statement of the source account."""
+        mock_get.return_value = FioPaymentManagerTests._fio_response(
+            FioPaymentManagerTests._fio_transaction(
+                -500.0, message, account=account, bank='2010', transaction_id=transaction_id,
+            )
+        )
+        return FioPaymentManager().sync_transactions()
+
+    @patch('tracker.fio.requests.get')
+    def test_sync_matches_income_without_an_order_number(self, mock_get):
+        # An order expires after its due date, and an admin can pay by hand.
+        # The payment then has no order number of ours. The message, the
+        # amount and the target account must find the row.
+        report = self._sync(mock_get, f'Kofinancování ticketu #{self.ticket.id}_ko')
+
+        self.assertEqual(1, report['marked_paid'], report)
+        self.assertEqual([], report['errors'])
+        self.assertTrue(self._reload_income().paid)
+        self.assertEqual(self.income.id, ReconciledTransaction.objects.get(transaction_id='88002').expediture_id)
+
+    @patch('tracker.fio.requests.get')
+    def test_sync_needs_the_grant_account_as_the_target(self, mock_get):
+        report = self._sync(mock_get, f'Kofinancování ticketu #{self.ticket.id}_ko', account='123456789')
+
+        self.assertEqual(0, report['marked_paid'], report)
+        self.assertFalse(self._reload_income().paid)
+
+    @patch('tracker.fio.requests.get')
+    def test_sync_needs_the_message(self, mock_get):
+        report = self._sync(mock_get, 'Kofinancování ticketu #999999_ko')
+
+        self.assertEqual(0, report['marked_paid'], report)
+        self.assertFalse(self._reload_income().paid)
+
+    @patch('tracker.fio.requests.get')
+    def test_sync_pays_the_transfer_of_a_cofinancing_from_ticket(self, mock_get):
+        # With the accounting info, the transfer and its income row have the
+        # same reference. Only the transfer goes to the bank, thus only the
+        # transfer can match. mark_paid() then marks the income row too.
+        source = Ticket.objects.create(name='source', topic=self.topic)
+        income = self._income()
+        PaymentService.process_cofinancing_link(income, source, None, 500)
+        Expediture.objects.filter(id=income.id).update(accounting_info='3134k')
+        income.refresh_from_db()
+        transfer = income.linked_expenditure
+
+        manager = FioPaymentManager()
+        self.assertEqual(
+            manager.MATCH_NONE,
+            manager._match_strength(income, Decimal('500.00'), None, 'Kofinancování ticketu #3134k_ko', '2000145399/2010'),
+        )
+
+        report = self._sync(mock_get, 'Kofinancování ticketu #3134k_ko')
+
+        self.assertEqual([], report['errors'])
+        self.assertEqual(1, report['marked_paid'], report)
+        self.assertEqual(transfer.id, ReconciledTransaction.objects.get(transaction_id='88002').expediture_id)
+        income.refresh_from_db()
+        transfer.refresh_from_db()
+        self.assertTrue(transfer.paid)
+        self.assertTrue(income.paid)
+        self.assertFalse(self._reload_income().paid)
+
 
 class PopulateSourceAccountMigrationTests(TestCase):
     """Migration 0093 copies the source account from the description."""

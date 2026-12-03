@@ -206,6 +206,20 @@ class FioPaymentManager:
         account_part, bank_code = full_account.split('/', 1)
         return account_part, bank_code
 
+    @staticmethod
+    def _order_amount(expediture):
+        """
+        Give the amount of the bank order for an expenditure.
+
+        The income row of a co-financing keeps a negative amount, because its
+        ticket receives the money. The order and the bank statement give a
+        positive amount, thus use the absolute value for that row.
+        """
+        if expediture.payment_type == PaymentType.INCOME:
+            return abs(expediture.amount)
+
+        return expediture.amount
+
     def _get_payment_message(self, expediture):
         if expediture.payment_type == PaymentType.INTERNAL_TRANSFER:
             if not expediture.linked_expenditure:
@@ -244,10 +258,7 @@ class FioPaymentManager:
 
             ET.SubElement(transaction, "accountFrom").text = account_from
             ET.SubElement(transaction, "currency").text = account_currency
-            # The income row of a co-financing keeps a negative amount, because
-            # its ticket receives the money. The order must give a positive amount.
-            amount = abs(exp.amount) if exp.payment_type == PaymentType.INCOME else exp.amount
-            ET.SubElement(transaction, "amount").text = str(amount)
+            ET.SubElement(transaction, "amount").text = str(self._order_amount(exp))
 
             target_account = exp.get_target_account()
 
@@ -508,6 +519,13 @@ class FioPaymentManager:
         A larger value is stronger evidence. MATCH_NONE means the expenditure
         does not fit the transaction.
         """
+        if expediture.payment_type == PaymentType.INCOME and expediture.linked_expenditure_id:
+            # The internal transfer on the source ticket pays this co-financing.
+            # The transfer must match the payment, and mark_paid() then marks
+            # this row too. The two rows can have the same reference, thus this
+            # row must not compete with the transfer.
+            return self.MATCH_NONE
+
         try:
             expected_msg = self._get_payment_message(expediture)
         except ValueError:
@@ -518,7 +536,7 @@ class FioPaymentManager:
             return self.MATCH_NONE
 
         is_msg_match = self._message_matches(expected_msg, message)
-        is_amount_match = expediture.amount == abs_amount
+        is_amount_match = self._order_amount(expediture) == abs_amount
 
         if expediture.payment_type == PaymentType.CARD:
             return self.MATCH_MESSAGE if is_msg_match and is_amount_match else self.MATCH_NONE
@@ -652,6 +670,9 @@ class FioPaymentManager:
                     query = Q(paid=False)
 
                     match_q = Q(amount=abs_amount)
+                    # The income row of a co-financing from an account goes to
+                    # the bank, but it keeps a negative amount.
+                    match_q |= Q(payment_type=PaymentType.INCOME, linked_expenditure__isnull=True, amount=-abs_amount)
                     if id_instruction:
                         match_q |= Q(import_info__order_number=id_instruction or '')
 
