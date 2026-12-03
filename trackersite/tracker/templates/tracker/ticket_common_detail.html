@@ -60,14 +60,18 @@
 
 {% if ticket.expeditures.count > 0 %}
 <h2>{% trans "Expeditures" %}</h2>
-<table class="table table-striped table-hover">
+<table class="table table-striped table-hover expeditures-detail-table">
 <thead><tr><th>{% trans "Item" %}</th><th>{% trans "Amount" %}</th><th>{% trans "Accounting info" %}</th><th>{% trans "Paid?" %}</th><th>{% trans "Wage?" %}</th></tr></thead>
 <tbody>
 {% for item in ticket.expediture_set.all %}
 <tr {% if item.created %}title="{% trans "Created" %} {{item.created}}"{% endif %}>
 <td>
+{% if item.is_cofinancing %}
+{{ item.cofinancing_html }}
+{% with note=item.get_cofinancing_note %}{% if note %}<div class="cofinancing-note">{{ note|linebreaksbr }}</div>{% endif %}{% endwith %}
+{% else %}
 {{item.description}}
-{% if item.linked_expenditure %}<a href="{{ item.linked_expenditure.ticket.get_absolute_url }}">{% trans "Linked ticket" %} #{{ item.linked_expenditure.ticket_id }}</a>{% endif %}
+{% endif %}
 </td>
 <td class="money">{{item.amount|money}}</td>
 <td>{{item.accounting_info}}</td>

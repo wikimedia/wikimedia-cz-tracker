@@ -585,14 +585,15 @@ input#execution_date {
 	vertical-align: middle;
 }
 
-.expenditures-table .linked-ticket {
+.cofinancing-note {
 	margin-top: 5px;
 	font-size: 0.9em;
+	color: #6c757d;
 }
 
-.expenditures-table .linked-ticket a {
-	color: #0088cc;
-	font-weight: bold;
+/* A co-financing row can have a note below its description. Keep the other cells of the row in the middle. */
+.table.expeditures-detail-table td {
+	vertical-align: middle;
 }
 
 .expenditures-table .locked-icon {

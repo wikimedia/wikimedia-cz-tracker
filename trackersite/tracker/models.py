@@ -30,9 +30,9 @@ from django.utils import translation
 from django.utils.encoding import force_str
 from django.utils.formats import number_format
 from django.utils.functional import cached_property
-from django.utils.html import escape
+from django.utils.html import escape, format_html
 from django.utils.safestring import mark_safe
-from django.utils.text import format_lazy
+from django.utils.text import Truncator, format_lazy
 from django.utils.translation import gettext_lazy as _
 from django_comments.moderation import CommentModerator, moderator
 from django_comments.signals import comment_was_posted
@@ -1230,6 +1230,12 @@ class Expediture(Model):
     # grant account of that ticket, thus this field is empty then.
     source_account = models.CharField(_('Source account'), max_length=50, blank=True)
 
+    # Only the income row of a co-financing keeps the note. The internal
+    # transfer reads the note of its income row, thus both tickets show the
+    # same text. Use get_cofinancing_note() to read the note.
+    cofinancing_note = models.TextField(_('co-financing note'), blank=True,
+                                        help_text=_('Explain why the co-financing was made. The source ticket and the target ticket show this text.'))
+
     def is_locked_for_user(self):
         is_imported = self.import_info and self.import_info.imported_at and not self.import_info.error
         is_special_type = self.payment_type in ['income', 'internal_transfer']
@@ -1259,6 +1265,53 @@ class Expediture(Model):
 
     def is_cofinancing(self):
         return self.payment_type == 'internal_transfer' or self.payment_type == 'income'
+
+    def get_cofinancing_note(self):
+        """
+        Give the note of the co-financing that this row is a part of.
+
+        The income row keeps the note. The internal transfer gives the note of
+        its income row. Other rows give an empty string.
+        """
+        if self.payment_type == PaymentType.INCOME:
+            return self.cofinancing_note
+
+        if self.payment_type == PaymentType.INTERNAL_TRANSFER and self.linked_expenditure:
+            return self.linked_expenditure.cofinancing_note
+
+        return ''
+
+    # The link to the other ticket shows the start of its name. The title of
+    # the link shows the full name.
+    COFINANCING_TICKET_NAME_LENGTH = 60
+
+    def _linked_ticket_html(self):
+        ticket = self.linked_expenditure.ticket
+        return format_html(
+            '<a href="{}" title="{}">#{} {}</a>',
+            ticket.get_absolute_url(), ticket.name, ticket.id,
+            Truncator(ticket.name).chars(self.COFINANCING_TICKET_NAME_LENGTH),
+        )
+
+    def cofinancing_html(self):
+        """
+        Give the HTML that tells the source or the target of a co-financing.
+
+        The co-financing link writes a fixed English description. Thus make
+        the text from the linked row or from the source account. If this row
+        does not have this data, give its description.
+        """
+        if self.payment_type == PaymentType.INCOME:
+            if self.linked_expenditure:
+                return format_html(_('Co-financing from ticket {ticket}'), ticket=self._linked_ticket_html())
+
+            if self.source_account:
+                return format_html(_('Co-financing from account {account}'), account=self.source_account)
+
+        if self.payment_type == PaymentType.INTERNAL_TRANSFER and self.linked_expenditure:
+            return format_html(_('Co-financing for ticket {ticket}'), ticket=self._linked_ticket_html())
+
+        return escape(self.description)
 
     def mark_paid(self, paid=True):
         """

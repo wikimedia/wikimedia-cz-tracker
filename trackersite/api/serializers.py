@@ -191,7 +191,8 @@ class ExpeditureSerializer(serializers.HyperlinkedModelSerializer):
 
     class Meta:
         exclude = EXPEDITURE_EXCLUDE_FIELDS
-        read_only_fields = ('accounting_info', 'paid') + EXPEDITURE_AUTOMATION_FIELDS
+        # Only the admin writes the note of a co-financing.
+        read_only_fields = ('accounting_info', 'paid', 'cofinancing_note') + EXPEDITURE_AUTOMATION_FIELDS
         model = Expediture
 
 

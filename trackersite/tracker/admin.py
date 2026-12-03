@@ -178,6 +178,12 @@ class ExpeditureAdmin(admin.StackedInline):
 
 
 class CofinancingAdminForm(forms.ModelForm):
+    # A paid co-financing is an accounting record. An imported co-financing
+    # is an order at the bank. Thus the admin cannot change the source, the
+    # amount or the flags of such a co-financing. The admin can edit its note,
+    # because the note does not go to the bank.
+    PAYMENT_LOCKED_EDITABLE_FIELDS = ('cofinancing_note',)
+
     cofinance_filter_grant = forms.ModelChoiceField(queryset=models.Grant.objects.none(), required=False, label=_('Filter by Grant'))
     cofinance_source_ticket = forms.ModelChoiceField(queryset=models.Ticket.objects.all(), required=False, label=_('Source ticket'))
     cofinance_source_account = forms.ChoiceField(choices=[], required=False, label=_('Source account'))
@@ -187,10 +193,14 @@ class CofinancingAdminForm(forms.ModelForm):
 
     class Meta:
         model = models.Expediture
-        fields = ('cofinance_filter_grant', 'cofinance_source_ticket', 'cofinance_source_account', 'cofinance_amount', 'wage', 'accounting_info', 'cofinance_source_accounting_info')
+        fields = ('cofinance_filter_grant', 'cofinance_source_ticket', 'cofinance_source_account', 'cofinance_amount', 'wage', 'accounting_info', 'cofinance_source_accounting_info', 'cofinancing_note')
+        widgets = {
+            'cofinancing_note': forms.Textarea(attrs={'rows': 3}),
+        }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self.payment_locked = False
 
         available_accounts = FioPaymentManager.get_available_accounts()
         self.fields['cofinance_source_account'].choices = [('', '---------')] + [(acc, acc) for acc in available_accounts]
@@ -229,10 +239,12 @@ class CofinancingAdminForm(forms.ModelForm):
                 self.fields['cofinance_source_account'].initial = self.instance.source_account
 
             is_imported = self.instance.import_info and self.instance.import_info.imported_at and not self.instance.import_info.error
+            self.payment_locked = bool(self.instance.paid or is_imported)
 
-            if self.instance.paid or is_imported:
+            if self.payment_locked:
                 for field_name, field in self.fields.items():
-                    field.disabled = True
+                    if field_name not in self.PAYMENT_LOCKED_EDITABLE_FIELDS:
+                        field.disabled = True
 
         self.fields['cofinance_filter_grant'].queryset = models.Grant.objects.filter(grant_filter).distinct()
 
@@ -255,6 +267,15 @@ class CofinancingAdminForm(forms.ModelForm):
 
     def save(self, commit=True):
         expenditure = super().save(commit=False)
+
+        if self.payment_locked:
+            # The admin can change only the note. Do not send the co-financing
+            # to process_cofinancing_link(). That function writes the amount,
+            # the description and the internal transfer again.
+            if commit:
+                expenditure.save(update_fields=['cofinancing_note'])
+            return expenditure
+
         expenditure.payment_type = models.PaymentType.INCOME
 
         source_ticket = self.cleaned_data.get('cofinance_source_ticket')
@@ -284,6 +305,7 @@ class CofinancingAdmin(admin.StackedInline):
         (None, {
             'fields': (
                 ('cofinance_filter_grant', 'cofinance_source_ticket', 'cofinance_source_account', 'cofinance_amount', 'wage', 'accounting_info', 'cofinance_source_accounting_info', 'get_linked_ticket'),
+                ('cofinancing_note',),
             )
         }),
     )

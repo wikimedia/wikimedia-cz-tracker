@@ -3349,6 +3349,156 @@ class CofinancingWageTests(CofinancingPairTestCase):
                 self.assertFalse(row.wage)
 
 
+class CofinancingNoteTests(CofinancingPairTestCase):
+    """
+    The admin explains a co-financing in its note. The income row keeps the
+    note. The source ticket and the target ticket both show it, together with
+    a link to the other ticket.
+    """
+
+    def _cofinancing_from_account(self):
+        income = Expediture.objects.create(ticket=self.target, description='income', amount=0, payment_type=PaymentType.INCOME)
+        PaymentService.process_cofinancing_link(income, None, '2000145401/2010', 300)
+        income.refresh_from_db()
+        return income
+
+    def _ticket_link(self, ticket):
+        return '<a href="%s" title="%s">#%d %s</a>' % (ticket.get_absolute_url(), ticket.name, ticket.id, ticket.name)
+
+    def test_cofinancing_inline_saves_note_on_income_row(self):
+        formset = self._formset(CofinancingAdmin, self.target, [self._income_row('', cofinancing_note='Reason')])
+        self.assertFalse(formset.forms[0].fields['cofinancing_note'].disabled)
+        self.assertTrue(formset.is_valid(), formset.errors)
+        formset.save()
+
+        self.income.refresh_from_db()
+        self.transfer.refresh_from_db()
+        self.assertEqual('Reason', self.income.cofinancing_note)
+        self.assertEqual('', self.transfer.cofinancing_note)
+
+        # The transfer gives the note of its income row.
+        self.assertEqual('Reason', self.income.get_cofinancing_note())
+        self.assertEqual('Reason', self.transfer.get_cofinancing_note())
+
+    def test_other_expenditure_has_no_note(self):
+        exp = Expediture.objects.create(ticket=self.target, description='invoice', amount=100, cofinancing_note='stray')
+
+        self.assertEqual('', exp.get_cofinancing_note())
+
+    def test_note_of_paid_pair_is_editable(self):
+        self.transfer.mark_paid()
+
+        formset = self._formset(CofinancingAdmin, self.target, [
+            self._income_row('3134q', '3134r', cofinance_amount='1.00', cofinancing_note='Reason'),
+        ])
+        form = formset.forms[0]
+        self.assertFalse(form.fields['cofinancing_note'].disabled)
+        for name in ('cofinance_source_ticket', 'cofinance_amount', 'wage', 'accounting_info', 'cofinance_source_accounting_info'):
+            self.assertTrue(form.fields[name].disabled, name)
+        self.assertTrue(formset.is_valid(), formset.errors)
+
+        # The co-financing link must not write the paid pair again.
+        with patch.object(PaymentService, 'process_cofinancing_link') as link:
+            formset.save()
+        link.assert_not_called()
+
+        self.income.refresh_from_db()
+        self.transfer.refresh_from_db()
+        self.assertEqual('Reason', self.income.cofinancing_note)
+        self.assertTrue(self.income.paid)
+        self.assertEqual(Decimal('-500.00'), self.income.amount)
+        self.assertEqual('', self.income.accounting_info)
+        self.assertEqual(Decimal('500.00'), self.transfer.amount)
+        self.assertEqual('', self.transfer.accounting_info)
+        self.assertEqual('Reason', self.transfer.get_cofinancing_note())
+
+    @override_settings(FIO_API_TOKENS={'2000145401/2010': 'source_token'})
+    def test_note_of_imported_cofinancing_from_account_is_editable(self):
+        income = self._cofinancing_from_account()
+        income.import_info = ImportInfo.objects.create(order_number='777')
+        income.save(update_fields=['import_info'])
+
+        form = CofinancingAdminForm(data={'cofinancing_note': 'Reason'}, instance=income)
+        self.assertFalse(form.fields['cofinancing_note'].disabled)
+        self.assertTrue(form.fields['cofinance_source_account'].disabled)
+        self.assertTrue(form.is_valid(), form.errors)
+        form.save()
+
+        income.refresh_from_db()
+        self.assertEqual('Reason', income.cofinancing_note)
+        self.assertEqual('2000145401/2010', income.source_account)
+        self.assertEqual(Decimal('-300.00'), income.amount)
+
+    def test_cofinancing_html_links_the_other_ticket(self):
+        self.assertEqual(
+            'Co-financing from ticket %s' % self._ticket_link(self.source),
+            self.income.cofinancing_html(),
+        )
+        self.assertEqual(
+            'Co-financing for ticket %s' % self._ticket_link(self.target),
+            self.transfer.cofinancing_html(),
+        )
+
+    def test_cofinancing_html_of_cofinancing_from_account(self):
+        income = self._cofinancing_from_account()
+
+        self.assertEqual('Co-financing from account 2000145401/2010', income.cofinancing_html())
+
+    def test_cofinancing_html_without_source_gives_description(self):
+        income = Expediture.objects.create(ticket=self.target, description='Old <b>row</b>', amount=0, payment_type=PaymentType.INCOME)
+
+        self.assertEqual('Old &lt;b&gt;row&lt;/b&gt;', income.cofinancing_html())
+
+    def test_cofinancing_html_escapes_and_shortens_the_ticket_name(self):
+        self.source.name = '<script>alert(1)</script>' + 'x' * 70
+        self.source.save()
+        income = Expediture.objects.get(id=self.income.id)
+
+        html = income.cofinancing_html()
+
+        self.assertNotIn('<script>', html)
+        escaped_name = '&lt;script&gt;alert(1)&lt;/script&gt;' + 'x' * 70
+        self.assertIn('title="%s"' % escaped_name, html)
+        self.assertNotIn('%s</a>' % escaped_name, html)
+        self.assertTrue(html.endswith('…</a>'), html)
+
+    def test_ticket_detail_shows_note_on_both_tickets(self):
+        self.income.cofinancing_note = 'Reason <b>1</b>\nline 2'
+        self.income.save()
+
+        for ticket, row in ((self.target, self.income), (self.source, self.transfer)):
+            with self.subTest(payment_type=row.payment_type):
+                row = Expediture.objects.get(id=row.id)
+                response = self.client.get(reverse('ticket_detail', kwargs={'pk': ticket.id}))
+                self.assertEqual(200, response.status_code)
+
+                self.assertContains(response, row.cofinancing_html())
+                self.assertContains(
+                    response, '<div class="cofinancing-note">Reason &lt;b&gt;1&lt;/b&gt;<br>line 2</div>', html=True
+                )
+
+    def test_ticket_detail_shows_no_empty_note(self):
+        response = self.client.get(reverse('ticket_detail', kwargs={'pk': self.target.id}))
+
+        self.assertContains(response, self.income.cofinancing_html())
+        self.assertNotContains(response, 'cofinancing-note')
+
+    def test_ticket_form_shows_note_instead_of_description(self):
+        owner = User.objects.create_user(username='owner', password='bar')
+        self.target.requested_user = owner
+        self.target.save()
+        self.income.cofinancing_note = 'Reason'
+        self.income.save()
+        self.client.force_login(owner)
+
+        response = self.client.get(reverse('edit_ticket', kwargs={'pk': self.target.id}))
+        self.assertEqual(200, response.status_code)
+
+        self.assertContains(response, self.income.cofinancing_html())
+        self.assertContains(response, '<div class="cofinancing-note">Reason</div>', html=True)
+        self.assertNotContains(response, 'name="expediture-0-description"')
+
+
 class FioMessageMatchingTests(SimpleTestCase):
     """
     Fio's message field can carry extra text around our payment reference, so
@@ -4280,6 +4430,14 @@ class ExpeditureApiTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.expenditure.refresh_from_db()
         self.assertEqual('', self.expenditure.source_account)
+
+    def test_api_cannot_set_the_cofinancing_note(self):
+        # Only the admin explains a co-financing.
+        response = self._patch({'cofinancing_note': 'Reason'})
+
+        self.assertEqual(response.status_code, 200)
+        self.expenditure.refresh_from_db()
+        self.assertEqual('', self.expenditure.cofinancing_note)
 
     def test_api_cannot_delete_a_paid_expenditure(self):
         self.expenditure.paid = True

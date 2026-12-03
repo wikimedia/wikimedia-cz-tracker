@@ -33,14 +33,11 @@
 						</td>
 						<td class="field_description{% if form.description.errors %} invalid{% endif %}">
 							{% if form.instance.is_cofinancing %}
-								{{ form.description|add_class:"form-control"|attr:"readonly:readonly" }}
-								{% if form.instance.linked_expenditure %}
-									<div class="linked-ticket">
-										<a href="{{ form.instance.linked_expenditure.ticket.get_absolute_url }}">
-											&#8618; {% trans "Linked ticket" %} #{{ form.instance.linked_expenditure.ticket_id }}
-										</a>
-									</div>
-								{% endif %}
+								{# The form disables the description of a co-financing row. Thus the form does not need its input. #}
+								<div>{{ form.instance.cofinancing_html }}</div>
+								{% with note=form.instance.get_cofinancing_note %}
+									{% if note %}<div class="cofinancing-note">{{ note|linebreaksbr }}</div>{% endif %}
+								{% endwith %}
 							{% else %}
 								{{ form.description|add_class:"form-control" }}
 								{{ form.description.errors.as_ul }}
