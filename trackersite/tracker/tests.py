@@ -7,6 +7,7 @@ import importlib
 import io
 import json
 import random
+import xml.etree.ElementTree as ET
 from decimal import Decimal
 from unittest.mock import patch, Mock
 
@@ -2705,6 +2706,96 @@ class CofinancingSourceAccountTests(TestCase):
         self.assertEqual('2000145399/2010', exp.get_source_account())
 
 
+@override_settings(FIO_API_TOKENS={'2000145401/2010': 'source_token'})
+class CofinancingFromAccountImportTests(TestCase):
+    """A co-financing from an account has no transfer, thus its income row goes to the bank."""
+
+    OK_RESPONSE = (
+        '<?xml version="1.0" encoding="UTF-8"?><response><result><status>ok</status>'
+        '<errorCode>0</errorCode><idInstruction>777</idInstruction></result></response>'
+    )
+
+    def setUp(self):
+        self.grant = Grant.objects.create(full_name='g', short_name='g', slug='g', source_bank_account='2000145399/2010')
+        self.topic = Topic.objects.create(name='topic', grant=self.grant)
+        self.ticket = Ticket.objects.create(name='target', topic=self.topic)
+        self.income = self._income()
+        PaymentService.process_cofinancing_link(self.income, None, '2000145401/2010', Decimal('500.00'))
+        self.income.refresh_from_db()
+
+    def _income(self):
+        return Expediture.objects.create(ticket=self.ticket, description='income', amount=0, payment_type=PaymentType.INCOME)
+
+    def _reload_income(self):
+        return Expediture.objects.get(id=self.income.id)
+
+    def test_income_from_account_is_ready(self):
+        self.assertEqual(ExpenditureState.READY, self.income.get_computed_state())
+
+    def test_income_from_ticket_waits_for_its_transfer(self):
+        source = Ticket.objects.create(name='source', topic=self.topic)
+        income = self._income()
+        PaymentService.process_cofinancing_link(income, source, None, 500)
+        income.refresh_from_db()
+
+        self.assertEqual(ExpenditureState.WAITING, income.get_computed_state())
+        self.assertEqual(ExpenditureState.READY, income.linked_expenditure.get_computed_state())
+
+    def test_income_without_source_account_is_missing(self):
+        Expediture.objects.filter(id=self.income.id).update(source_account='')
+        income = self._reload_income()
+
+        self.assertEqual(ExpenditureState.MISSING, income.get_computed_state())
+        self.assertEqual('Source account is not specified.', str(income.get_import_block_reason()))
+
+    def test_income_without_grant_account_is_missing(self):
+        Grant.objects.filter(id=self.grant.id).update(source_bank_account='')
+        income = self._reload_income()
+
+        self.assertEqual(ExpenditureState.MISSING, income.get_computed_state())
+        self.assertEqual('Grant bank account is not specified.', str(income.get_import_block_reason()))
+
+    @patch('tracker.fio.requests.post')
+    def test_import_sends_a_positive_order_from_the_source_account(self, mock_post):
+        mock_post.return_value = Mock(status_code=200, text=self.OK_RESPONSE)
+
+        report = FioPaymentManager().process_expenditures([self.income], datetime.date.today().isoformat())
+
+        self.assertEqual(1, report['success_count'], report)
+        self.assertEqual('source_token', mock_post.call_args.kwargs['data']['token'])
+
+        root = ET.fromstring(mock_post.call_args.kwargs['files']['file'][1])
+        order = root.find('Orders/DomesticTransaction')
+        self.assertEqual('2000145401', order.findtext('accountFrom'))
+        self.assertEqual('2000145399', order.findtext('accountTo'))
+        self.assertEqual('2010', order.findtext('bankCode'))
+        self.assertEqual('500.00', order.findtext('amount'))
+        self.assertEqual(f'Kofinancování ticketu #{self.ticket.id}_ko', order.findtext('messageForRecipient'))
+
+        income = self._reload_income()
+        self.assertEqual(ExpenditureState.IMPORTED, income.get_computed_state())
+        self.assertEqual('777', income.import_info.order_number)
+
+    @patch('tracker.fio.requests.get')
+    @patch('tracker.fio.requests.post')
+    def test_sync_marks_the_imported_income_as_paid(self, mock_post, mock_get):
+        mock_post.return_value = Mock(status_code=200, text=self.OK_RESPONSE)
+        FioPaymentManager().process_expenditures([self.income], datetime.date.today().isoformat())
+
+        # The statement of the source account shows the order as an outgoing payment.
+        mock_get.return_value = FioPaymentManagerTests._fio_response(
+            FioPaymentManagerTests._fio_transaction(
+                -500.0, f'Kofinancování ticketu #{self.ticket.id}_ko', order_number='777',
+                account='2000145399', bank='2010', transaction_id='88001',
+            )
+        )
+
+        report = FioPaymentManager().sync_transactions()
+
+        self.assertEqual(1, report['marked_paid'], report)
+        self.assertTrue(self._reload_income().paid)
+
+
 class PopulateSourceAccountMigrationTests(TestCase):
     """Migration 0093 copies the source account from the description."""
 
@@ -4179,3 +4270,38 @@ class GlobalTicketImportViewTests(TestCase):
         ticket.imported = True
         ticket.save()
         self.assertEqual(self._listed_ticket_ids(), [])
+
+    def _cofinancing(self, source_ticket=None, source_account=None):
+        """Make a co-financing and give the ticket that receives it."""
+        Grant.objects.filter(id=self.grant.id).update(source_bank_account='2000145399/2010')
+        ticket = Ticket.objects.create(name='target', topic=self.topic)
+        income = Expediture.objects.create(ticket=ticket, description='income', amount=0, payment_type=PaymentType.INCOME)
+        PaymentService.process_cofinancing_link(income, source_ticket, source_account, 500)
+        return ticket
+
+    def test_cofinancing_from_account_is_ready(self):
+        ticket = self._cofinancing(source_account='2000145401/2010')
+
+        response = self.client.get(reverse('global_expediture_import'))
+
+        summaries = response.context['ticket_summaries']
+        self.assertEqual([ticket.id], [summary['ticket'].id for summary in summaries])
+        self.assertEqual(1, summaries[0]['ready_count'])
+        self.assertEqual(1, response.context['ready_expenditures_count'])
+
+    def test_cofinancing_from_ticket_lists_only_the_transfer(self):
+        source = Ticket.objects.create(name='source', topic=self.topic)
+        self._cofinancing(source_ticket=source)
+
+        self.assertEqual([source.id], self._listed_ticket_ids())
+
+    def test_ticket_import_offers_cofinancing_from_account(self):
+        ticket = self._cofinancing(source_account='2000145401/2010')
+
+        response = self.client.get(reverse('ticket_expediture_import', kwargs={'ticket_id': ticket.id}))
+
+        self.assertEqual(200, response.status_code)
+        self.assertEqual(
+            [PaymentType.INCOME],
+            [exp.payment_type for exp in response.context['ready_expenditures']],
+        )

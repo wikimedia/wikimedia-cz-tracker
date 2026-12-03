@@ -1291,7 +1291,11 @@ class Expediture(Model):
         if not self.amount:
             return _('Amount is not specified.')
 
-        if not self.payment_info or (not self.payment_info.saved_account and not self.payment_info.account_number):
+        if self.payment_type == PaymentType.INCOME:
+            if not self.source_account:
+                return _('Source account is not specified.')
+
+        elif not self.payment_info or (not self.payment_info.saved_account and not self.payment_info.account_number):
             return _("Receiver's bank account is not specified.")
 
         if not self.ticket.topic.grant.source_bank_account:
@@ -1309,8 +1313,22 @@ class Expediture(Model):
         if self.import_info and self.import_info.imported_at:
             return ExpenditureState.IMPORTED
 
-        if self.payment_type in [PaymentType.FOREIGN_TRANSFER, PaymentType.CARD, PaymentType.CASH, PaymentType.INCOME]:
+        if self.payment_type in [PaymentType.FOREIGN_TRANSFER, PaymentType.CARD, PaymentType.CASH]:
             return ExpenditureState.WAITING
+
+        if self.payment_type == PaymentType.INCOME:
+            # A co-financing from a ticket goes to the bank as the internal
+            # transfer on the source ticket. Thus its income row waits.
+            if self.linked_expenditure_id:
+                return ExpenditureState.WAITING
+
+            # A co-financing from an account has no transfer. Thus its income
+            # row goes to the bank. The order pays from the source account to
+            # the grant account of this ticket.
+            if self.amount and self.source_account and self.ticket.topic.grant.source_bank_account:
+                return ExpenditureState.READY
+
+            return ExpenditureState.MISSING
 
         if self.amount and (self.payment_type == PaymentType.INTERNAL_TRANSFER or (self.payment_info and (self.payment_info.saved_account or self.payment_info.account_number) and self.ticket.topic.grant.source_bank_account)):
             return ExpenditureState.READY

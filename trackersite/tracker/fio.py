@@ -244,7 +244,10 @@ class FioPaymentManager:
 
             ET.SubElement(transaction, "accountFrom").text = account_from
             ET.SubElement(transaction, "currency").text = account_currency
-            ET.SubElement(transaction, "amount").text = str(exp.amount)
+            # The income row of a co-financing keeps a negative amount, because
+            # its ticket receives the money. The order must give a positive amount.
+            amount = abs(exp.amount) if exp.payment_type == PaymentType.INCOME else exp.amount
+            ET.SubElement(transaction, "amount").text = str(amount)
 
             target_account = exp.get_target_account()
 

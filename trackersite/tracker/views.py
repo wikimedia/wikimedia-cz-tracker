@@ -2096,8 +2096,13 @@ def global_ticket_import(request):
         # the older Tracker version (imported).
         ticket__is_completed=False,
         ticket__imported=False,
-        payment_type__in=[PaymentType.BANK_TRANSFER, PaymentType.INTERNAL_TRANSFER],
         paid=False
+    ).filter(
+        # A co-financing from a ticket goes to the bank as the internal
+        # transfer. A co-financing from an account has no transfer, thus its
+        # income row goes to the bank.
+        Q(payment_type__in=[PaymentType.BANK_TRANSFER, PaymentType.INTERNAL_TRANSFER]) |
+        Q(payment_type=PaymentType.INCOME, linked_expenditure__isnull=True)
     ).filter(
         Q(import_info__isnull=True) | Q(import_info__error=True)
     ).select_related('ticket__topic__grant', 'payment_info', 'import_info')
