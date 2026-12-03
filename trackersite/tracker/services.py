@@ -53,6 +53,8 @@ class PaymentService:
         income_desc = f"Co-financing from ticket # {source_ticket.id}" if source_ticket else f"Co-financing income from account {source_account}"
         expenditure.description = income_desc
         expenditure.amount = -abs(cof_amount)
+        # A source ticket pays from its grant account, thus record no account then.
+        expenditure.source_account = '' if source_ticket else (source_account or '')
 
         if commit:
             with transaction.atomic():

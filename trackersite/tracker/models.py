@@ -1225,6 +1225,11 @@ class Expediture(Model):
     linked_expenditure = models.OneToOneField('self', verbose_name=_('linked expenditure'), on_delete=models.CASCADE,
                                               null=True, blank=True)
 
+    # The account that pays a co-financing income without a source ticket.
+    # The co-financing link sets it. A co-financing from a ticket uses the
+    # grant account of that ticket, thus this field is empty then.
+    source_account = models.CharField(_('Source account'), max_length=50, blank=True)
+
     def is_locked_for_user(self):
         is_imported = self.import_info and self.import_info.imported_at and not self.import_info.error
         is_special_type = self.payment_type in ['income', 'internal_transfer']
@@ -1241,8 +1246,14 @@ class Expediture(Model):
             return None
 
     def get_source_account(self):
-        if self.payment_type == PaymentType.INCOME and self.linked_expenditure:
-            return self.linked_expenditure.ticket.topic.grant.source_bank_account
+        if self.payment_type == PaymentType.INCOME:
+            if self.linked_expenditure:
+                return self.linked_expenditure.ticket.topic.grant.source_bank_account
+
+            # The money comes from the account that the co-financing link
+            # records. Do not use the grant account of this ticket. That
+            # account receives the money, thus an order from it pays itself.
+            return self.source_account
 
         return self.ticket.topic.grant.source_bank_account
 

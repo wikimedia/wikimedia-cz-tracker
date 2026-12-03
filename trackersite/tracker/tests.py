@@ -3,6 +3,7 @@
 import base64
 import csv
 import datetime
+import importlib
 import io
 import json
 import random
@@ -2577,6 +2578,18 @@ class CofinancingServiceTests(TestCase):
         self.expenditure.refresh_from_db()
         self.assertIsNone(self.expenditure.linked_expenditure)
         self.assertFalse(Expediture.objects.filter(id=transfer_id).exists())
+        self.assertEqual('2000145399/2010', self.expenditure.source_account)
+
+    def test_process_cofinancing_link_switch_to_ticket_clears_source_account(self):
+        PaymentService.process_cofinancing_link(self.expenditure, None, '2000145399/2010', 500)
+        self.expenditure.refresh_from_db()
+        self.assertEqual('2000145399/2010', self.expenditure.source_account)
+
+        PaymentService.process_cofinancing_link(self.expenditure, self.ticket2, None, 500)
+
+        self.expenditure.refresh_from_db()
+        self.assertEqual('', self.expenditure.source_account)
+        self.assertIsNotNone(self.expenditure.linked_expenditure)
 
     def test_mark_paid_syncs_cofinancing_pair(self):
         PaymentService.process_cofinancing_link(self.expenditure, self.ticket2, None, 500)
@@ -2645,6 +2658,117 @@ class CofinancingAdminFormTests(TestCase):
         form = CofinancingAdminForm(data={}, instance=income)
         self.assertTrue(form.fields['cofinance_filter_grant'].disabled)
         self.assertTrue(form.is_valid(), form.errors)
+
+    def test_source_account_initial_comes_from_the_field(self):
+        target = Ticket.objects.create(name='target', topic=self.target_topic)
+        income = Expediture.objects.create(ticket=target, description='income', amount=0, payment_type=PaymentType.INCOME)
+        PaymentService.process_cofinancing_link(income, None, '2000145399/2010', 500)
+        # The form must not read the account from the description.
+        Expediture.objects.filter(id=income.id).update(description='Co-financing income from account 1111111111/2010')
+        income.refresh_from_db()
+
+        form = CofinancingAdminForm(instance=income)
+        self.assertEqual('2000145399/2010', form.fields['cofinance_source_account'].initial)
+        self.assertIsNone(form.fields['cofinance_source_ticket'].initial)
+
+
+class CofinancingSourceAccountTests(TestCase):
+    """get_source_account() tells the account that a Fio order pays from."""
+
+    def setUp(self):
+        self.target_grant = Grant.objects.create(full_name='target', short_name='target', slug='target', source_bank_account='2000145399/2010')
+        self.source_grant = Grant.objects.create(full_name='source', short_name='source', slug='source', source_bank_account='2000145400/2010')
+        self.target = Ticket.objects.create(name='target', topic=Topic.objects.create(name='target', grant=self.target_grant))
+        self.source = Ticket.objects.create(name='source', topic=Topic.objects.create(name='source', grant=self.source_grant))
+        self.income = Expediture.objects.create(ticket=self.target, description='income', amount=0, payment_type=PaymentType.INCOME)
+
+    def test_income_from_account_uses_the_recorded_account(self):
+        PaymentService.process_cofinancing_link(self.income, None, '2000145401/2010', 500)
+        self.income.refresh_from_db()
+
+        self.assertEqual('2000145401/2010', self.income.get_source_account())
+
+    def test_income_from_ticket_uses_the_grant_account_of_the_source_ticket(self):
+        PaymentService.process_cofinancing_link(self.income, self.source, None, 500)
+        self.income.refresh_from_db()
+
+        self.assertEqual('2000145400/2010', self.income.get_source_account())
+
+    def test_income_without_source_does_not_use_its_own_grant_account(self):
+        # The grant account of the target ticket receives the money. An order
+        # from that account pays the account itself.
+        self.assertEqual('', self.income.get_source_account())
+
+    def test_bank_transfer_uses_the_grant_account_of_its_ticket(self):
+        exp = Expediture.objects.create(ticket=self.target, description='invoice', amount=100)
+
+        self.assertEqual('2000145399/2010', exp.get_source_account())
+
+
+class PopulateSourceAccountMigrationTests(TestCase):
+    """Migration 0093 copies the source account from the description."""
+
+    def setUp(self):
+        self.migration = importlib.import_module('tracker.migrations.0093_populate_expediture_source_account')
+        grant = Grant.objects.create(full_name='g', short_name='g', slug='g')
+        topic = Topic.objects.create(name='topic', grant=grant)
+        self.target = Ticket.objects.create(name='target', topic=topic)
+        self.source = Ticket.objects.create(name='source', topic=topic)
+
+    def _income(self, description):
+        # Make the row as the code before migration 0093 did. That code
+        # recorded the account only in the description.
+        return Expediture.objects.create(ticket=self.target, description=description, amount=-500, payment_type=PaymentType.INCOME)
+
+    def test_copies_the_account_from_the_description(self):
+        income = self._income('Co-financing income from account 2000145399/2010')
+
+        skipped = self.migration.copy_source_accounts(Expediture)
+
+        income.refresh_from_db()
+        self.assertEqual([], skipped)
+        self.assertEqual('2000145399/2010', income.source_account)
+        self.assertEqual('Co-financing income from account 2000145399/2010', income.description)
+
+    def test_ignores_a_co_financing_from_a_ticket(self):
+        income = self._income('income')
+        PaymentService.process_cofinancing_link(income, self.source, None, 500)
+
+        skipped = self.migration.copy_source_accounts(Expediture)
+
+        income.refresh_from_db()
+        self.assertEqual([], skipped)
+        self.assertEqual('', income.source_account)
+
+    def test_ignores_other_payment_types(self):
+        exp = Expediture.objects.create(ticket=self.target, description='Co-financing income from account 2000145399/2010', amount=100)
+
+        skipped = self.migration.copy_source_accounts(Expediture)
+
+        exp.refresh_from_db()
+        self.assertEqual([], skipped)
+        self.assertEqual('', exp.source_account)
+
+    def test_reports_a_description_that_it_cannot_read(self):
+        unknown = self._income('Grant from the city')
+        empty = self._income('Co-financing income from account ')
+        too_long = self._income('Co-financing income from account ' + '1' * 51)
+
+        skipped = self.migration.copy_source_accounts(Expediture)
+
+        self.assertEqual([unknown.id, empty.id, too_long.id], skipped)
+        for exp in (unknown, empty, too_long):
+            exp.refresh_from_db()
+            self.assertEqual('', exp.source_account)
+
+    def test_keeps_an_account_that_is_already_set(self):
+        income = self._income('Co-financing income from account 2000145399/2010')
+        Expediture.objects.filter(id=income.id).update(source_account='2000145400/2010')
+
+        self.migration.copy_source_accounts(Expediture)
+
+        income.refresh_from_db()
+        self.assertEqual('2000145400/2010', income.source_account)
 
 
 class AdminExpeditureDeleteGuardTests(TestCase):
@@ -3993,6 +4117,14 @@ class ExpeditureApiTests(TestCase):
 
         self.expenditure.refresh_from_db()
         self.assertIsNone(self.expenditure.linked_expenditure)
+
+    def test_api_cannot_set_the_source_account(self):
+        # The source account tells the Fio import which account pays.
+        response = self._patch({'source_account': '2000145400/2010'})
+
+        self.assertEqual(response.status_code, 200)
+        self.expenditure.refresh_from_db()
+        self.assertEqual('', self.expenditure.source_account)
 
     def test_api_cannot_delete_a_paid_expenditure(self):
         self.expenditure.paid = True

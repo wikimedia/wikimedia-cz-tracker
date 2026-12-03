@@ -225,10 +225,8 @@ class CofinancingAdminForm(forms.ModelForm):
                 if linked.paid or linked_is_imported:
                     self.fields['cofinance_source_accounting_info'].disabled = True
 
-            elif self.instance.description and "account " in self.instance.description:
-                parts = self.instance.description.split("account ")
-                if len(parts) > 1:
-                    self.fields['cofinance_source_account'].initial = parts[1].strip()
+            elif self.instance.source_account:
+                self.fields['cofinance_source_account'].initial = self.instance.source_account
 
             is_imported = self.instance.import_info and self.instance.import_info.imported_at and not self.instance.import_info.error
 

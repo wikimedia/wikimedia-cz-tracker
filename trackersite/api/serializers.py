@@ -155,7 +155,7 @@ EXPEDITURE_EXCLUDE_FIELDS = ('payment_info', 'import_info')
 
 # The payment automation owns these fields. Only the ticket form and the Fio
 # import can change them.
-EXPEDITURE_AUTOMATION_FIELDS = ('payment_type', 'linked_expenditure')
+EXPEDITURE_AUTOMATION_FIELDS = ('payment_type', 'linked_expenditure', 'source_account')
 
 
 class ExpeditureAdminSerializer(serializers.HyperlinkedModelSerializer):
