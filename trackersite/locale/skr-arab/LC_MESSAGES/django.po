@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 ""
-"PO-Revision-Date: 2026-11-19 12:07:37+0000\n"
-"X-POT-Import-Date: 2026-11-09 14:30:27+0000\n"
+"PO-Revision-Date: 2026-12-07 12:07:04+0000\n"
+"X-POT-Import-Date: 2026-12-03 22:30:26+0000\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: skr-Arab\n"
@@ -49,11 +49,11 @@ msgstr "تساں ایں ٹکٹ دے اخراجات وچ ترمیم نئیں کر
 msgid "You can not edit this expiditure."
 msgstr "تساں ایں خرچ وچ ترمیم نئیں کر سڳدے۔"
 
-#: api/serializers.py:203
+#: api/serializers.py:204
 msgid "You can not add preexpiditures to this ticket."
 msgstr "تساں ایں ٹکٹ وچ پیشگی اخراجات شامل نئیں کر سڳدے۔"
 
-#: api/serializers.py:205
+#: api/serializers.py:206
 msgid "You can not edit preexpiditures of this ticket."
 msgstr "تساں ایں ٹکٹ دے پیشگی اخراجات وچ ترمیم نئیں کر سڳدے۔"
 
@@ -292,19 +292,19 @@ msgstr "ادائیگی دے کوائف (بینک ٹرانسفر)"
 msgid "Linked Co-financing"
 msgstr "مشترکہ مالی امداد آلے لنک"
 
-#: tracker/admin.py:181
+#: tracker/admin.py:187
 msgid "Filter by Grant"
 msgstr "گرانٹ نال فلٹر کرو"
 
-#: tracker/admin.py:182
+#: tracker/admin.py:188
 msgid "Source ticket"
 msgstr "ماخذ ٹکٹ"
 
-#: tracker/admin.py:183
+#: tracker/admin.py:189 tracker/models.py:1231
 msgid "Source account"
 msgstr "ماخذ کھاتہ"
 
-#: tracker/admin.py:184 tracker/models.py:1148
+#: tracker/admin.py:190 tracker/models.py:1148
 #: tracker/templates/tracker/cluster_detail.html:19
 #: tracker/templates/tracker/expediture_formset.html:16
 #: tracker/templates/tracker/export.html:153
@@ -319,133 +319,132 @@ msgstr "ماخذ کھاتہ"
 msgid "Amount"
 msgstr "رقم"
 
-#: tracker/admin.py:186
+#: tracker/admin.py:192
 msgid "Source accounting info"
 msgstr ""
 
-#: tracker/admin.py:250
+#: tracker/admin.py:260
 msgid "You must enter a positive amount for co-financing."
 msgstr "تساں کول مشترکہ مالی امداد کیتے مثبت رقم درج کرݨی ضروری اے۔"
 
-#: tracker/admin.py:252
+#: tracker/admin.py:262
 msgid "You must select either a source ticket or a source account."
 msgstr "تساں کول یا تاں کوئی ماخذ ٹکٹ یا کوئی ماخذ کھاتہ چݨݨا ضروری اے۔"
 
-#: tracker/admin.py:254
+#: tracker/admin.py:264
 msgid "Choose only one co-financing source, not both."
 msgstr "مشترکہ مالی امداد دا صرف ہک ماخذ چݨو، ݙوہیں نئیں۔"
 
-#: tracker/admin.py:280
+#: tracker/admin.py:299
 msgid "Co-financing"
 msgstr "مشترکہ مالی امداد"
 
-#: tracker/admin.py:281
+#: tracker/admin.py:300
 msgid "Co-financings"
 msgstr "مشترکہ مالی امداداں"
 
-#: tracker/admin.py:305 tracker/templates/tracker/expediture_formset.html:40
-#: tracker/templates/tracker/ticket_common_detail.html:70
+#: tracker/admin.py:325
 #: tracker/templates/tracker/ticket_expediture_import.html:72
 #: tracker/templates/tracker/ticket_expediture_import.html:132
 #: tracker/templates/tracker/ticket_expediture_import.html:175
 msgid "Linked ticket"
 msgstr "لنک شدہ ٹکٹ"
 
-#: tracker/admin.py:313 tracker/admin.py:319
+#: tracker/admin.py:333 tracker/admin.py:339
 #: tracker/templates/tracker/ticket_expediture_import.html:59
 #: tracker/templates/tracker/ticket_expediture_import.html:120
 #: tracker/templates/tracker/ticketack_confirm_delete.html:10
 msgid "Type"
 msgstr "قسم"
 
-#: tracker/admin.py:327
+#: tracker/admin.py:347
 msgid "Add ack"
 msgstr "ایک شامل کرو"
 
-#: tracker/admin.py:459
+#: tracker/admin.py:479
 msgid "Mark selected topics as opened for new tickets"
 msgstr "چݨے ڳئے موضوعات کوں نویں ٹکٹاں کیتے کھلے دی حیثیت نال نشان لاوݨو"
 
-#: tracker/admin.py:466
+#: tracker/admin.py:486
 msgid "Mark selected topics as closed for new tickets"
 msgstr "چݨے ڳئے موضوعات کوں نویں ٹکٹاں کیتے بند دی حیثیت نال نشان لاوݨو"
 
-#: tracker/admin.py:501 tracker/models.py:931
+#: tracker/admin.py:521 tracker/models.py:931
 msgid "Source bank account"
 msgstr "ماخذ بینک کھاتہ"
 
-#: tracker/admin.py:502 tracker/models.py:932
+#: tracker/admin.py:522 tracker/models.py:932
 msgid "Number of the transparent account from which the funds will be disbursed"
 msgstr "شفاف کھاتے دا نمبر جیندے توں رقوم جاری کیتیاں ویسن"
 
-#: tracker/admin.py:507
+#: tracker/admin.py:527
 msgid "Modify this value by opening or closing topics in this grant to tickets"
 msgstr "ٹکٹاں کیتے ایں گرانٹ وچ موضوعات کوں کھولݨ یا بند کرݨ نال ایں قدر وچ ترمیم کرو"
 
-#: tracker/admin.py:532
+#: tracker/admin.py:552
 msgid "Main Template Info"
 msgstr "مکھ ٹیمپلیٹ دی معلومات"
 
-#: tracker/admin.py:533
+#: tracker/admin.py:553
 msgid "You can use templates to quickly create new expenditures. Payment data will be automatically filled in for you."
 msgstr "نویں اخراجات جلدی بݨاوݨ کیتے تساں ٹیمپلیٹس ورت سڳدے او۔ ادائیگی دا کوائف خودکار طور تے بھر ݙتا ویسی۔"
 
-#: tracker/admin.py:536
+#: tracker/admin.py:556
 msgid "Payment Destination"
 msgstr "ادائیگی دی منزل"
 
-#: tracker/admin.py:537
+#: tracker/admin.py:557
 msgid "Specify the recipient account. You must choose exactly one way to specify the account: either a saved account OR enter it manually."
 msgstr "وصول کنندہ کھاتہ واضح کرو۔ تساں کول کھاتہ واضح کرݨ دا ٹھیک ہک طریقہ چݨݨا ضروری اے: یا تاں کوئی محفوظ کھاتہ یا اینکوں دستی طور تے درج کرو۔"
 
-#: tracker/admin.py:540
+#: tracker/admin.py:560
 msgid "Symbols"
 msgstr "نشانیاں"
 
-#: tracker/admin.py:541
+#: tracker/admin.py:561
 msgid "Optional payment symbols."
 msgstr "اختیاری ادائیگی دیاں نشانیاں۔"
 
-#: tracker/fio.py:398
+#: tracker/fio.py:412
 #, python-brace-format
 msgid "Missing source grant account for expenditure ID {}."
 msgstr "خرچ دی شناخت {} کیتے ماخذ گرانٹ کھاتہ موجود نئیں۔"
 
-#: tracker/fio.py:404
+#: tracker/fio.py:418
 #, python-brace-format
 msgid "Missing API token for account {}."
 msgstr "کھاتے {} کیتے API ٹوکن موجود نئیں۔"
 
-#: tracker/fio.py:419
+#: tracker/fio.py:433
 #, python-brace-format
 msgid "Cannot prepare the batch for account {}: {}"
 msgstr "کھاتے {} کیتے بیچ تیار نئیں تھی سڳدا: {}"
 
-#: tracker/fio.py:425
+#: tracker/fio.py:439
 #, python-brace-format
 msgid "Expenditures for account {} changed while the import ran. Nothing was sent. Please try again."
 msgstr "درآمد چلݨ ویلے کھاتے {} دے اخراجات بدل ڳئے ہن۔ کجھ وی نئیں پٹھایا ڳیا۔ براہ مہربانی ݙوبارہ کوشش کرو۔"
 
-#: tracker/fio.py:445
+#: tracker/fio.py:459
 msgid "Fio API requires a 30-second delay between requests. Please wait a moment and try again."
 msgstr "Fio API دے گذارشاں دے درمیان 30 سیکنڈ دا وقفہ ضروری اے۔ براہ مہربانی کجھ لمحہ انتظار کرو تے ݙوبارہ کوشش کرو۔"
 
-#: tracker/fio.py:455
+#: tracker/fio.py:469
 #, python-brace-format
 msgid "Fio API error 500: Invalid or inactive token for account {}."
 msgstr "Fio API خرابی 500: کھاتے {} کیتے ٹوکن غلط یا غیر فعال اے۔"
 
-#: tracker/fio.py:472
+#: tracker/fio.py:486
 #, python-brace-format
 msgid "Batch for account {} was accepted with warning: {}"
 msgstr "کھاتے {} دا بیچ تنبیہ نال قبول تھی ڳیا: {}"
 
-#: tracker/fio.py:486
+#: tracker/fio.py:500
 #, python-brace-format
 msgid "API rejected batch for account {}: {}"
 msgstr "API نے کھاتے {} دا بیچ مسترد کر ݙتا: {}"
 
-#: tracker/fio.py:493
+#: tracker/fio.py:507
 #, python-brace-format
 msgid "Communication with Fio failed for account {}: {}. The expenditures stay marked as imported. Check the order in Fio internet banking before you revert the import."
 msgstr "کھاتے {} کیتے Fio نال رابطہ ناکام تھی ڳیا: {}۔ اخراجات درآمد شدہ دی حیثیت نال نشان لڳے راہسن۔ درآمد کوں واپس کرݨ توں پہلے Fio انٹرنیٹ بینکنگ وچ حکم نامہ چیک کرو۔"
@@ -634,7 +633,7 @@ msgstr "درآمد تھی ڳیا"
 msgid "unknown"
 msgstr "نامعلوم"
 
-#: tracker/models.py:191 tracker/models.py:1606
+#: tracker/models.py:191 tracker/models.py:1688
 msgid "created"
 msgstr "بݨ ڳیا"
 
@@ -679,7 +678,7 @@ msgid "Text description of who requested for this ticket, in case user is not fi
 msgstr "جے ٹکٹ کیتے درخواست کون کیتی اے، ایندا متنی تفصیل، جے صارف نہ بھریا ہووے"
 
 #: tracker/models.py:279 tracker/models.py:756 tracker/models.py:828
-#: tracker/views.py:960
+#: tracker/views.py:971
 msgid "name"
 msgstr "ناں"
 
@@ -687,7 +686,7 @@ msgstr "ناں"
 msgid "Name for the ticket"
 msgstr "ٹکٹ کیتے ناں"
 
-#: tracker/models.py:280 tracker/models.py:761 tracker/views.py:712
+#: tracker/models.py:280 tracker/models.py:761 tracker/views.py:723
 msgid "topic"
 msgstr "موضوع"
 
@@ -739,7 +738,7 @@ msgstr "جے تقریب دی تفصیل بیان کرݨ آلی عوامی صفح
 
 #: tracker/models.py:292 tracker/models.py:757 tracker/models.py:844
 #: tracker/models.py:929 tracker/models.py:988 tracker/models.py:1212
-#: tracker/models.py:1333 tracker/models.py:1536 tracker/views.py:961
+#: tracker/models.py:1415 tracker/models.py:1618 tracker/views.py:972
 msgid "description"
 msgstr "تفصیل"
 
@@ -839,7 +838,7 @@ msgstr "پیشگی منظوری دا انتظار"
 msgid "draft"
 msgstr "ڈرافٹ"
 
-#: tracker/models.py:445 tracker/models.py:1313
+#: tracker/models.py:445 tracker/models.py:1395
 #: tracker/templates/tracker/export.html:30
 msgid "state"
 msgstr "حالت"
@@ -848,7 +847,7 @@ msgstr "حالت"
 msgid "E-mail"
 msgstr "ای میل"
 
-#: tracker/models.py:470 tracker/models.py:1435
+#: tracker/models.py:470 tracker/models.py:1517
 #: tracker/templates/tracker/admin_user_list.html:32
 #: tracker/templates/tracker/admin_user_list.html:35
 msgid "Other contact"
@@ -904,7 +903,7 @@ msgstr "نکا موضوع"
 msgid "Subtopics"
 msgstr "نکے موضوع"
 
-#: tracker/models.py:829 tracker/views.py:741
+#: tracker/models.py:829 tracker/views.py:752
 msgid "grant"
 msgstr "عطیہ"
 
@@ -1034,7 +1033,7 @@ msgid "Grants"
 msgstr "عطیے"
 
 #: tracker/models.py:986 tracker/models.py:1014 tracker/models.py:1210
-#: tracker/models.py:1331 tracker/views.py:667
+#: tracker/models.py:1413 tracker/views.py:678
 msgid "ticket"
 msgstr "ٹکٹ"
 
@@ -1168,12 +1167,12 @@ msgstr ""
 msgid "account"
 msgstr "کھاتہ"
 
-#: tracker/models.py:1191 tracker/models.py:1529
+#: tracker/models.py:1191 tracker/models.py:1611
 msgid "date"
 msgstr "تریخ"
 
-#: tracker/models.py:1192 tracker/models.py:1213 tracker/models.py:1334
-#: tracker/models.py:1534
+#: tracker/models.py:1192 tracker/models.py:1213 tracker/models.py:1416
+#: tracker/models.py:1616
 msgid "amount"
 msgstr "رقم"
 
@@ -1209,7 +1208,7 @@ msgstr "ایں خرچ دی تفصیل"
 msgid "Expediture amount in"
 msgstr "خرچ دی رقم وچ"
 
-#: tracker/models.py:1215 tracker/models.py:1537
+#: tracker/models.py:1215 tracker/models.py:1619
 msgid "accounting info"
 msgstr "حساب کتاب دی معلومات"
 
@@ -1217,7 +1216,7 @@ msgstr "حساب کتاب دی معلومات"
 msgid "Accounting info, this is editable only through admin field"
 msgstr "حساب کتاب دی معلومات، ایں صرف ایڈمن فیلڈ دے ذریعے تبدیل کیتی ویندی اے"
 
-#: tracker/models.py:1218 tracker/models.py:1336
+#: tracker/models.py:1218 tracker/models.py:1418
 msgid "wage"
 msgstr "اجرت"
 
@@ -1241,379 +1240,406 @@ msgstr "درآمد دی معلومات"
 msgid "linked expenditure"
 msgstr "منسلک خرچ"
 
-#: tracker/models.py:1269
+#: tracker/models.py:1236
+msgid "co-financing note"
+msgstr ""
+
+#: tracker/models.py:1237
+msgid "Explain why the co-financing was made. The source ticket and the target ticket show this text."
+msgstr ""
+
+#: tracker/models.py:1306
+#, python-brace-format
+msgid "Co-financing from ticket {ticket}"
+msgstr ""
+
+#: tracker/models.py:1309
+#, python-brace-format
+msgid "Co-financing from account {account}"
+msgstr ""
+
+#: tracker/models.py:1312
+#, python-brace-format
+msgid "Co-financing for ticket {ticket}"
+msgstr ""
+
+#: tracker/models.py:1333
 #: tracker/templates/tracker/global_expediture_import.html:23
 msgid "Ready"
 msgstr "تیار"
 
-#: tracker/models.py:1272
+#: tracker/models.py:1336
 msgid "Already paid."
 msgstr "پہلے ہی ادا کیتا ڳیا۔"
 
-#: tracker/models.py:1275
+#: tracker/models.py:1339
 msgid "Already imported."
 msgstr "پہلے ہی درآمد کیتا ڳیا۔"
 
-#: tracker/models.py:1278
+#: tracker/models.py:1342
 msgid "Payment type of this expenditure is not supported for import."
 msgstr "ایں خرچ دی ادائیگی دی قسم درآمد کیتے تعاون شدہ نئیں۔"
 
-#: tracker/models.py:1281
+#: tracker/models.py:1345
 msgid "Amount is not specified."
 msgstr "رقم بیان نئیں کیتی ڳئی۔"
 
-#: tracker/models.py:1284
+#: tracker/models.py:1349
+msgid "Source account is not specified."
+msgstr ""
+
+#: tracker/models.py:1352
 msgid "Receiver's bank account is not specified."
 msgstr "وصول کنندہ دا بینک کھاتہ بیان نئیں کیتا ڳیا۔"
 
-#: tracker/models.py:1287
+#: tracker/models.py:1355
 msgid "Grant bank account is not specified."
 msgstr "گرانٹ دا بینک کھاتہ بیان نئیں کیتا ڳیا۔"
 
-#: tracker/models.py:1289 tracker/templates/tracker/ticket_show_media.html:25
+#: tracker/models.py:1357 tracker/templates/tracker/ticket_show_media.html:25
 msgid "Unknown"
 msgstr "اݨ سونہاں"
 
-#: tracker/models.py:1316
+#: tracker/models.py:1398
 #, python-format
 msgid "%(description)s (%(amount)s %(currency)s, %(state)s)"
 msgstr "%(description)s (%(amount)s %(currency)s, %(state)s)"
 
-#: tracker/models.py:1325
+#: tracker/models.py:1407
 msgid "Ticket expediture"
 msgstr "ٹکٹ خرچہ"
 
-#: tracker/models.py:1326
+#: tracker/models.py:1408
 msgid "Ticket expeditures"
 msgstr "ٹکٹ خرچے"
 
-#: tracker/models.py:1332
+#: tracker/models.py:1414
 msgid "Ticket this preexpediture belongs to"
 msgstr "پیشگی خرچ جیندا تعلق ایں ٹکٹ نال اے"
 
-#: tracker/models.py:1333
+#: tracker/models.py:1415
 msgid "Description of this preexpediture"
 msgstr "ایں پیشگی خرچ دی تفصیل"
 
-#: tracker/models.py:1335
+#: tracker/models.py:1417
 msgid "Preexpediture amount in"
 msgstr "پیشگی خرچ دی رقم وچ"
 
-#: tracker/models.py:1339
+#: tracker/models.py:1421
 #, python-format
 msgid "%(description)s (%(amount)s %(currency)s)"
 msgstr "%(description)s (%(amount)s %(currency)s)"
 
-#: tracker/models.py:1343
+#: tracker/models.py:1425
 msgid "Ticket preexpediture"
 msgstr "ٹکٹ دا پیشگی خرچ"
 
-#: tracker/models.py:1344
+#: tracker/models.py:1426
 msgid "Ticket preexpeditures"
 msgstr "ٹکٹ دے پیشگی اخراجات"
 
-#: tracker/models.py:1348
+#: tracker/models.py:1430
 msgid "uploader"
 msgstr "اپلوڈ کرݨ آلا"
 
-#: tracker/models.py:1358 tracker/views.py:960
+#: tracker/models.py:1440 tracker/views.py:971
 msgid "We need a sane file name, such as my-invoice123.jpg"
 msgstr "ساکوں ہک سمجھدار فائل ناں دی ضرورت اے، جیویں my-invoice123.jpg"
 
-#: tracker/models.py:1399
+#: tracker/models.py:1481
 msgid "Ignored acks"
 msgstr "نظرانداز کیتے ڳئے ایک"
 
-#: tracker/models.py:1400
+#: tracker/models.py:1482
 msgid "Muted notifications"
 msgstr "خاموش کیتیاں ہوئیں اطلاعات"
 
-#: tracker/models.py:1401
+#: tracker/models.py:1483
 msgid "Email language"
 msgstr "ای میل زبان"
 
-#: tracker/models.py:1403
+#: tracker/models.py:1485
 msgid "Display items"
 msgstr "آئیٹم ݙکھاو"
 
-#: tracker/models.py:1404
+#: tracker/models.py:1486
 msgid "How many items should we display in tables at once"
 msgstr "آساں کتنے آئیٹم اکٹھے ٹیبلاں وچ ݙکھاوݨے چاہندے آں"
 
-#: tracker/models.py:1423
+#: tracker/models.py:1505
 msgid "Tracker user preference"
 msgstr "Tracker ورتݨ آلا ترجیح"
 
-#: tracker/models.py:1424
+#: tracker/models.py:1506
 msgid "Tracker user preferences"
 msgstr "Tracker ورتݨ آلا ترجیحات"
 
-#: tracker/models.py:1429
+#: tracker/models.py:1511
 msgid "Username on mediawiki"
 msgstr "میڈیاویکی تے ورتݨ آلا ناں"
 
-#: tracker/models.py:1430
+#: tracker/models.py:1512
 msgid "Chapter-issued username"
 msgstr "چیپٹر دا جاری کیتا ہويا ورتݨ آلا ناں"
 
-#: tracker/models.py:1433 tracker/models.py:1523
+#: tracker/models.py:1515 tracker/models.py:1605
 #: tracker/templates/tracker/admin_user_list.html:30
 msgid "Bank account"
 msgstr "بینک کھاتہ"
 
-#: tracker/models.py:1434
+#: tracker/models.py:1516
 msgid "Bank account information for money transfers"
 msgstr "رقم دی منتقلی کیتے بینک کھاتے دی معلومات"
 
-#: tracker/models.py:1436
+#: tracker/models.py:1518
 msgid "Other contact such as wiki account; can be useful in case of topic administrators need to clarify some information"
 msgstr "بیا رابطہ جیویں ویکی کھاتہ؛ ایں مفید ہو سڳدے اے جے موضوع دے منتظم کجھ واضح کرݨ چاہندے ہوݨ"
 
-#: tracker/models.py:1437 tracker/templates/tracker/admin_user_list.html:33
+#: tracker/models.py:1519 tracker/templates/tracker/admin_user_list.html:33
 msgid "Other identification"
 msgstr "بیا شناخت"
 
-#: tracker/models.py:1438
+#: tracker/models.py:1520
 msgid "Address, or other identification information, so we know who are we sending money to"
 msgstr "پتہ، یا بیا شناختی معلومات، تاں جو آساں کوں پتہ ہوسی آساں پیسے کیندے کوں بھیج رہے آں"
 
-#: tracker/models.py:1479 tracker/models.py:1524
+#: tracker/models.py:1561 tracker/models.py:1606
 #: tracker/templates/tracker/admin_user_list.html:31
 msgid "Bank accounts"
 msgstr "بینک کھاتے"
 
-#: tracker/models.py:1485
+#: tracker/models.py:1567
 msgid "Tracker profile"
 msgstr "ٹریکر پروفائل"
 
-#: tracker/models.py:1486
+#: tracker/models.py:1568
 msgid "Tracker profiles"
 msgstr "ٹریکر پروفائل"
 
-#: tracker/models.py:1503
+#: tracker/models.py:1585
 msgid "Account owner"
 msgstr "کھاتے دا مالک"
 
-#: tracker/models.py:1504
+#: tracker/models.py:1586
 msgid "Account name"
 msgstr "کھاتے دا ناں"
 
-#: tracker/models.py:1505
+#: tracker/models.py:1587
 msgid "Account prefix"
 msgstr "کھاتے دا اپّسر"
 
-#: tracker/models.py:1506 tracker/templates/tracker/bank_account_list.html:20
+#: tracker/models.py:1588 tracker/templates/tracker/bank_account_list.html:20
 #: tracker/views.py:366
 msgid "Account number"
 msgstr "کھاتے دا نمبر"
 
-#: tracker/models.py:1507
+#: tracker/models.py:1589
 msgid "Account bank code"
 msgstr "کھاتے دا بینک کوڈ"
 
-#: tracker/models.py:1508
+#: tracker/models.py:1590
 msgid "Deleted at"
 msgstr "حذف کرݨ دا وقت"
 
-#: tracker/models.py:1530 tracker/models.py:1554
+#: tracker/models.py:1612 tracker/models.py:1636
 msgid "other party"
 msgstr "ٻئی پارٹی"
 
-#: tracker/models.py:1531
+#: tracker/models.py:1613
 msgid "The other party; user who sent or received the payment"
 msgstr "بیا دھر؛ ورتݨ آلا جیہڑا ادائیگی بھیج یا وصول کیتی"
 
-#: tracker/models.py:1532
+#: tracker/models.py:1614
 msgid "other party (text)"
 msgstr "بیا دھر (لکھت)"
 
-#: tracker/models.py:1533
+#: tracker/models.py:1615
 msgid "The other party; this text is used when user is not selected"
 msgstr "بیا دھر؛ ایں لکھت ایں ویلے ورتی جاندی اے جڈاں ورتݨ آلا منتخب نئیں ہوندا"
 
-#: tracker/models.py:1535
+#: tracker/models.py:1617
 msgid "Payment amount; Positive value means transaction to the user, negative is a transaction from the user"
 msgstr "ادائیگی دی رقم؛ مثبت قیمت دا مطلب ورتݨ آلے کوں ٹرانزیکشن اے، منفی ورتݨ آلے کولوں ٹرانزیکشن اے"
 
-#: tracker/models.py:1536
+#: tracker/models.py:1618
 msgid "Description of this transaction"
 msgstr "ایں ٹرانزیکشن دی تفصیل"
 
-#: tracker/models.py:1537 tracker/templates/tracker/cluster_detail.html:19
+#: tracker/models.py:1619 tracker/templates/tracker/cluster_detail.html:19
 #: tracker/templates/tracker/ticket_common_detail.html:64
 #: tracker/templates/tracker/ticket_detail.html:34
 #: tracker/templates/tracker/ticket_expediture_import.html:58
-#: tracker/templates/tracker/user_detail.html:22 tracker/views.py:1930
+#: tracker/templates/tracker/user_detail.html:22 tracker/views.py:1941
 msgid "Accounting info"
 msgstr "حساب کتاب دی معلومات"
 
-#: tracker/models.py:1538
+#: tracker/models.py:1620
 msgid "related tickets"
 msgstr "متعلقہ ٹکٹ"
 
-#: tracker/models.py:1539
+#: tracker/models.py:1621
 msgid "Tickets this trackaction is related to"
 msgstr "ٹکٹ جنہاں دا ایں ٹریک ایکشن نال تعلق اے"
 
-#: tracker/models.py:1581
+#: tracker/models.py:1663
 msgid "Transaction"
 msgstr "ٹرانزکشن"
 
-#: tracker/models.py:1582 tracker/templates/tracker/cluster_detail.html:18
+#: tracker/models.py:1664 tracker/templates/tracker/cluster_detail.html:18
 #: tracker/templates/tracker/ticket_detail.html:30
 #: tracker/templates/tracker/user_detail.html:19
 msgid "Transactions"
 msgstr "ٹرانزکشناں"
 
-#: tracker/models.py:1608
+#: tracker/models.py:1690
 msgid "comment"
 msgstr "تبصرہ"
 
-#: tracker/models.py:1734
+#: tracker/models.py:1816
 #, python-format
 msgid "Comment <tt>%(comment)s</tt> was added to ticket <a href=\"%(ticket_url)s\">%(ticket)s</a> by user <tt>%(user)s</tt>"
 msgstr "تبصرہ <tt>%(comment)s</tt> ورتݨ آلے <tt>%(user)s</tt> ولوں ٹکٹ <a href=\"%(ticket_url)s\">%(ticket)s</a> وچ شامل کیتا ڳیا۔"
 
-#: tracker/models.py:1765
+#: tracker/models.py:1847
 #, python-format
 msgid "User <tt>%(user)s</tt> created ticket <a href=\"%(ticket_url)s\">%(ticket)s</a> in topic <tt>%(topic)s</tt>."
 msgstr "ورتݨ آلے <tt>%(user)s</tt> موضوع <tt>%(topic)s</tt> وچ ٹکٹ <a href=\"%(ticket_url)s\">%(ticket)s</a> بݨایا۔"
 
-#: tracker/models.py:1781
+#: tracker/models.py:1863
 #, python-format
 msgid "User <tt>%(user)s</tt> changed supervisor notes of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "ورتݨ آلے <tt>%(user)s</tt> ٹکٹ <a href=\"%(ticket_url)s\">%(ticket)s</a> دے نگرانی کنندہ دے نوٹ بدلے۔"
 
-#: tracker/models.py:1801
+#: tracker/models.py:1883
 #, python-format
 msgid "User <tt>%(user)s</tt> changed description of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "ورتݨ آلے <tt>%(user)s</tt> ٹکٹ <a href=\"%(ticket_url)s\">%(ticket)s</a> دی تفصیل بدلی۔"
 
-#: tracker/models.py:1804
+#: tracker/models.py:1886
 #, python-format
 msgid "User <tt>%(user)s</tt> changed name of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "ورتݨ آلے <tt>%(user)s</tt> ٹکٹ <a href=\"%(ticket_url)s\">%(ticket)s</a> دا ناں بدلا۔"
 
-#: tracker/models.py:1807
+#: tracker/models.py:1889
 #, python-format
 msgid "User <tt>%(user)s</tt> changed link to report of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "ورتݨ آلے <tt>%(user)s</tt> ٹکٹ <a href=\"%(ticket_url)s\">%(ticket)s</a> دی رپورٹ دا لنک بدلا۔"
 
-#: tracker/models.py:1811
+#: tracker/models.py:1893
 #, python-format
 msgid "User <tt>%(user)s</tt> changed requested deposit of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "ورتݨ آلے <tt>%(user)s</tt> ٹکٹ <a href=\"%(ticket_url)s\">%(ticket)s</a> دی درخواست کیتے ڳئے ڈیپازٹ بدلیا۔"
 
-#: tracker/models.py:1821
+#: tracker/models.py:1903
 #, python-format
 msgid "User <tt>%(user)s</tt> changed \"Is report mandatory?\" field of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "ورتݨ آلے <tt>%(user)s</tt> ٹکٹ <a href=\"%(ticket_url)s\">%(ticket)s</a> دا \"کیا رپورٹ لازمی اے؟\" والا خانہ بدلا۔"
 
-#: tracker/models.py:1833
+#: tracker/models.py:1915
 #, python-format
 msgid "Ticket \"%(ticket)s\" was deleted by user %(user)s"
 msgstr "ٹکٹ \"%(ticket)s\" ورتݨ آلے %(user)s ولوں حذف کیتا ڳیا"
 
-#: tracker/models.py:1850
+#: tracker/models.py:1932
 #, python-format
 msgid "User <tt>%(user)s</tt> added ack <tt>%(ack_type)s</tt> to ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "ورتݨ آلے <tt>%(user)s</tt> ٹکٹ <a href=\"%(ticket_url)s\">%(ticket)s</a> وچ ایک <tt>%(ack_type)s</tt> شامل کیتا۔"
 
-#: tracker/models.py:1864
+#: tracker/models.py:1946
 #, python-format
 msgid "User <tt>%(user)s</tt> removed ack <tt>%(ack_type)s</tt> from ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>"
 msgstr "ورتݨ آلے <tt>%(user)s</tt> ٹکٹ <a href=\"%(ticket_url)s\">%(ticket)s</a> وچوں ایک <tt>%(ack_type)s</tt> ہٹا دتا۔"
 
-#: tracker/models.py:1895
+#: tracker/models.py:1977
 #, python-format
 msgid "User <tt>%(user)s</tt> added planned expeditures <tt>%(expeditures)s</tt> to ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "ورتݨ آلے <tt>%(user)s</tt> ٹکٹ <a href=\"%(ticket_url)s\">%(ticket)s</a> وچ منصوبہ بند پیشگی اخراجات <tt>%(expeditures)s</tt> شامل کیتے۔"
 
-#: tracker/models.py:1916
+#: tracker/models.py:1998
 #, python-format
 msgid "User <tt>%(user)s</tt> changed planned expediture from <tt>%(old_expediture)s</tt> to <tt>%(expeditures)s</tt> of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "ورتݨ آلے <tt>%(user)s</tt> ٹکٹ <a href=\"%(ticket_url)s\">%(ticket)s</a> دا منصوبہ بند پیشگی خرچ <tt>%(old_expediture)s</tt> توں <tt>%(expeditures)s</tt> بدلا۔"
 
-#: tracker/models.py:1923
+#: tracker/models.py:2005
 #, python-format
 msgid "User <tt>%(user)s</tt> set planned expediture <tt>%(expeditures)s</tt> of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a> as wage."
 msgstr "ورتݨ آلے <tt>%(user)s</tt> ٹکٹ <a href=\"%(ticket_url)s\">%(ticket)s</a> دا منصوبہ بند پیشگی خرچ <tt>%(expeditures)s</tt> <tt>اجرت</tt> طے کیتا۔"
 
-#: tracker/models.py:1926
+#: tracker/models.py:2008
 #, python-format
 msgid "User <tt>%(user)s</tt> set planned expediture <tt>%(expeditures)s</tt> of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a> as not wage."
 msgstr "ورتݨ آلے <tt>%(user)s</tt> ٹکٹ <a href=\"%(ticket_url)s\">%(ticket)s</a> دا منصوبہ بند پیشگی خرچ <tt>%(expeditures)s</tt> <tt>اجرت</tt> طے کیتا۔"
 
-#: tracker/models.py:1943
+#: tracker/models.py:2025
 #, python-format
 msgid "User <tt>%(user)s</tt> removed planned expediture <tt>%(expediture)s</tt> from ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "ورتݨ آلے <tt>%(user)s</tt> ٹکٹ <a href=\"%(ticket_url)s\">%(ticket)s</a> وچوں منصوبہ بند پیشگی خرچ <tt>%(expediture)s</tt> ہٹا دتا۔"
 
-#: tracker/models.py:1964
+#: tracker/models.py:2046
 #, python-format
 msgid "User <tt>%(user)s</tt> added real expeditures <tt>%(expeditures)s</tt> to ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "ورتݨ آلے <tt>%(user)s</tt> ٹکٹ <a href=\"%(ticket_url)s\">%(ticket)s</a> وچ اصل اخراجات <tt>%(expeditures)s</tt> شامل کیتے۔"
 
-#: tracker/models.py:1985
+#: tracker/models.py:2067
 #, python-format
 msgid "User <tt>%(user)s</tt> changed real expediture from <tt>%(old_expediture)s</tt> to <tt>%(expeditures)s</tt> of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "ورتݨ آلے <tt>%(user)s</tt> ٹکٹ <a href=\"%(ticket_url)s\">%(ticket)s</a> دا اصل خرچ <tt>%(old_expediture)s</tt> توں <tt>%(expeditures)s</tt> بدلا۔"
 
-#: tracker/models.py:1991
+#: tracker/models.py:2073
 #, python-format
 msgid "User <tt>%(user)s</tt> set real expediture <tt>%(expeditures)s</tt> of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a> as paid."
 msgstr "ورتݨ آلے <tt>%(user)s</tt> ٹکٹ <a href=\"%(ticket_url)s\">%(ticket)s</a> دا اصل خرچ <tt>%(expeditures)s</tt> <tt>ادا شدہ</tt> طے کیتا۔"
 
-#: tracker/models.py:1994
+#: tracker/models.py:2076
 #, python-format
 msgid "User <tt>%(user)s</tt> set real expediture <tt>%(expeditures)s</tt> of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a> as not paid."
 msgstr "ورتݨ آلے <tt>%(user)s</tt> ٹکٹ <a href=\"%(ticket_url)s\">%(ticket)s</a> دا اصل خرچ <tt>%(expeditures)s</tt> <tt>ادا نہ تھیا</tt> طے کیتا۔"
 
-#: tracker/models.py:1999
+#: tracker/models.py:2081
 #, python-format
 msgid "User <tt>%(user)s</tt> set real expediture <tt>%(expeditures)s</tt> of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a> as wage."
 msgstr "ورتݨ آلے <tt>%(user)s</tt> ٹکٹ <a href=\"%(ticket_url)s\">%(ticket)s</a> دا اصل خرچ <tt>%(expeditures)s</tt> <tt>اجرت</tt> طے کیتا۔"
 
-#: tracker/models.py:2002
+#: tracker/models.py:2084
 #, python-format
 msgid "User <tt>%(user)s</tt> set real expediture <tt>%(expeditures)s</tt> of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a> as not wage."
 msgstr "ورتݨ آلے <tt>%(user)s</tt> ٹکٹ <a href=\"%(ticket_url)s\">%(ticket)s</a> دا اصل خرچ <tt>%(expeditures)s</tt> <tt>اجرت نئیں</tt> طے کیتا۔"
 
-#: tracker/models.py:2018
+#: tracker/models.py:2100
 #, python-format
 msgid "User <tt>%(user)s</tt> removed real expeditures <tt>%(expeditures)s</tt> from ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "ورتݨ آلے <tt>%(user)s</tt> ٹکٹ <a href=\"%(ticket_url)s\">%(ticket)s</a> وچوں اصل اخراجات <tt>%(expeditures)s</tt> ہٹا دتے۔"
 
-#: tracker/models.py:2032
+#: tracker/models.py:2114
 #, python-format
 msgid "User <tt>%(user)s</tt> added media to ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "ورتݨ آلے <tt>%(user)s</tt> ٹکٹ <a href=\"%(ticket_url)s\">%(ticket)s</a> وچ میڈیا شامل کیتا۔"
 
-#: tracker/models.py:2035
+#: tracker/models.py:2117
 #, python-format
 msgid "User <tt>%(user)s</tt> changed media of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "ورتݨ آلے <tt>%(user)s</tt> ٹکٹ <a href=\"%(ticket_url)s\">%(ticket)s</a> دا میڈیا بدلا۔"
 
-#: tracker/models.py:2049
+#: tracker/models.py:2131
 #, python-format
 msgid "User <tt>%(user)s</tt> removed media from ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "ورتݨ آلے <tt>%(user)s</tt> ٹکٹ <a href=\"%(ticket_url)s\">%(ticket)s</a> وچوں میڈیا ہٹا دتا۔"
 
-#: tracker/models.py:2062 tracker/models.py:2082
+#: tracker/models.py:2144 tracker/models.py:2164
 msgid "no description"
 msgstr "کوئی تفصیل کائنی"
 
-#: tracker/models.py:2066
+#: tracker/models.py:2148
 #, python-format
 msgid "User <tt>%(user)s</tt> added document <tt>%(document_filename)s (%(document_description)s)</tt> to ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>"
 msgstr "ورتݨ آلے <tt>%(user)s</tt> ٹکٹ <a href=\"%(ticket_url)s\">%(ticket)s</a> وچ دستاویز <tt>%(document_filename)s (%(document_description)s)</tt> شامل کیتی۔"
 
-#: tracker/models.py:2068
+#: tracker/models.py:2150
 #, python-format
 msgid "User <tt>%(user)s</tt> changed document <tt>%(document_filename)s</tt> assigned to ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "ورتݨ آلے <tt>%(user)s</tt> ٹکٹ <a href=\"%(ticket_url)s\">%(ticket)s</a> نال منسلک دستاویز <tt>%(document_filename)s</tt> بدلی۔"
 
-#: tracker/models.py:2085
+#: tracker/models.py:2167
 #, python-format
 msgid "User <tt>%(user)s</tt> removed document <tt>%(document_filename)s (%(document_description)s)</tt> from ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>"
 msgstr "ورتݨ آلے <tt>%(user)s</tt> ٹکٹ <a href=\"%(ticket_url)s\">%(ticket)s</a> وچوں دستاویز <tt>%(document_filename)s (%(document_description)s)</tt> ہٹا دتی۔"
@@ -1622,7 +1648,7 @@ msgstr "ورتݨ آلے <tt>%(user)s</tt> ٹکٹ <a href=\"%(ticket_url)s\">%(ti
 msgid "You cannot modify payment details of an already imported or paid expenditure."
 msgstr "تساں پہلے توں درآمد کیتے ڳئے یا ادا کیتے ڳئے خرچ دی ادائیگی دیاں تفصیلات نہیں بدل سڳدے۔"
 
-#: tracker/services.py:96
+#: tracker/services.py:98
 msgid "Cannot revert import: this expenditure is already paid."
 msgstr "درآمد واپس نہیں کیتا ونڄ سڳدا: ایہ خرچ پہلے توں ادا کیتا ڳیا اے۔"
 
@@ -1651,8 +1677,8 @@ msgid "add new ack"
 msgstr "نویں ایک شامل کرو"
 
 #: tracker/templates/admin/tracker/ticket/change_form.html:14
-#: tracker/templates/tracker/ticket_common_detail.html:7 tracker/views.py:1928
-#: tracker/views.py:1937 tracker/views.py:1947
+#: tracker/templates/tracker/ticket_common_detail.html:7 tracker/views.py:1939
+#: tracker/views.py:1948 tracker/views.py:1958
 msgid "Ticket ID"
 msgstr "ٹکٹ آئی ڈی"
 
@@ -1828,15 +1854,15 @@ msgid "Home"
 msgstr "گھر"
 
 #: tracker/templates/tracker/admin_user_list.html:25
-#: tracker/templates/tracker/user_details_change.html:12 tracker/views.py:1942
+#: tracker/templates/tracker/user_details_change.html:12 tracker/views.py:1953
 msgid "Username"
 msgstr "ورتݨ ناں"
 
-#: tracker/templates/tracker/admin_user_list.html:28 tracker/views.py:1942
+#: tracker/templates/tracker/admin_user_list.html:28 tracker/views.py:1953
 msgid "First name"
 msgstr "پہلا ناں"
 
-#: tracker/templates/tracker/admin_user_list.html:29 tracker/views.py:1942
+#: tracker/templates/tracker/admin_user_list.html:29 tracker/views.py:1953
 msgid "Last name"
 msgstr "چھیکڑی ناں"
 
@@ -1855,7 +1881,7 @@ msgstr "ایہ کھاتہ تہاݙے کھاتیں دی فہرست توں ہٹا 
 
 #: tracker/templates/tracker/bank_account_confirm_delete.html:23
 #: tracker/templates/tracker/bank_account_list.html:30
-#: tracker/templates/tracker/expediture_formset.html:111
+#: tracker/templates/tracker/expediture_formset.html:104
 #: tracker/templates/tracker/tabular_formset.html:97
 #: tracker/templates/tracker/ticketack_confirm_delete.html:4
 #: tracker/templates/tracker/ticketack_confirm_delete.html:8
@@ -1963,9 +1989,9 @@ msgstr "ورتݨ آلا"
 #: tracker/templates/tracker/expediture_formset.html:15
 #: tracker/templates/tracker/ticket_common_detail.html:30
 #: tracker/templates/tracker/ticket_detail.html:34
-#: tracker/templates/tracker/user_detail.html:22 tracker/views.py:1909
-#: tracker/views.py:1914 tracker/views.py:1919 tracker/views.py:1928
-#: tracker/views.py:1937
+#: tracker/templates/tracker/user_detail.html:22 tracker/views.py:1920
+#: tracker/views.py:1925 tracker/views.py:1930 tracker/views.py:1939
+#: tracker/views.py:1948
 msgid "Description"
 msgstr "تفصیل"
 
@@ -2092,11 +2118,11 @@ msgstr "ادائیگی دی قسم"
 msgid "Delete"
 msgstr "مٹاو"
 
-#: tracker/templates/tracker/expediture_formset.html:76
+#: tracker/templates/tracker/expediture_formset.html:69
 msgid "This item is locked and cannot be deleted."
 msgstr "ایندا آئٹم مقفل اے تے اینکوں مٹایا نئیں ونڄ سڳدا۔"
 
-#: tracker/templates/tracker/expediture_formset.html:110
+#: tracker/templates/tracker/expediture_formset.html:103
 #: tracker/templates/tracker/tabular_formset.html:91
 #, python-format
 msgid "Add another %(formset_item_name)s"
@@ -2165,7 +2191,7 @@ msgstr "خرچے"
 
 #: tracker/templates/tracker/export.html:118
 #: tracker/templates/tracker/index.html:23
-#: tracker/templates/tracker/ticket_common_detail.html:81
+#: tracker/templates/tracker/ticket_common_detail.html:85
 #: tracker/templates/tracker/ticket_table.html:24
 #: tracker/templates/tracker/ticket_table.html:39
 #: tracker/templates/tracker/user_list.html:13
@@ -2428,7 +2454,7 @@ msgid "Requested by"
 msgstr "ولوں ارداس تھیا"
 
 #: tracker/templates/tracker/index.html:24
-#: tracker/templates/tracker/ticket_common_detail.html:82
+#: tracker/templates/tracker/ticket_common_detail.html:86
 #: tracker/templates/tracker/ticket_table.html:25
 #: tracker/templates/tracker/ticket_table.html:40
 msgid "Paid expeditures"
@@ -2644,12 +2670,12 @@ msgstr "کل اڳونہے خرچے"
 msgid "Paid?"
 msgstr "ادا تھیا؟"
 
-#: tracker/templates/tracker/ticket_common_detail.html:74
-#: tracker/templates/tracker/ticket_common_detail.html:75
+#: tracker/templates/tracker/ticket_common_detail.html:78
+#: tracker/templates/tracker/ticket_common_detail.html:79
 msgid "Yes,No"
 msgstr "جیا،کو"
 
-#: tracker/templates/tracker/ticket_common_detail.html:80
+#: tracker/templates/tracker/ticket_common_detail.html:84
 msgid "Total expeditures"
 msgstr "کل خرچے"
 
@@ -3171,7 +3197,7 @@ msgstr "ٹکٹ %(ticket_id)s دی تصدیق \"%(confirmation)s\" شامل کی�
 msgid "Ticket %(ticket_id)s confirmation \"%(confirmation)s\" has been added."
 msgstr "ٹکٹ %(ticket_id)s دی تصدیق \"%(confirmation)s\" شامل کیتی ڳئی اے۔"
 
-#: tracker/views.py:177 tracker/views.py:1959
+#: tracker/views.py:177 tracker/views.py:1970
 msgid "You cannot edit this"
 msgstr "تساں ایندے وچ تبدیلی نہوے کر سڳدے"
 
@@ -3216,235 +3242,235 @@ msgstr "مخصوص علامت"
 msgid "Constant symbol"
 msgstr "مستقل علامت"
 
-#: tracker/views.py:485
+#: tracker/views.py:493 tracker/views.py:496
 msgid "You cannot edit this expenditure."
 msgstr "تساں ایں خرچے وچ ترمیم نئیں کر سڳدے۔"
 
-#: tracker/views.py:549
+#: tracker/views.py:560
 msgid "We've updated your preferences"
 msgstr "اساں تہاݙیاں ترجیحات اپڈیٹ کیتیاں ہن۔"
 
-#: tracker/views.py:591
+#: tracker/views.py:602
 msgid "Please enter your password to confirm the deactivation of your account."
 msgstr "اپݨے کھاتے دے غیر فعال کرݨ دی تصدیق کیتے اپݨا پاس ورڈ لکھو۔"
 
-#: tracker/views.py:606
+#: tracker/views.py:617
 msgid "Account deactivation"
 msgstr "کھاتہ غیرفعال کرݨ"
 
-#: tracker/views.py:613
+#: tracker/views.py:624
 msgid "Your account has been deactivated."
 msgstr "تہاݙا کھاتہ غیرفعال تھی ڳیا ہے۔"
 
-#: tracker/views.py:616
+#: tracker/views.py:627
 msgid "Password is incorrect."
 msgstr "پاس ورڈ غلط ہے۔"
 
-#: tracker/views.py:648
+#: tracker/views.py:659
 #, python-format
 msgid "Ticket's %s watching settings are changed."
 msgstr "ٹکٹ دیاں %s نگرانی دیاں ترتیبات بدل ݙتیاں ڳئیاں ہن۔"
 
-#: tracker/views.py:697
+#: tracker/views.py:708
 #, python-format
 msgid "Topic's %s watching settings are changed."
 msgstr "موضوع دیاں %s نگرانی دیاں ترتیبات بدل ݙتیاں ڳئیاں ہن۔"
 
-#: tracker/views.py:727
+#: tracker/views.py:738
 #, python-format
 msgid "%s's watching settings are changed."
 msgstr "%s دیاں نگرانی دیاں ترتیبات بدل ݙتیاں ڳئیاں ہن۔"
 
-#: tracker/views.py:773
+#: tracker/views.py:784
 #, python-format
 msgid "Ticket %s is created"
 msgstr "ٹکٹ %s تخلیق تھئی"
 
-#: tracker/views.py:821 tracker/views.py:945
+#: tracker/views.py:832 tracker/views.py:956
 msgid "One or more fields are invalid. Check them to get more information."
 msgstr "ہک یا زیادہ کھیتے غلط ہن۔ انہاں کوں ݙیکھو تے ݙوبارہ کوشش کرو۔"
 
-#: tracker/views.py:832
+#: tracker/views.py:843
 msgid "I confirm the above"
 msgstr "میں اُتے لکھی گل دی تصدیق کریندا ہاں۔"
 
-#: tracker/views.py:839
+#: tracker/views.py:850
 msgid "You cannot add statutory declaration to a ticket that does not support it."
 msgstr "تساں اینجھے ٹکٹ وچ قانونی اعلان شامل نئیں کر سڳدے جیڑھا اینڈا سپورٹ نئیں کریندا۔"
 
-#: tracker/views.py:841
+#: tracker/views.py:852
 msgid "You cannot use this view to add a statutory declaration to a ticket you created. Use edit ticket button for this."
 msgstr "تساں ایں ویلے نال اپݨے بݨائے ٹکٹ وچ قانونی اعلان شامل نئیں کر سڳدے۔ اینڈے دی تھاں ٹکٹ وچ ترمیم آلا بٹݨ ورتو۔"
 
-#: tracker/views.py:848
+#: tracker/views.py:859
 msgid "You successfully added a statutory declaration to this ticket."
 msgstr "تساں ایں ٹکٹ وچ قانونی اعلان کامیابی نال شامل کیتا اے۔"
 
-#: tracker/views.py:851
+#: tracker/views.py:862
 msgid "You successfully removed a statutory declaration from this ticket."
 msgstr "تساں ایں ٹکٹ توں قانونی اعلان کامیابی نال ہٹا ݙتا اے۔"
 
-#: tracker/views.py:877 tracker/views.py:888
+#: tracker/views.py:888 tracker/views.py:899
 msgid "You cannot edit this ticket"
 msgstr "تساں ایں ٹکٹ وچ تبدیلی نہوے کر سڳدے"
 
-#: tracker/views.py:924
+#: tracker/views.py:935
 #, python-format
 msgid "Ticket %s saved."
 msgstr "ٹکٹ %s محفوظ تھئی"
 
-#: tracker/views.py:959
+#: tracker/views.py:970
 msgid "file"
 msgstr "فائل"
 
-#: tracker/views.py:989
+#: tracker/views.py:1000
 msgid "You cannot edit this ticket documents, as it's no longer editable"
 msgstr "تساں ایں ٹکٹ دیاں دستاویزات وچ ترمیم نئیں کر سڳدے، کیوں جو او ہݨ قابلِ ترمیم نئیں۔"
 
-#: tracker/views.py:998
+#: tracker/views.py:1009
 msgid "You cannot see this ticket's documents."
 msgstr "تساں ایں ٹکٹ دیاں دستاویزات نئیں ݙیکھ سڳدے۔"
 
-#: tracker/views.py:1025
+#: tracker/views.py:1036
 #, python-format
 msgid "Document changes for ticket %s saved."
 msgstr "ٹکٹ %s دیاں دستاویزات دیاں تبدیلیاں محفوظ کر ݙتیاں ڳئیاں۔"
 
-#: tracker/views.py:1048
+#: tracker/views.py:1059
 msgid "There is already a document with that name. Please try to reupload with a different name."
 msgstr "ہک دستاویز پہلے ہی اینھے ناں نال موجود اے۔ براہ مہربانی بیا ناں دے نال ݙوبارہ اپلوڈ کرݨ دی کوشش کرو۔"
 
-#: tracker/views.py:1060
+#: tracker/views.py:1071
 #, python-format
 msgid "File %(filename)s has been saved."
 msgstr "فائل %(filename)s محفوظ کر ݙتی ڳئی اے۔"
 
-#: tracker/views.py:1224
+#: tracker/views.py:1235
 msgid "Your details have been saved."
 msgstr "تہاݙیاں تفصیلات محفوظ کر ݙتیاں ڳئیاں ہن۔"
 
-#: tracker/views.py:1263
+#: tracker/views.py:1274
 msgid "Bank account was succesfully created."
 msgstr "بینک کھاتہ کامیابی نال بݨایا ڳیا اے۔"
 
-#: tracker/views.py:1279
+#: tracker/views.py:1290
 msgid "Bank account was successfully removed."
 msgstr "بینک کھاتہ کامیابی نال ہٹا ݙتا ڳیا اے۔"
 
-#: tracker/views.py:1726
+#: tracker/views.py:1737
 msgid "You must be staffer in order to export users"
 msgstr "ورتݨ آلے ایکسپورٹ کرݨ کیتے تساں عملے دے رکن ہوݨے چاہیدے او۔"
 
-#: tracker/views.py:1728
+#: tracker/views.py:1739
 msgid "You must fill the form validly"
 msgstr "تساں فارم درست طریقے نال بھرݨا اے۔"
 
-#: tracker/views.py:1747
+#: tracker/views.py:1758
 #, python-format
 msgid "You do not have permission to import more than %(input_row_limit)s rows. First %(input_row_limit)s rows have already been imported."
 msgstr "تساں کوں %(input_row_limit)s توں زیادہ قطاراں امپورٹ کرݨ دی اجازت نئیں۔ پہلیاں %(input_row_limit)s قطاراں امپورٹ کر ݙتیاں ڳئیاں ہن۔"
 
-#: tracker/views.py:1774
+#: tracker/views.py:1785
 msgid "You must be a staffer in order to be able to import topics."
 msgstr "موضوعات امپورٹ کرݨ دے قابل ہوݨ کیتے تساں عملے دے رکن ہوݨے چاہیدے او۔"
 
-#: tracker/views.py:1807
+#: tracker/views.py:1818
 msgid "You must be a staffer in order to be able to import grants."
 msgstr "گرانٹس امپورٹ کرݨ دے قابل ہوݨ کیتے تساں عملے دے رکن ہوݨے چاہیدے او۔"
 
-#: tracker/views.py:1837 tracker/views.py:1851
+#: tracker/views.py:1848 tracker/views.py:1862
 msgid "You can't add preexpenses to a ticket that you did not create."
 msgstr "تساں اینجھے ٹکٹ وچ پیشگی اخراجات شامل نئیں کر سڳدے جیڑھا تساں نئیں بݨایا۔"
 
-#: tracker/views.py:1875
+#: tracker/views.py:1886
 msgid "You can't add media items to a ticket that you did not create."
 msgstr "تساں اینجھے ٹکٹ وچ میڈیا آئٹماں شامل نئیں کر سڳدے جیڑھا تساں نئیں بݨایا۔"
 
-#: tracker/views.py:1881
+#: tracker/views.py:1892
 msgid "You must be a superuser in order to be able to import users."
 msgstr "ورتݨ آلے امپورٹ کرݨ دے قابل ہوݨ کیتے تساں superuser ہوݨے چاہیدے او۔"
 
-#: tracker/views.py:1899
+#: tracker/views.py:1910
 msgid "The form has returned strange values. Please contact the systemadmin and tell him what you tried to do."
 msgstr "فارم نے عجیب قدریں واپس کیتیاں ہن۔ براہ مہربانی systemadmin نال رابطہ کرو تے اینکوں دسو کہ تساں کیا کرݨ دی کوشش کیتی ہئی۔"
 
-#: tracker/views.py:1901
+#: tracker/views.py:1912
 msgid "Your CSV file was imported."
 msgstr "تہاݙی CSV فائل امپورٹ کر ݙتی ڳئی اے۔"
 
-#: tracker/views.py:1909
+#: tracker/views.py:1920
 msgid "Name of a ticket"
 msgstr "ٹکٹ دا ناں"
 
-#: tracker/views.py:1909 tracker/views.py:1914
+#: tracker/views.py:1920 tracker/views.py:1925
 msgid "Name of a topic"
 msgstr "موضوع دا ناں"
 
-#: tracker/views.py:1914
+#: tracker/views.py:1925
 msgid "Name of a grant"
 msgstr "گرانٹ دا ناں"
 
-#: tracker/views.py:1914
+#: tracker/views.py:1925
 msgid "Form description"
 msgstr "فارم دی تفصیل"
 
-#: tracker/views.py:1919
+#: tracker/views.py:1930
 msgid "Full name"
 msgstr "پورا ناں"
 
-#: tracker/views.py:1919
+#: tracker/views.py:1930
 msgid "Short name"
 msgstr "مختصر ناں"
 
-#: tracker/views.py:1919
+#: tracker/views.py:1930
 msgid "Slug"
 msgstr "سلڳ"
 
-#: tracker/views.py:1942
+#: tracker/views.py:1953
 msgid "Password"
 msgstr "پاس ورڈ"
 
-#: tracker/views.py:1966
+#: tracker/views.py:1977
 msgid "Preexpeditures were succesfully copied to expeditures."
 msgstr "پیشگی اخراجات کامیابی نال اخراجات وچ نقل کر ݙتے ڳئے ہن۔"
 
-#: tracker/views.py:1982
+#: tracker/views.py:1993
 msgid "Executing API call with any action than whitelisted is prohibited."
 msgstr "وائٹ لسٹ وچ شامل نہ ہووݨ آلی کوئی وی API کال ممنوع اے۔"
 
-#: tracker/views.py:1993
+#: tracker/views.py:2004
 msgid "No media to show are available"
 msgstr "ݙکھاوݨ کیتے کوئی میڈیا دستیاب نئیں۔"
 
-#: tracker/views.py:2013
+#: tracker/views.py:2024
 msgid "Updating of medias for this ticket was successfully scheduled."
 msgstr "ایندا ٹکٹ کیتے میڈیا دی تازہ کاری کامیابی نال طے کر ݙتی ڳئی اے۔"
 
-#: tracker/views.py:2018
+#: tracker/views.py:2029
 msgid "List of media was successfully updated"
 msgstr "میڈیا دی فہرست کامیابی نال تازہ کر ݙتی ڳئی اے۔"
 
-#: tracker/views.py:2023
+#: tracker/views.py:2034
 msgid "There was an error while processing your request"
 msgstr "تہاݙی گذارش تے کارروائی کریندے ہوئیں خرابی تھی ڳئی۔"
 
-#: tracker/views.py:2057
+#: tracker/views.py:2068
 msgid "Import status was successfully cleared."
 msgstr "امپورٹ دی حیثیت کامیابی نال صاف کر ݙتی ڳئی اے۔"
 
-#: tracker/views.py:2059
+#: tracker/views.py:2070
 msgid "Cannot revert import: missing import info."
 msgstr "امپورٹ واپس نئیں کر سڳدا: امپورٹ دی معلومات غائب اے۔"
 
-#: tracker/views.py:2144
+#: tracker/views.py:2160
 msgid "Invalid or past execution date selected."
 msgstr "غلط یا ماضی دی عملدرآمد دی تاریخ چݨی ڳئی اے۔"
 
-#: tracker/views.py:2151
+#: tracker/views.py:2167
 msgid "No valid expenditures selected for import."
 msgstr "امپورٹ کیتے کوئی درست اخراجات نئیں چݨے ڳئے۔"
 
-#: tracker/views.py:2157
+#: tracker/views.py:2173
 #, python-brace-format
 msgid "Successfully sent {} payments to Fio API."
 msgstr "کامیابی نال {} ادائیگیاں Fio API کوں بھیج ݙتیاں ڳئیاں۔"
