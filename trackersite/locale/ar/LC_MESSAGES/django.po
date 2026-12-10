@@ -11,7 +11,7 @@
 msgid ""
 msgstr ""
 ""
-"PO-Revision-Date: 2026-12-07 12:07:03+0000\n"
+"PO-Revision-Date: 2026-12-10 12:07:25+0000\n"
 "X-POT-Import-Date: 2026-12-03 22:30:26+0000\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -1251,26 +1251,26 @@ msgstr "الإنفاق المرتبط"
 
 #: tracker/models.py:1236
 msgid "co-financing note"
-msgstr ""
+msgstr "سند التمويل المشترك"
 
 #: tracker/models.py:1237
 msgid "Explain why the co-financing was made. The source ticket and the target ticket show this text."
-msgstr ""
+msgstr "اشرح سبب قيام التمويل المشترك. يظهر هذا النص في كل من تذكرة المصدر وتذكرة الهدف."
 
 #: tracker/models.py:1306
 #, python-brace-format
 msgid "Co-financing from ticket {ticket}"
-msgstr ""
+msgstr "التمويل المشترك من تيكيت {ticket}"
 
 #: tracker/models.py:1309
 #, python-brace-format
 msgid "Co-financing from account {account}"
-msgstr ""
+msgstr "التمويل المشترك من الحساب {account}"
 
 #: tracker/models.py:1312
 #, python-brace-format
 msgid "Co-financing for ticket {ticket}"
-msgstr ""
+msgstr "التمويل المشترك للتذكرة {ticket}"
 
 #: tracker/models.py:1333
 #: tracker/templates/tracker/global_expediture_import.html:23
@@ -1295,7 +1295,7 @@ msgstr "المبلغ غير محدد."
 
 #: tracker/models.py:1349
 msgid "Source account is not specified."
-msgstr ""
+msgstr "لم يتم تحديد حساب المصدر."
 
 #: tracker/models.py:1352
 msgid "Receiver's bank account is not specified."
