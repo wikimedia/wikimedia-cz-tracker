@@ -1406,6 +1406,9 @@ class Expediture(Model):
     class Meta:
         verbose_name = _('Ticket expediture')
         verbose_name_plural = _('Ticket expeditures')
+        permissions = (
+            ("edit_paid_expenditures", "Can edit the description and the accounting info of a paid expenditure"),
+        )
 
 
 class Preexpediture(Model):

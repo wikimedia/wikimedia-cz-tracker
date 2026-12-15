@@ -58,7 +58,28 @@ class ExpeditureInlineFormSet(BaseInlineFormSet):
                     )
 
 
+PAID_EDIT_PERMISSION = 'tracker.edit_paid_expenditures'
+
+
+def can_edit_paid(user, expenditure):
+    """
+    Tell if the user can edit the description and the accounting info of a paid expenditure.
+
+    The permission applies only to a paid expenditure. An imported expenditure
+    that is not paid is an order at the bank. The payment sync can find the
+    order by its message, and the message contains the accounting info. Thus
+    such an expenditure stays locked.
+    """
+    return bool(expenditure and expenditure.paid and user is not None and user.has_perm(PAID_EDIT_PERMISSION))
+
+
 class ExpeditureAdminForm(ExpediturePaymentMixin):
+    # The fields that a user with PAID_EDIT_PERMISSION can edit on a paid expenditure.
+    PAID_EDITABLE_FIELDS = ('description', 'accounting_info')
+
+    # The admin inline sets the user of the request.
+    user = None
+
     AUTOMATED_PAYMENT_TYPES = (
         models.PaymentType.BANK_TRANSFER,
         models.PaymentType.INTERNAL_TRANSFER,
@@ -107,9 +128,16 @@ class ExpeditureAdminForm(ExpediturePaymentMixin):
         is_imported = self.instance.import_info and self.instance.import_info.imported_at and not self.instance.import_info.error
         is_internal = self.instance.payment_type == models.PaymentType.INTERNAL_TRANSFER
 
-        if self.instance.paid or is_imported:
+        self.payment_locked = bool(self.instance.paid or is_imported)
+        self.paid_editable_fields = ()
+
+        if self.payment_locked:
+            if can_edit_paid(self.user, self.instance):
+                self.paid_editable_fields = tuple(f for f in self.PAID_EDITABLE_FIELDS if f in self.fields)
+
             for field_name, field in self.fields.items():
-                field.disabled = True
+                if field_name not in self.paid_editable_fields:
+                    field.disabled = True
 
         elif is_internal:
             for field_name, field in self.fields.items():
@@ -126,6 +154,13 @@ class ExpeditureAdminForm(ExpediturePaymentMixin):
 
     def save(self, commit=True):
         expenditure = super(forms.ModelForm, self).save(commit=False)
+
+        if self.payment_locked:
+            # Write only the fields that the user can edit. Do not change the
+            # payment details, because the payment is complete.
+            if commit and self.paid_editable_fields:
+                expenditure.save(update_fields=list(self.paid_editable_fields))
+            return expenditure
 
         if self.instance.payment_type in self.AUTOMATED_PAYMENT_TYPES:
             expenditure = self.save_payment_details(expenditure, commit=False)
@@ -176,6 +211,11 @@ class ExpeditureAdmin(admin.StackedInline):
 
     get_linked_ticket_link.short_description = _('Linked Co-financing')
 
+    def get_formset(self, request, obj=None, **kwargs):
+        # The form must know the user, because a permission unlocks some fields of a paid expenditure.
+        kwargs['form'] = type(self.form.__name__, (self.form,), {'user': request.user})
+        return super().get_formset(request, obj, **kwargs)
+
 
 class CofinancingAdminForm(forms.ModelForm):
     # A paid co-financing is an accounting record. An imported co-financing
@@ -183,6 +223,11 @@ class CofinancingAdminForm(forms.ModelForm):
     # amount or the flags of such a co-financing. The admin can edit its note,
     # because the note does not go to the bank.
     PAYMENT_LOCKED_EDITABLE_FIELDS = ('cofinancing_note',)
+    # A user with PAID_EDIT_PERMISSION can also edit these fields of a paid co-financing.
+    PAID_EDITABLE_FIELDS = ('accounting_info',)
+
+    # The admin inline sets the user of the request.
+    user = None
 
     cofinance_filter_grant = forms.ModelChoiceField(queryset=models.Grant.objects.none(), required=False, label=_('Filter by Grant'))
     cofinance_source_ticket = forms.ModelChoiceField(queryset=models.Ticket.objects.all(), required=False, label=_('Source ticket'))
@@ -201,6 +246,11 @@ class CofinancingAdminForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.payment_locked = False
+        # The fields of this row that the admin can edit when the row is locked.
+        self.locked_editable_fields = self.PAYMENT_LOCKED_EDITABLE_FIELDS
+        # Tell if the admin can edit the accounting info of the transfer when this row is locked.
+        self.source_accounting_info_editable = False
+        linked = None
 
         available_accounts = FioPaymentManager.get_available_accounts()
         self.fields['cofinance_source_account'].choices = [('', '---------')] + [(acc, acc) for acc in available_accounts]
@@ -232,7 +282,7 @@ class CofinancingAdminForm(forms.ModelForm):
                 # Use the same lock as the expenditure inline on the source ticket.
                 # Only the transfer goes to the bank, thus only the transfer is imported.
                 linked_is_imported = linked.import_info and linked.import_info.imported_at and not linked.import_info.error
-                if linked.paid or linked_is_imported:
+                if (linked.paid or linked_is_imported) and not can_edit_paid(self.user, linked):
                     self.fields['cofinance_source_accounting_info'].disabled = True
 
             elif self.instance.source_account:
@@ -242,8 +292,14 @@ class CofinancingAdminForm(forms.ModelForm):
             self.payment_locked = bool(self.instance.paid or is_imported)
 
             if self.payment_locked:
+                if can_edit_paid(self.user, self.instance):
+                    self.locked_editable_fields += self.PAID_EDITABLE_FIELDS
+                self.source_accounting_info_editable = bool(linked and not self.fields['cofinance_source_accounting_info'].disabled)
+
                 for field_name, field in self.fields.items():
-                    if field_name not in self.PAYMENT_LOCKED_EDITABLE_FIELDS:
+                    if field_name == 'cofinance_source_accounting_info':
+                        field.disabled = not self.source_accounting_info_editable
+                    elif field_name not in self.locked_editable_fields:
                         field.disabled = True
 
         self.fields['cofinance_filter_grant'].queryset = models.Grant.objects.filter(grant_filter).distinct()
@@ -269,11 +325,17 @@ class CofinancingAdminForm(forms.ModelForm):
         expenditure = super().save(commit=False)
 
         if self.payment_locked:
-            # The admin can change only the note. Do not send the co-financing
-            # to process_cofinancing_link(). That function writes the amount,
-            # the description and the internal transfer again.
+            # The admin can change only the note and, with PAID_EDIT_PERMISSION,
+            # the accounting info. Do not send the co-financing to
+            # process_cofinancing_link(). That function writes the amount, the
+            # description and the internal transfer again.
             if commit:
-                expenditure.save(update_fields=['cofinancing_note'])
+                expenditure.save(update_fields=list(self.locked_editable_fields))
+
+                linked = expenditure.linked_expenditure
+                if linked and self.source_accounting_info_editable:
+                    linked.accounting_info = self.cleaned_data.get('cofinance_source_accounting_info') or ''
+                    linked.save(update_fields=['accounting_info'])
             return expenditure
 
         expenditure.payment_type = models.PaymentType.INCOME
@@ -323,6 +385,11 @@ class CofinancingAdmin(admin.StackedInline):
         return "-"
 
     get_linked_ticket.short_description = _('Linked ticket')
+
+    def get_formset(self, request, obj=None, **kwargs):
+        # The form must know the user, because a permission unlocks some fields of a paid co-financing.
+        kwargs['form'] = type(self.form.__name__, (self.form,), {'user': request.user})
+        return super().get_formset(request, obj, **kwargs)
 
 
 class PreexpeditureAdmin(admin.TabularInline):

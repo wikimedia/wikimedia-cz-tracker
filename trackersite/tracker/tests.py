@@ -3034,6 +3034,15 @@ class CofinancingPairTestCase(TestCase):
         self.request = RequestFactory().post('/')
         self.request.user = User.objects.create_superuser(username='admin', password='bar', email='test@test')
 
+    def _use_admin_without_paid_permission(self):
+        """Use an admin that can edit expenditures, but not paid expenditures."""
+        user = User.objects.create_user(username='staff', password='bar', is_staff=True)
+        user.user_permissions.add(*Permission.objects.filter(
+            content_type__app_label='tracker',
+            codename__in=('add_expediture', 'change_expediture', 'delete_expediture', 'view_expediture'),
+        ))
+        self.request.user = User.objects.get(pk=user.pk)
+
     def _formset(self, inline_class, ticket, rows=None):
         """
         Build the formset of one admin inline, as the ticket change page does.
@@ -3172,6 +3181,7 @@ class AdminCofinancingAccountingInfoTests(CofinancingPairTestCase):
         self.assertEqual('3134j', cofinancing_formset.forms[0].fields['cofinance_source_accounting_info'].initial)
 
     def test_accounting_info_is_locked_when_pair_is_paid(self):
+        self._use_admin_without_paid_permission()
         self.transfer.mark_paid()
 
         income_formset = self._formset(CofinancingAdmin, self.target, [self._income_row('3134k', '3134l')])
@@ -3193,6 +3203,45 @@ class AdminCofinancingAccountingInfoTests(CofinancingPairTestCase):
         self.assertEqual('', self.income.accounting_info)
         self.assertEqual('', self.transfer.accounting_info)
 
+    def test_permission_unlocks_accounting_info_when_pair_is_paid(self):
+        self.transfer.mark_paid()
+
+        income_formset = self._formset(CofinancingAdmin, self.target, [self._income_row('3134q', '3134r', wage='on')])
+        form = income_formset.forms[0]
+        self.assertFalse(form.fields['accounting_info'].disabled)
+        self.assertFalse(form.fields['cofinance_source_accounting_info'].disabled)
+        self.assertTrue(form.fields['cofinance_amount'].disabled)
+        self.assertTrue(form.fields['wage'].disabled)
+        self.assertTrue(income_formset.is_valid(), income_formset.errors)
+        income_formset.save()
+
+        self.income.refresh_from_db()
+        self.transfer.refresh_from_db()
+        self.assertEqual('3134q', self.income.accounting_info)
+        self.assertEqual('3134r', self.transfer.accounting_info)
+        self.assertEqual(Decimal('-500.00'), self.income.amount)
+        self.assertFalse(self.income.wage)
+        self.assertTrue(self.income.paid)
+
+        transfer_formset = self._formset(ExpeditureAdmin, self.source, [{
+            'id': str(self.transfer.pk),
+            'description': 'Corrected description',
+            'accounting_info': '3134s',
+            'amount': '1.00',
+        }])
+        form = transfer_formset.forms[0]
+        self.assertFalse(form.fields['accounting_info'].disabled)
+        self.assertFalse(form.fields['description'].disabled)
+        self.assertTrue(form.fields['amount'].disabled)
+        self.assertTrue(transfer_formset.is_valid(), transfer_formset.errors)
+        transfer_formset.save()
+
+        self.transfer.refresh_from_db()
+        self.assertEqual('3134s', self.transfer.accounting_info)
+        self.assertEqual('Corrected description', self.transfer.description)
+        self.assertEqual(Decimal('500.00'), self.transfer.amount)
+        self.assertTrue(self.transfer.paid)
+
     def test_source_accounting_info_is_locked_when_transfer_is_imported(self):
         self.transfer.accounting_info = '3134n'
         self.transfer.import_info = ImportInfo.objects.create(order_number='123')
@@ -3205,6 +3254,80 @@ class AdminCofinancingAccountingInfoTests(CofinancingPairTestCase):
 
         self.transfer.refresh_from_db()
         self.assertEqual('3134n', self.transfer.accounting_info)
+
+
+class PaidExpenditureAdminTests(CofinancingPairTestCase):
+    """
+    A paid expenditure is locked in the admin. A user with the
+    edit_paid_expenditures permission can still edit its description and
+    its accounting info.
+    """
+
+    def setUp(self):
+        super().setUp()
+        self.payment_info = PaymentInfo.objects.create(account_number='2000145399/0800', variable_symbol='123')
+        self.expenditure = Expediture.objects.create(
+            ticket=self.source, description='Train ticket', amount=100, accounting_info='old',
+            payment_type=PaymentType.BANK_TRANSFER, payment_info=self.payment_info,
+        )
+
+    def _save_row(self):
+        formset = self._formset(ExpeditureAdmin, self.source, [{
+            'id': str(self.expenditure.pk),
+            'description': 'Train ticket to Brno',
+            'accounting_info': 'new',
+            'amount': '999.00',
+            'variable_symbol': '999',
+        }])
+        form = next(f for f in formset.forms if f.instance.pk == self.expenditure.pk)
+        self.assertTrue(formset.is_valid(), formset.errors)
+        formset.save()
+        self.expenditure.refresh_from_db()
+        return form
+
+    def _assert_payment_unchanged(self):
+        self.payment_info.refresh_from_db()
+        self.assertEqual(Decimal('100.00'), self.expenditure.amount)
+        self.assertEqual(PaymentType.BANK_TRANSFER, self.expenditure.payment_type)
+        self.assertEqual(self.payment_info, self.expenditure.payment_info)
+        self.assertEqual('123', self.payment_info.variable_symbol)
+        self.assertTrue(self.expenditure.paid)
+
+    def test_permission_unlocks_description_and_accounting_info(self):
+        self.expenditure.mark_paid()
+
+        form = self._save_row()
+        self.assertFalse(form.fields['description'].disabled)
+        self.assertFalse(form.fields['accounting_info'].disabled)
+        for name in ('amount', 'payment_type', 'paid', 'variable_symbol', 'wage'):
+            self.assertTrue(form.fields[name].disabled, name)
+
+        self.assertEqual('Train ticket to Brno', self.expenditure.description)
+        self.assertEqual('new', self.expenditure.accounting_info)
+        self._assert_payment_unchanged()
+
+    def test_paid_expenditure_is_locked_without_permission(self):
+        self._use_admin_without_paid_permission()
+        self.expenditure.mark_paid()
+
+        form = self._save_row()
+        self.assertTrue(form.fields['description'].disabled)
+        self.assertTrue(form.fields['accounting_info'].disabled)
+
+        self.assertEqual('Train ticket', self.expenditure.description)
+        self.assertEqual('old', self.expenditure.accounting_info)
+        self._assert_payment_unchanged()
+
+    def test_imported_expenditure_stays_locked_with_permission(self):
+        self.expenditure.import_info = ImportInfo.objects.create(order_number='123', imported_at=timezone.now())
+        self.expenditure.save()
+
+        form = self._save_row()
+        self.assertTrue(form.fields['description'].disabled)
+        self.assertTrue(form.fields['accounting_info'].disabled)
+
+        self.assertEqual('Train ticket', self.expenditure.description)
+        self.assertEqual('old', self.expenditure.accounting_info)
 
 
 class CofinancingWageTests(CofinancingPairTestCase):
@@ -3271,6 +3394,7 @@ class CofinancingWageTests(CofinancingPairTestCase):
         self.assertFalse(self.income.wage)
 
     def test_admin_locks_wage_when_pair_is_paid(self):
+        self._use_admin_without_paid_permission()
         self.transfer.mark_paid()
 
         income_formset = self._formset(CofinancingAdmin, self.target, [self._income_row('', wage='on')])
@@ -3386,6 +3510,7 @@ class CofinancingNoteTests(CofinancingPairTestCase):
         self.assertEqual('', exp.get_cofinancing_note())
 
     def test_note_of_paid_pair_is_editable(self):
+        self._use_admin_without_paid_permission()
         self.transfer.mark_paid()
 
         formset = self._formset(CofinancingAdmin, self.target, [
