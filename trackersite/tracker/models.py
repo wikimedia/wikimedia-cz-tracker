@@ -1407,7 +1407,7 @@ class Expediture(Model):
         verbose_name = _('Ticket expediture')
         verbose_name_plural = _('Ticket expeditures')
         permissions = (
-            ("edit_paid_expenditures", "Can edit the description and the accounting info of a paid expenditure"),
+            ("edit_paid_expenditures", "Can edit the description, the accounting info and the wage of a paid expenditure"),
         )
 
 

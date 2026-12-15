@@ -3210,8 +3210,8 @@ class AdminCofinancingAccountingInfoTests(CofinancingPairTestCase):
         form = income_formset.forms[0]
         self.assertFalse(form.fields['accounting_info'].disabled)
         self.assertFalse(form.fields['cofinance_source_accounting_info'].disabled)
+        self.assertFalse(form.fields['wage'].disabled)
         self.assertTrue(form.fields['cofinance_amount'].disabled)
-        self.assertTrue(form.fields['wage'].disabled)
         self.assertTrue(income_formset.is_valid(), income_formset.errors)
         income_formset.save()
 
@@ -3220,7 +3220,8 @@ class AdminCofinancingAccountingInfoTests(CofinancingPairTestCase):
         self.assertEqual('3134q', self.income.accounting_info)
         self.assertEqual('3134r', self.transfer.accounting_info)
         self.assertEqual(Decimal('-500.00'), self.income.amount)
-        self.assertFalse(self.income.wage)
+        self.assertTrue(self.income.wage)
+        self.assertFalse(self.transfer.wage)
         self.assertTrue(self.income.paid)
 
         transfer_formset = self._formset(ExpeditureAdmin, self.source, [{
@@ -3259,8 +3260,8 @@ class AdminCofinancingAccountingInfoTests(CofinancingPairTestCase):
 class PaidExpenditureAdminTests(CofinancingPairTestCase):
     """
     A paid expenditure is locked in the admin. A user with the
-    edit_paid_expenditures permission can still edit its description and
-    its accounting info.
+    edit_paid_expenditures permission can still edit its description, its
+    accounting info and its wage flag.
     """
 
     def setUp(self):
@@ -3276,6 +3277,7 @@ class PaidExpenditureAdminTests(CofinancingPairTestCase):
             'id': str(self.expenditure.pk),
             'description': 'Train ticket to Brno',
             'accounting_info': 'new',
+            'wage': 'on',
             'amount': '999.00',
             'variable_symbol': '999',
         }])
@@ -3293,17 +3295,18 @@ class PaidExpenditureAdminTests(CofinancingPairTestCase):
         self.assertEqual('123', self.payment_info.variable_symbol)
         self.assertTrue(self.expenditure.paid)
 
-    def test_permission_unlocks_description_and_accounting_info(self):
+    def test_permission_unlocks_description_accounting_info_and_wage(self):
         self.expenditure.mark_paid()
 
         form = self._save_row()
-        self.assertFalse(form.fields['description'].disabled)
-        self.assertFalse(form.fields['accounting_info'].disabled)
-        for name in ('amount', 'payment_type', 'paid', 'variable_symbol', 'wage'):
+        for name in ('description', 'accounting_info', 'wage'):
+            self.assertFalse(form.fields[name].disabled, name)
+        for name in ('amount', 'payment_type', 'paid', 'variable_symbol'):
             self.assertTrue(form.fields[name].disabled, name)
 
         self.assertEqual('Train ticket to Brno', self.expenditure.description)
         self.assertEqual('new', self.expenditure.accounting_info)
+        self.assertTrue(self.expenditure.wage)
         self._assert_payment_unchanged()
 
     def test_paid_expenditure_is_locked_without_permission(self):
@@ -3311,11 +3314,12 @@ class PaidExpenditureAdminTests(CofinancingPairTestCase):
         self.expenditure.mark_paid()
 
         form = self._save_row()
-        self.assertTrue(form.fields['description'].disabled)
-        self.assertTrue(form.fields['accounting_info'].disabled)
+        for name in ('description', 'accounting_info', 'wage'):
+            self.assertTrue(form.fields[name].disabled, name)
 
         self.assertEqual('Train ticket', self.expenditure.description)
         self.assertEqual('old', self.expenditure.accounting_info)
+        self.assertFalse(self.expenditure.wage)
         self._assert_payment_unchanged()
 
     def test_imported_expenditure_stays_locked_with_permission(self):
@@ -3323,11 +3327,12 @@ class PaidExpenditureAdminTests(CofinancingPairTestCase):
         self.expenditure.save()
 
         form = self._save_row()
-        self.assertTrue(form.fields['description'].disabled)
-        self.assertTrue(form.fields['accounting_info'].disabled)
+        for name in ('description', 'accounting_info', 'wage'):
+            self.assertTrue(form.fields[name].disabled, name)
 
         self.assertEqual('Train ticket', self.expenditure.description)
         self.assertEqual('old', self.expenditure.accounting_info)
+        self.assertFalse(self.expenditure.wage)
 
 
 class CofinancingWageTests(CofinancingPairTestCase):

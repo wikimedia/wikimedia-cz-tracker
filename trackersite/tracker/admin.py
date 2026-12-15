@@ -63,7 +63,7 @@ PAID_EDIT_PERMISSION = 'tracker.edit_paid_expenditures'
 
 def can_edit_paid(user, expenditure):
     """
-    Tell if the user can edit the description and the accounting info of a paid expenditure.
+    Tell if the user can edit the description, the accounting info and the wage flag of a paid expenditure.
 
     The permission applies only to a paid expenditure. An imported expenditure
     that is not paid is an order at the bank. The payment sync can find the
@@ -75,7 +75,7 @@ def can_edit_paid(user, expenditure):
 
 class ExpeditureAdminForm(ExpediturePaymentMixin):
     # The fields that a user with PAID_EDIT_PERMISSION can edit on a paid expenditure.
-    PAID_EDITABLE_FIELDS = ('description', 'accounting_info')
+    PAID_EDITABLE_FIELDS = ('description', 'accounting_info', 'wage')
 
     # The admin inline sets the user of the request.
     user = None
@@ -224,7 +224,7 @@ class CofinancingAdminForm(forms.ModelForm):
     # because the note does not go to the bank.
     PAYMENT_LOCKED_EDITABLE_FIELDS = ('cofinancing_note',)
     # A user with PAID_EDIT_PERMISSION can also edit these fields of a paid co-financing.
-    PAID_EDITABLE_FIELDS = ('accounting_info',)
+    PAID_EDITABLE_FIELDS = ('accounting_info', 'wage')
 
     # The admin inline sets the user of the request.
     user = None
@@ -326,7 +326,7 @@ class CofinancingAdminForm(forms.ModelForm):
 
         if self.payment_locked:
             # The admin can change only the note and, with PAID_EDIT_PERMISSION,
-            # the accounting info. Do not send the co-financing to
+            # the accounting info and the wage flag. Do not send the co-financing to
             # process_cofinancing_link(). That function writes the amount, the
             # description and the internal transfer again.
             if commit:
