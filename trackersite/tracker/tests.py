@@ -2860,6 +2860,142 @@ class CofinancingFromAccountImportTests(TestCase):
         self.assertFalse(self._reload_income().paid)
 
 
+@override_settings(FIO_API_TOKENS={'2000145399/2010': 'grant_token'})
+class FioIncomingPaymentTests(TestCase):
+    """
+    The money of a co-financing can come from an account that the tracker
+    cannot read. Only the statement of the grant account then shows it.
+    """
+
+    GRANT_ACCOUNT = '2000145399/2010'
+
+    def setUp(self):
+        self.grant = Grant.objects.create(full_name='g', short_name='g', slug='g', source_bank_account=self.GRANT_ACCOUNT)
+        self.topic = Topic.objects.create(name='topic', grant=self.grant)
+        self.ticket = Ticket.objects.create(name='target', topic=self.topic)
+        self.income = Expediture.objects.create(
+            ticket=self.ticket, description='income', amount=0, payment_type=PaymentType.INCOME,
+        )
+        # The source is a foreign currency account without a token.
+        PaymentService.process_cofinancing_link(self.income, None, '2900000001/2010', Decimal('8730.04'))
+        Expediture.objects.filter(id=self.income.id).update(accounting_info='3156f_ko')
+
+    def _income(self):
+        return Expediture.objects.get(id=self.income.id)
+
+    def _sync(self, mock_get, *transactions, **kwargs):
+        mock_get.return_value = FioPaymentManagerTests._fio_response(*transactions)
+        return FioPaymentManager().sync_transactions(**kwargs)
+
+    @staticmethod
+    def _incoming(amount=8730.04, message='Proplacení nákladů', comment='WMCZ ticket #3156f_ko; Proplacení nákladů',
+                  transaction_id='99001'):
+        # The counterparty of an incoming payment is the sender.
+        return FioPaymentManagerTests._fio_transaction(
+            amount, message, comment=comment, account='2900000001', bank='2010', transaction_id=transaction_id,
+        )
+
+    @patch('tracker.fio.requests.get')
+    def test_sync_matches_reference_in_the_comment_of_the_receiving_account(self, mock_get):
+        report = self._sync(mock_get, self._incoming())
+
+        self.assertEqual([], report['errors'])
+        self.assertEqual(1, report['marked_paid'], report)
+        self.assertTrue(self._income().paid)
+        reconciled = ReconciledTransaction.objects.get(transaction_id='99001')
+        self.assertEqual(self.income.id, reconciled.expediture_id)
+        self.assertEqual(Decimal('8730.04'), reconciled.amount)
+
+    @patch('tracker.fio.requests.get')
+    def test_sync_matches_the_cofinancing_message(self, mock_get):
+        Expediture.objects.filter(id=self.income.id).update(accounting_info='')
+
+        report = self._sync(mock_get, self._incoming(
+            message=f'Kofinancování ticketu #{self.ticket.id}_ko', comment=None,
+        ))
+
+        self.assertEqual(1, report['marked_paid'], report)
+        self.assertTrue(self._income().paid)
+
+    @patch('tracker.fio.requests.get')
+    def test_sync_needs_the_amount(self, mock_get):
+        report = self._sync(mock_get, self._incoming(amount=8730.05))
+
+        self.assertEqual(0, report['marked_paid'], report)
+        self.assertFalse(self._income().paid)
+
+    @patch('tracker.fio.requests.get')
+    def test_sync_needs_the_reference(self, mock_get):
+        report = self._sync(mock_get, self._incoming(comment='WMCZ ticket #3156f'))
+
+        self.assertEqual(0, report['marked_paid'], report)
+        self.assertFalse(self._income().paid)
+
+    @override_settings(FIO_API_TOKENS={'2000145399/2010': 'grant_token', '2000145401/2010': 'other_token'})
+    @patch('tracker.fio.requests.get')
+    def test_sync_needs_the_grant_account_as_the_receiver(self, mock_get):
+        report = self._sync(mock_get, self._incoming(), accounts=['2000145401'])
+
+        self.assertEqual(0, report['marked_paid'], report)
+        self.assertFalse(self._income().paid)
+
+    @patch('tracker.fio.requests.get')
+    def test_sync_does_not_pay_an_expenditure_with_incoming_money(self, mock_get):
+        exp = Expediture.objects.create(
+            ticket=self.ticket, description='invoice', amount=Decimal('8730.04'),
+            payment_type=PaymentType.BANK_TRANSFER, accounting_info='3156h',
+        )
+
+        report = self._sync(mock_get, self._incoming(comment='WMCZ ticket #3156h'))
+
+        self.assertEqual(0, report['marked_paid'], report)
+        exp.refresh_from_db()
+        self.assertFalse(exp.paid)
+
+    @patch('tracker.fio.requests.get')
+    def test_sync_pays_both_halves_of_a_cofinancing_from_ticket(self, mock_get):
+        source_grant = Grant.objects.create(full_name='s', short_name='s', slug='s', source_bank_account='2900000001/2010')
+        source = Ticket.objects.create(name='source', topic=Topic.objects.create(name='s', grant=source_grant))
+        income = Expediture.objects.create(ticket=self.ticket, description='income 2', amount=0, payment_type=PaymentType.INCOME)
+        PaymentService.process_cofinancing_link(income, source, None, Decimal('100.00'))
+        Expediture.objects.filter(id=income.id).update(accounting_info='3156k')
+
+        report = self._sync(mock_get, self._incoming(amount=100.0, comment='Kofinancování ticketu #3156k_ko'))
+
+        self.assertEqual(1, report['marked_paid'], report)
+        income.refresh_from_db()
+        income.linked_expenditure.refresh_from_db()
+        self.assertTrue(income.paid)
+        self.assertTrue(income.linked_expenditure.paid)
+
+    @override_settings(FIO_API_TOKENS={'2000145399/2010': 'grant_token', '2900000001/2010': 'source_token'})
+    @patch('tracker.fio.requests.get')
+    def test_dry_run_counts_one_payment_seen_on_both_accounts(self, mock_get):
+        source_grant = Grant.objects.create(full_name='s', short_name='s', slug='s', source_bank_account='2900000001/2010')
+        source = Ticket.objects.create(name='source', topic=Topic.objects.create(name='s', grant=source_grant))
+        income = Expediture.objects.create(ticket=self.ticket, description='income 2', amount=0, payment_type=PaymentType.INCOME)
+        PaymentService.process_cofinancing_link(income, source, None, Decimal('100.00'))
+        Expediture.objects.filter(id=income.id).update(accounting_info='3156k')
+        message = 'Kofinancování ticketu #3156k_ko'
+
+        statements = {
+            'grant_token': FioPaymentManagerTests._fio_response(
+                self._incoming(amount=100.0, message=message, comment=None, transaction_id='99010'),
+            ),
+            'source_token': FioPaymentManagerTests._fio_response(
+                FioPaymentManagerTests._fio_transaction(
+                    -100.0, message, account='2000145399', bank='2010', transaction_id='99011',
+                ),
+            ),
+        }
+        mock_get.side_effect = lambda url, **kwargs: next(r for t, r in statements.items() if f'/{t}/' in url)
+
+        report = FioPaymentManager().sync_transactions(dry_run=True)
+
+        self.assertEqual([], report['errors'])
+        self.assertEqual(1, report['marked_paid'], report)
+
+
 class PopulateSourceAccountMigrationTests(TestCase):
     """Migration 0093 copies the source account from the description."""
 

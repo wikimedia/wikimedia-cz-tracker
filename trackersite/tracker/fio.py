@@ -588,6 +588,78 @@ class FioPaymentManager:
 
         return matches
 
+    def _incoming_references(self, expediture):
+        """
+        Give the references that can name an income row on an incoming payment.
+
+        An order from the tracker carries the co-financing message. An operator
+        who pays by hand, or who writes the reference in the comment of the
+        receiving account, uses the usual 'WMCZ ticket #<accounting info>'.
+        Accept both forms.
+        """
+        number = expediture.accounting_info or expediture.ticket_id
+        return (self._get_payment_message(expediture), f"WMCZ ticket #{number}")
+
+    def _incoming_matches(self, account, abs_amount, message, consumed):
+        """
+        Find the income rows that one incoming payment on an account pays.
+
+        The money of a co-financing can come from an account that the tracker
+        cannot read, for example a foreign currency account. Then only the
+        statement of the receiving account shows the payment. The income row
+        receives the money on the account of its grant. Thus the payment must
+        arrive on that account, with the amount of the row and its reference.
+
+        The sender is not compared. A payment in a foreign currency comes from
+        an account that the row does not always record.
+        """
+        candidates = Expediture.objects.filter(
+            paid=False,
+            payment_type=PaymentType.INCOME,
+            amount=-abs_amount,
+        ).exclude(
+            id__in=consumed
+        ).select_related('ticket__topic__grant', 'linked_expenditure')
+
+        matches = []
+        for expediture in candidates:
+            target_account = expediture.get_target_account()
+            if not target_account or self.normalize_account(target_account) != account:
+                continue
+
+            references = self._incoming_references(expediture)
+            if any(self._message_matches(reference, message) for reference in references):
+                matches.append(expediture)
+
+        return matches
+
+    def _outgoing_matches(self, transaction, abs_amount, message, consumed):
+        """Find the expenditures that one outgoing payment pays."""
+        id_instruction = str(transaction.get('column17', {}).get('value', '')) if transaction.get('column17') else None
+        target_acc = str(transaction.get('column2', {}).get('value', '')) if transaction.get('column2') else None
+        bank_code = str(transaction.get('column3', {}).get('value', '')) if transaction.get('column3') else None
+        full_target_account = f"{target_acc}/{bank_code}" if target_acc and bank_code else None
+
+        # Every unpaid expenditure is a candidate. An ImportInfo row says that a
+        # Fio order is live, not that the bank never paid, and it goes away when
+        # the order expires. Thus it cannot decide who is eligible.
+        # _match_strength() refuses the payment types that carry no reference of
+        # ours, and ReconciledTransaction stops a transaction from paying twice.
+        query = Q(paid=False)
+
+        match_q = Q(amount=abs_amount)
+        # The income row of a co-financing from an account goes to the bank, but
+        # it keeps a negative amount.
+        match_q |= Q(payment_type=PaymentType.INCOME, linked_expenditure__isnull=True, amount=-abs_amount)
+        if id_instruction:
+            match_q |= Q(import_info__order_number=id_instruction or '')
+
+        candidates = Expediture.objects.filter(query & match_q).exclude(
+            id__in=consumed
+        ).select_related('import_info', 'payment_info', 'linked_expenditure')
+
+        return self._best_matches(candidates, abs_amount, id_instruction, message, full_target_account)
+
     def sync_transactions(self, days_back=14, expiry_days=1, dry_run=False, accounts=None):
         """
         Read the bank statements and mark the expenditures that the bank paid.
@@ -597,8 +669,11 @@ class FioPaymentManager:
         operator can have reconciled by hand already.
 
         Set accounts to a list of account numbers to reconcile only the
-        payments from those accounts. The default reads every registered
+        payments on those accounts. The default reads every registered
         account.
+
+        An outgoing payment can pay any expenditure. An incoming payment can
+        only pay the income row of a co-financing, see _incoming_matches().
         """
         tokens = self._select_tokens(accounts)
 
@@ -635,7 +710,7 @@ class FioPaymentManager:
                         continue
 
                     amount = t.get('column1', {}).get('value', 0) if t.get('column1') else 0
-                    if amount >= 0:
+                    if amount == 0:
                         continue
 
                     # Fio sends the amount as a JSON float, but the expenditure
@@ -654,39 +729,20 @@ class FioPaymentManager:
                     if transaction_id and ReconciledTransaction.objects.filter(transaction_id=transaction_id).exists():
                         continue
 
-                    id_instruction = str(t.get('column17', {}).get('value', '')) if t.get('column17') else None
                     message = self._reference_text(t)
-                    target_acc = str(t.get('column2', {}).get('value', '')) if t.get('column2') else None
-                    bank_code = str(t.get('column3', {}).get('value', '')) if t.get('column3') else None
-                    full_target_account = f"{target_acc}/{bank_code}" if target_acc and bank_code else None
 
-                    # Every unpaid expenditure is a candidate. An ImportInfo row
-                    # says that a Fio order is live, not that the bank never
-                    # paid, and it goes away when the order expires. Thus it
-                    # cannot decide who is eligible. _match_strength() refuses
-                    # the payment types that carry no reference of ours, and
-                    # ReconciledTransaction stops a transaction from paying
-                    # twice.
-                    query = Q(paid=False)
-
-                    match_q = Q(amount=abs_amount)
-                    # The income row of a co-financing from an account goes to
-                    # the bank, but it keeps a negative amount.
-                    match_q |= Q(payment_type=PaymentType.INCOME, linked_expenditure__isnull=True, amount=-abs_amount)
-                    if id_instruction:
-                        match_q |= Q(import_info__order_number=id_instruction or '')
-
-                    candidates = Expediture.objects.filter(query & match_q).exclude(
-                        id__in=consumed
-                    ).select_related('import_info', 'payment_info', 'linked_expenditure')
-
-                    matches = self._best_matches(candidates, abs_amount, id_instruction, message, full_target_account)
+                    if amount < 0:
+                        matches = self._outgoing_matches(t, abs_amount, message, consumed)
+                    else:
+                        # An incoming payment can only pay a co-financing to
+                        # a ticket of this account.
+                        matches = self._incoming_matches(account, abs_amount, message, consumed)
 
                     if len(matches) > 1:
                         matched_ids = ', '.join(str(exp.id) for exp in matches)
                         logger.warning(
                             f"Ambiguous Fio transaction on account {account} "
-                            f"(amount {abs_amount}, order number {id_instruction}, message {message!r}): "
+                            f"(amount {amount}, message {message!r}): "
                             f"expenditures {matched_ids} match equally well."
                         )
                         report['errors'].append(
@@ -698,6 +754,11 @@ class FioPaymentManager:
                     if matches:
                         matched = matches[0]
                         consumed.add(matched.id)
+                        # mark_paid() also pays the other half of a
+                        # co-financing. The statement of the other account
+                        # shows the same money, and it must not pay it again.
+                        if matched.linked_expenditure_id:
+                            consumed.add(matched.linked_expenditure_id)
 
                         report['marked_paid'] += 1
                         report['matches'].append(

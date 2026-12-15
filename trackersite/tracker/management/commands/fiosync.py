@@ -30,7 +30,7 @@ class Command(BaseCommand):
             dest='accounts',
             metavar='ACCOUNT',
             help=(
-                'Reconcile only the payments from this account. The bank code is optional. '
+                'Reconcile only the payments on this account. The bank code is optional. '
                 'Repeat the option for more accounts. The default reads every registered account.'
             ),
         )
