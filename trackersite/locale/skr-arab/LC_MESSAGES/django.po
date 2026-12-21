@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 ""
-"PO-Revision-Date: 2026-12-07 12:07:04+0000\n"
+"PO-Revision-Date: 2026-12-21 12:08:48+0000\n"
 "X-POT-Import-Date: 2026-12-03 22:30:26+0000\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -321,7 +321,7 @@ msgstr "رقم"
 
 #: tracker/admin.py:192
 msgid "Source accounting info"
-msgstr ""
+msgstr "ماخذ حسابداری معلومات"
 
 #: tracker/admin.py:260
 msgid "You must enter a positive amount for co-financing."
@@ -1161,7 +1161,7 @@ msgstr "خرابی"
 
 #: tracker/models.py:1189
 msgid "Fio transaction ID"
-msgstr ""
+msgstr "Fio لین دین ID"
 
 #: tracker/models.py:1190
 msgid "account"
@@ -1178,7 +1178,7 @@ msgstr "رقم"
 
 #: tracker/models.py:1193
 msgid "payment reference"
-msgstr ""
+msgstr "ادائیگی حوالہ"
 
 #: tracker/models.py:1195 tracker/templates/tracker/ticket_form.html:25
 msgid "expediture"
@@ -1186,15 +1186,15 @@ msgstr "خرچہ"
 
 #: tracker/models.py:1198
 msgid "reconciled at"
-msgstr ""
+msgstr "مصالحت تھیا ویلے"
 
 #: tracker/models.py:1204
 msgid "Reconciled transaction"
-msgstr ""
+msgstr "مصالحت تھیا لین دین"
 
 #: tracker/models.py:1205
 msgid "Reconciled transactions"
-msgstr ""
+msgstr "مصالحت تھئے لین دین"
 
 #: tracker/models.py:1211
 msgid "Ticket this expediture belongs to"
@@ -1242,26 +1242,26 @@ msgstr "منسلک خرچ"
 
 #: tracker/models.py:1236
 msgid "co-financing note"
-msgstr ""
+msgstr "شریک مالی امداد نوٹ"
 
 #: tracker/models.py:1237
 msgid "Explain why the co-financing was made. The source ticket and the target ticket show this text."
-msgstr ""
+msgstr "بیان کرو جو شریک مالی امداد کیوں کیتی ڳئی۔ ماخذ ٹکٹ تے ہدف ٹکٹ ایہ متن ݙکھیندے ہن۔"
 
 #: tracker/models.py:1306
 #, python-brace-format
 msgid "Co-financing from ticket {ticket}"
-msgstr ""
+msgstr "ٹکٹ {ticket} توں شریک مالی امداد"
 
 #: tracker/models.py:1309
 #, python-brace-format
 msgid "Co-financing from account {account}"
-msgstr ""
+msgstr "کھاتے {account} توں شریک مالی امداد"
 
 #: tracker/models.py:1312
 #, python-brace-format
 msgid "Co-financing for ticket {ticket}"
-msgstr ""
+msgstr "ٹکٹ {ticket} کیتے شریک مالی امداد"
 
 #: tracker/models.py:1333
 #: tracker/templates/tracker/global_expediture_import.html:23
@@ -1286,7 +1286,7 @@ msgstr "رقم بیان نئیں کیتی ڳئی۔"
 
 #: tracker/models.py:1349
 msgid "Source account is not specified."
-msgstr ""
+msgstr "ماخذ کھاتہ کائنی ݙسایا ڳیا۔"
 
 #: tracker/models.py:1352
 msgid "Receiver's bank account is not specified."
