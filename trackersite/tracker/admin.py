@@ -119,14 +119,22 @@ class ExpeditureAdminForm(ExpediturePaymentMixin):
         self.fields['template_choice'].widget.attrs['data-templates'] = json.dumps(templates_data)
 
         if 'payment_type' in self.fields:
-            choices = [c for c in models.PaymentType.choices if c[0] != models.PaymentType.INCOME]
+            # Only the co-financing link makes an income row or an internal
+            # transfer. An internal transfer that an admin selects has no
+            # link, thus the import cannot pay it. Keep the current type of
+            # the row as a choice, because Django validates the value of a
+            # disabled field against the choices.
+            current_type = self.instance.payment_type if self.instance else None
+            choices = [
+                c for c in models.PaymentType.choices
+                if c[0] not in (models.PaymentType.INCOME, models.PaymentType.INTERNAL_TRANSFER) or c[0] == current_type
+            ]
             self.fields['payment_type'].choices = choices
 
         if self.instance and self.instance.payment_type in self.AUTOMATED_PAYMENT_TYPES and 'paid' in self.fields:
             self.fields['paid'].disabled = True
 
         is_imported = self.instance.import_info and self.instance.import_info.imported_at and not self.instance.import_info.error
-        is_internal = self.instance.payment_type == models.PaymentType.INTERNAL_TRANSFER
 
         self.payment_locked = bool(self.instance.paid or is_imported)
         self.paid_editable_fields = ()
@@ -139,7 +147,7 @@ class ExpeditureAdminForm(ExpediturePaymentMixin):
                 if field_name not in self.paid_editable_fields:
                     field.disabled = True
 
-        elif is_internal:
+        elif self.instance.is_cofinancing():
             for field_name, field in self.fields.items():
                 if field_name not in ('accounting_info', 'wage'):
                     field.disabled = True

@@ -411,16 +411,11 @@ class FrontendExpeditureFormSet(ExtraItemFormSet):
         for form in self.forms:
             if self.can_delete and self._should_delete_form(form):
                 instance = form.instance
-                if instance.pk:
-                    is_imported = instance.import_info and instance.import_info.imported_at and not instance.import_info.error
-                    is_income = instance.payment_type == PaymentType.INCOME
-                    is_internal = instance.payment_type == PaymentType.INTERNAL_TRANSFER
-
-                    if instance.paid or is_imported or is_income or is_internal:
-                        raise ValidationError(
-                            _('Cannot delete expenditure #%(id)s: It is locked (paid, imported, or co-financing).')
-                            % {'id': instance.pk}
-                        )
+                if instance.pk and instance.is_locked_for_user():
+                    raise ValidationError(
+                        _('Cannot delete expenditure #%(id)s: It is locked (paid, imported, or co-financing).')
+                        % {'id': instance.pk}
+                    )
 
 
 class ExpeditureForm(ExpediturePaymentMixin):
@@ -455,13 +450,11 @@ class ExpeditureForm(ExpediturePaymentMixin):
                 qs = qs | BankAccount.objects.filter(pk=saved_acc.pk)
 
             is_imported = self.instance.import_info and self.instance.import_info.imported_at and not self.instance.import_info.error
-            is_income = self.instance.payment_type == PaymentType.INCOME
-            is_internal = self.instance.payment_type == PaymentType.INTERNAL_TRANSFER
 
             if self.instance.paid or is_imported:
                 for field_name, field in self.fields.items():
                     field.disabled = True
-            elif is_income or is_internal:
+            elif self.instance.is_cofinancing():
                 for field_name, field in self.fields.items():
                     if field_name not in self.COFINANCING_EDITABLE_FIELDS:
                         field.disabled = True
@@ -485,13 +478,11 @@ class ExpeditureForm(ExpediturePaymentMixin):
 
         if self.instance and self.instance.pk:
             is_imported = self.instance.import_info and self.instance.import_info.imported_at and not self.instance.import_info.error
-            is_income = self.instance.payment_type == PaymentType.INCOME
-            is_internal = self.instance.payment_type == PaymentType.INTERNAL_TRANSFER
 
             if self.instance.paid or is_imported:
                 if self.has_changed():
                     raise ValidationError(_('You cannot edit this expenditure.'))
-            elif is_income or is_internal:
+            elif self.instance.is_cofinancing():
                 if set(self.changed_data) - set(self.COFINANCING_EDITABLE_FIELDS):
                     raise ValidationError(_('You cannot edit this expenditure.'))
 

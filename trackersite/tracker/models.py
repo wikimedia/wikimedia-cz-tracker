@@ -1238,8 +1238,7 @@ class Expediture(Model):
 
     def is_locked_for_user(self):
         is_imported = self.import_info and self.import_info.imported_at and not self.import_info.error
-        is_special_type = self.payment_type in ['income', 'internal_transfer']
-        return self.paid or is_imported or is_special_type
+        return self.paid or is_imported or self.is_cofinancing()
 
     def get_target_account(self):
         if self.payment_type == PaymentType.BANK_TRANSFER and self.payment_info:
@@ -1264,7 +1263,20 @@ class Expediture(Model):
         return self.ticket.topic.grant.source_bank_account
 
     def is_cofinancing(self):
-        return self.payment_type == 'internal_transfer' or self.payment_type == 'income'
+        """
+        Tell if this row is a part of a co-financing.
+
+        The co-financing link makes an income row. For a source ticket, it
+        also makes an internal transfer that points at the income row. An
+        internal transfer without this link is not a part of a co-financing.
+        An earlier version of the admin let an admin select the internal
+        transfer as the payment type, thus such rows can exist. Such a row is
+        an ordinary expenditure, thus a user can correct it or delete it.
+        """
+        if self.payment_type == PaymentType.INCOME:
+            return True
+
+        return self.payment_type == PaymentType.INTERNAL_TRANSFER and self.linked_expenditure_id is not None
 
     def get_cofinancing_note(self):
         """
@@ -1348,6 +1360,10 @@ class Expediture(Model):
             if not self.source_account:
                 return _('Source account is not specified.')
 
+        elif self.payment_type == PaymentType.INTERNAL_TRANSFER:
+            if not self.linked_expenditure_id:
+                return _('This internal transfer is not a part of a co-financing.')
+
         elif not self.payment_info or (not self.payment_info.saved_account and not self.payment_info.account_number):
             return _("Receiver's bank account is not specified.")
 
@@ -1383,7 +1399,15 @@ class Expediture(Model):
 
             return ExpenditureState.MISSING
 
-        if self.amount and (self.payment_type == PaymentType.INTERNAL_TRANSFER or (self.payment_info and (self.payment_info.saved_account or self.payment_info.account_number) and self.ticket.topic.grant.source_bank_account)):
+        if self.payment_type == PaymentType.INTERNAL_TRANSFER:
+            # The order pays to the grant account of the linked ticket.
+            # Without the link, the import cannot find the target account.
+            if self.amount and self.linked_expenditure_id:
+                return ExpenditureState.READY
+
+            return ExpenditureState.MISSING
+
+        if self.amount and self.payment_info and (self.payment_info.saved_account or self.payment_info.account_number) and self.ticket.topic.grant.source_bank_account:
             return ExpenditureState.READY
         else:
             return ExpenditureState.MISSING

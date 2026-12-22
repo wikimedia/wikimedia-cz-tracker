@@ -3765,6 +3765,140 @@ class CofinancingNoteTests(CofinancingPairTestCase):
         self.assertNotContains(response, 'name="expediture-0-description"')
 
 
+class OrphanInternalTransferTests(CofinancingPairTestCase):
+    """
+    Only the co-financing link makes an internal transfer. An earlier version
+    of the admin also let an admin select the internal transfer as the payment
+    type. Such a row has no linked row, thus it is not a part of a
+    co-financing. A user must be able to correct it or delete it, and the
+    import must not pay it.
+    """
+
+    def setUp(self):
+        super().setUp()
+        self.owner = User.objects.create_user(username='owner', password='bar')
+        self.source.requested_user = self.owner
+        self.source.save()
+
+        self.orphan = Expediture.objects.create(
+            ticket=self.source, description='Kofinanc I. ctvrtleti', amount=Decimal('-15000.00'),
+            payment_type=PaymentType.INTERNAL_TRANSFER,
+        )
+
+    def _admin_row(self, expenditure, **extra):
+        """Give the POST data of one row in the expenditure inline."""
+        row = {
+            'id': str(expenditure.pk),
+            'description': expenditure.description,
+            'amount': str(expenditure.amount),
+            'payment_type': expenditure.payment_type,
+            'accounting_info': expenditure.accounting_info,
+        }
+        row.update(extra)
+        return row
+
+    def _form_of(self, formset, expenditure):
+        return next(f for f in formset.forms if f.instance.pk == expenditure.pk)
+
+    def test_orphan_transfer_is_not_a_cofinancing(self):
+        self.assertFalse(self.orphan.is_cofinancing())
+        self.assertFalse(self.orphan.is_locked_for_user())
+
+        self.assertTrue(self.transfer.is_cofinancing())
+        self.assertTrue(self.transfer.is_locked_for_user())
+
+    def test_orphan_transfer_is_not_ready_for_import(self):
+        self.assertEqual(ExpenditureState.MISSING, self.orphan.get_computed_state())
+        self.assertEqual('This internal transfer is not a part of a co-financing.', self.orphan.get_import_block_reason())
+
+        self.assertEqual(ExpenditureState.READY, self.transfer.get_computed_state())
+
+    def test_admin_does_not_offer_internal_transfer(self):
+        plain = Expediture.objects.create(ticket=self.source, description='Train ticket', amount=100)
+
+        formset = self._formset(ExpeditureAdmin, self.source)
+
+        plain_choices = [c[0] for c in self._form_of(formset, plain).fields['payment_type'].choices]
+        self.assertNotIn(PaymentType.INTERNAL_TRANSFER, plain_choices)
+        self.assertNotIn(PaymentType.INCOME, plain_choices)
+
+        # A row of a co-financing keeps its type as a choice.
+        transfer_choices = [c[0] for c in self._form_of(formset, self.transfer).fields['payment_type'].choices]
+        self.assertIn(PaymentType.INTERNAL_TRANSFER, transfer_choices)
+
+    def test_admin_refuses_to_select_internal_transfer(self):
+        plain = Expediture.objects.create(ticket=self.source, description='Train ticket', amount=100)
+
+        formset = self._formset(ExpeditureAdmin, self.source, [
+            {'id': str(self.transfer.pk)},
+            self._admin_row(self.orphan),
+            self._admin_row(plain, payment_type=PaymentType.INTERNAL_TRANSFER),
+        ])
+
+        self.assertFalse(formset.is_valid())
+        self.assertIn('payment_type', self._form_of(formset, plain).errors)
+        plain.refresh_from_db()
+        self.assertEqual(PaymentType.BANK_TRANSFER, plain.payment_type)
+
+    def test_admin_deletes_orphan_transfer(self):
+        formset = self._formset(ExpeditureAdmin, self.source, [
+            {'id': str(self.transfer.pk)},
+            self._admin_row(self.orphan, DELETE='on'),
+        ])
+
+        self.assertFalse(self._form_of(formset, self.orphan).fields[DELETION_FIELD_NAME].disabled)
+        self.assertTrue(self._form_of(formset, self.transfer).fields[DELETION_FIELD_NAME].disabled)
+        self.assertTrue(formset.is_valid(), formset.errors)
+        formset.save()
+
+        self.assertFalse(Expediture.objects.filter(pk=self.orphan.pk).exists())
+        self.assertTrue(Expediture.objects.filter(pk=self.transfer.pk).exists())
+        self.assertTrue(Expediture.objects.filter(pk=self.income.pk).exists())
+
+    def test_admin_changes_orphan_transfer_to_bank_transfer(self):
+        formset = self._formset(ExpeditureAdmin, self.source, [
+            {'id': str(self.transfer.pk)},
+            self._admin_row(self.orphan, payment_type=PaymentType.BANK_TRANSFER, account_number='2000145399/0800'),
+        ])
+
+        self.assertTrue(formset.is_valid(), formset.errors)
+        formset.save()
+
+        self.orphan.refresh_from_db()
+        self.assertEqual(PaymentType.BANK_TRANSFER, self.orphan.payment_type)
+        self.assertEqual('2000145399/0800', self.orphan.payment_info.account_number)
+
+    def test_ticket_form_deletes_orphan_transfer(self):
+        self.client.force_login(self.owner)
+
+        response = self.client.get(reverse('edit_ticket', kwargs={'pk': self.source.id}))
+        self.assertEqual(200, response.status_code)
+        orphan_form = next(f for f in response.context['expeditures'].forms if f.instance.pk == self.orphan.pk)
+        self.assertFalse(orphan_form.fields['description'].disabled)
+
+        response = self.client.post(reverse('edit_ticket', kwargs={'pk': self.source.id}), {
+            'name': self.source.name,
+            'topic': self.source.topic.id,
+            'description': 'desc',
+            'deposit': '0',
+            'expediture-INITIAL_FORMS': '2',
+            'expediture-TOTAL_FORMS': '2',
+            'expediture-0-id': str(self.transfer.pk),
+            'expediture-1-id': str(self.orphan.pk),
+            'expediture-1-description': self.orphan.description,
+            'expediture-1-amount': str(self.orphan.amount),
+            'expediture-1-payment_type': PaymentType.INTERNAL_TRANSFER,
+            'expediture-1-DELETE': 'on',
+            'preexpediture-INITIAL_FORMS': '0',
+            'preexpediture-TOTAL_FORMS': '0',
+        })
+        self.assertRedirects(response, reverse('ticket_detail', kwargs={'pk': self.source.id}))
+
+        self.assertFalse(Expediture.objects.filter(pk=self.orphan.pk).exists())
+        self.assertTrue(Expediture.objects.filter(pk=self.transfer.pk).exists())
+        self.assertTrue(Expediture.objects.filter(pk=self.income.pk).exists())
+
+
 class FioMessageMatchingTests(SimpleTestCase):
     """
     Fio's message field can carry extra text around our payment reference, so
@@ -4776,6 +4910,17 @@ class GlobalTicketImportViewTests(TestCase):
         self.assertEqual([ticket.id], [summary['ticket'].id for summary in summaries])
         self.assertEqual(1, summaries[0]['ready_count'])
         self.assertEqual(1, response.context['ready_expenditures_count'])
+
+    def test_internal_transfer_without_link_is_missing_data(self):
+        ticket = Ticket.objects.create(name='orphan', topic=self.topic)
+        Expediture.objects.create(ticket=ticket, description='e', amount=100, payment_type=PaymentType.INTERNAL_TRANSFER)
+
+        response = self.client.get(reverse('global_expediture_import'))
+
+        summaries = response.context['ticket_summaries']
+        self.assertEqual([ticket.id], [summary['ticket'].id for summary in summaries])
+        self.assertEqual(0, summaries[0]['ready_count'])
+        self.assertEqual(1, summaries[0]['missing_count'])
 
     def test_cofinancing_from_ticket_lists_only_the_transfer(self):
         source = Ticket.objects.create(name='source', topic=self.topic)
