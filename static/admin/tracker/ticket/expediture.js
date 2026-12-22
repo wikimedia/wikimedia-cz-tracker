@@ -23,7 +23,7 @@ document.addEventListener( 'DOMContentLoaded', async () => {
 		}
 	}
 
-	const preexpeditureDiv = document.querySelector( '#preexpediture_set-group' );
+	const preexpeditureDiv = document.querySelector( '#preexpediture_set-wrapper' );
 	const expeditureDiv = document.querySelector( '#expediture_set-wrapper' );
 
 	function updatePreexpediture() {

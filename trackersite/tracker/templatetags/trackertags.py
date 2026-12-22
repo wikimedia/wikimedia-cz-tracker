@@ -54,7 +54,7 @@ def tracker_rich_text(value):
     return mark_safe(value)
 
 
-# Get sum of preexpediture amount, functions are used in admin/tabular.html
+# Get sum of preexpediture amount, used in admin/tracker/ticket/preexpediture.html
 @register.filter
 def get_total_preex(value, identificator):
     if not identificator:

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 10:42+0100\n"
+"POT-Creation-Date: 2026-12-22 14:19+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -334,90 +334,90 @@ msgstr ""
 msgid "Source accounting info"
 msgstr ""
 
-#: tracker/admin.py:324
+#: tracker/admin.py:331
 msgid "You must enter a positive amount for co-financing."
 msgstr ""
 
-#: tracker/admin.py:326
+#: tracker/admin.py:333
 msgid "You must select either a source ticket or a source account."
 msgstr ""
 
-#: tracker/admin.py:328
+#: tracker/admin.py:335
 msgid "Choose only one co-financing source, not both."
 msgstr ""
 
-#: tracker/admin.py:369
+#: tracker/admin.py:376
 msgid "Co-financing"
 msgstr ""
 
-#: tracker/admin.py:370
+#: tracker/admin.py:377
 msgid "Co-financings"
 msgstr ""
 
-#: tracker/admin.py:395
+#: tracker/admin.py:402
 #: tracker/templates/tracker/ticket_expediture_import.html:72
 #: tracker/templates/tracker/ticket_expediture_import.html:132
 #: tracker/templates/tracker/ticket_expediture_import.html:175
 msgid "Linked ticket"
 msgstr ""
 
-#: tracker/admin.py:408 tracker/admin.py:414
+#: tracker/admin.py:415 tracker/admin.py:421
 #: tracker/templates/tracker/ticket_expediture_import.html:59
 #: tracker/templates/tracker/ticket_expediture_import.html:120
 #: tracker/templates/tracker/ticketack_confirm_delete.html:10
 msgid "Type"
 msgstr ""
 
-#: tracker/admin.py:422
+#: tracker/admin.py:429
 msgid "Add ack"
 msgstr ""
 
-#: tracker/admin.py:554
+#: tracker/admin.py:561
 msgid "Mark selected topics as opened for new tickets"
 msgstr ""
 
-#: tracker/admin.py:561
+#: tracker/admin.py:568
 msgid "Mark selected topics as closed for new tickets"
 msgstr ""
 
-#: tracker/admin.py:596 tracker/models.py:931
+#: tracker/admin.py:603 tracker/models.py:931
 msgid "Source bank account"
 msgstr ""
 
-#: tracker/admin.py:597 tracker/models.py:932
+#: tracker/admin.py:604 tracker/models.py:932
 msgid ""
 "Number of the transparent account from which the funds will be disbursed"
 msgstr ""
 
-#: tracker/admin.py:602
+#: tracker/admin.py:609
 msgid "Modify this value by opening or closing topics in this grant to tickets"
 msgstr ""
 
-#: tracker/admin.py:627
+#: tracker/admin.py:634
 msgid "Main Template Info"
 msgstr ""
 
-#: tracker/admin.py:628
+#: tracker/admin.py:635
 msgid ""
 "You can use templates to quickly create new expenditures. Payment data will "
 "be automatically filled in for you."
 msgstr ""
 
-#: tracker/admin.py:631
+#: tracker/admin.py:638
 msgid "Payment Destination"
 msgstr ""
 
-#: tracker/admin.py:632
+#: tracker/admin.py:639
 msgid ""
 "Specify the recipient account. You must choose exactly one way to specify "
 "the account: either a saved account OR enter it manually."
 msgstr ""
 
-#: tracker/admin.py:635
+#: tracker/admin.py:642
 msgid "Symbols"
 msgstr ""
 
-#: tracker/admin.py:636
+#: tracker/admin.py:643
 msgid "Optional payment symbols."
 msgstr ""
 
@@ -1803,21 +1803,21 @@ msgstr ""
 msgid "ADD ACK"
 msgstr ""
 
-#: tracker/templates/admin/tracker/ticket/change_form.html:50
+#: tracker/templates/admin/tracker/ticket/change_form.html:52
 msgid "Ticket documents"
 msgstr ""
 
-#: tracker/templates/admin/tracker/ticket/change_form.html:53
+#: tracker/templates/admin/tracker/ticket/change_form.html:55
 #: tracker/templates/tracker/edit_ticket.html:20
 #: tracker/templates/tracker/ticket_detail.html:18
 msgid "edit ticket documents"
 msgstr ""
 
-#: tracker/templates/admin/tracker/ticket/change_form.html:60
+#: tracker/templates/admin/tracker/ticket/change_form.html:62
 msgid "There are no documents uploaded for this ticket."
 msgstr ""
 
-#: tracker/templates/admin/tracker/ticket/change_form.html:63
+#: tracker/templates/admin/tracker/ticket/change_form.html:65
 #: tracker/templates/tracker/ticket_detail.html:64
 #, python-format
 msgid "There is 1 document uploaded."
@@ -1826,8 +1826,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: tracker/templates/admin/tracker/ticket/expediture.html:7
-#: tracker/templates/admin/tracker/ticket/tabular.html:76
-#: tracker/templates/admin/tracker/ticket/tabular.html:86
+#: tracker/templates/admin/tracker/ticket/preexpediture.html:7
 #: tracker/templates/tracker/dumpaccounts/index.html:17
 #: tracker/templates/tracker/grant_table.html:34
 #: tracker/templates/tracker/topic_table.html:38
@@ -1836,26 +1835,8 @@ msgid "Total"
 msgstr ""
 
 #: tracker/templates/admin/tracker/ticket/expediture.html:10
-#: tracker/templates/admin/tracker/ticket/tabular.html:95
 #: tracker/templates/tracker/dumpaccounts/index.html:28
 msgid "Accepted"
-msgstr ""
-
-#: tracker/templates/admin/tracker/ticket/tabular.html:20
-msgid "Delete?"
-msgstr ""
-
-#: tracker/templates/admin/tracker/ticket/tabular.html:34
-#: tracker/templates/tracker/admin_index_override.html:27
-msgid "Change"
-msgstr ""
-
-#: tracker/templates/admin/tracker/ticket/tabular.html:34
-msgid "View"
-msgstr ""
-
-#: tracker/templates/admin/tracker/ticket/tabular.html:36
-msgid "View on site"
 msgstr ""
 
 #: tracker/templates/notification/notification_html.html:4
@@ -1944,6 +1925,10 @@ msgstr ""
 #: tracker/templates/tracker/ticketack_add.html:4
 #: tracker/templates/tracker/ticketack_add.html:8
 msgid "Add"
+msgstr ""
+
+#: tracker/templates/tracker/admin_index_override.html:27
+msgid "Change"
 msgstr ""
 
 #: tracker/templates/tracker/admin_index_override.html:39

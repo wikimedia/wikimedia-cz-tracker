@@ -32,8 +32,10 @@
 		</div>
 	{% elif inline_admin_formset.formset.prefix == 'expediture_set-2' %}
 		{% include "admin/tracker/ticket/expediture.html" %}
+	{% elif inline_admin_formset.formset.prefix == 'preexpediture_set' %}
+		{% include "admin/tracker/ticket/preexpediture.html" %}
 	{% else %}
-		{% include "admin/tracker/ticket/tabular.html" %}
+		{% include inline_admin_formset.opts.template %}
 	{% endif %}
 {% endfor %}
 {% endblock %}

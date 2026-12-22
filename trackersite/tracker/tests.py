@@ -1544,10 +1544,39 @@ class AdminTests(TestCase):
         self.assertIn('payment-details', html)
         self.assertRegex(html, r'<p class="total">\s*[^<]*<b>')
 
+        # expediture.js finds the preexpediture total in this wrapper. The
+        # wrapper holds the inline of Django and, after it, the total.
+        self.assertRegex(
+            html,
+            r'(?s)<div id="preexpediture_set-wrapper">\s*<div[^>]* id="preexpediture_set-group"'
+            r'(?:(?!_set-wrapper").)*<p class="total">\s*[^<]*<b>',
+        )
+
         js_path = finders.find('admin/tracker/ticket/expediture.js')
         self.assertIsNotNone(js_path)
         with open(js_path, encoding='utf-8') as fd:
-            self.assertNotIn('{%', fd.read())
+            js = fd.read()
+        self.assertNotIn('{%', js)
+        self.assertIn("'#preexpediture_set-wrapper'", js)
+
+    def test_ticket_change_page_uses_the_inline_templates_of_django(self):
+        """
+        The ticket change page must render the tabular inlines with the
+        template of Django, not with a copy. A copy does not get the changes
+        of new Django releases.
+        """
+        grant = Grant.objects.create(full_name='g', short_name='g', slug='g')
+        topic = Topic.objects.create(name='topic', grant=grant)
+        ticket = Ticket.objects.create(name='T1', topic=topic)
+
+        c = self.get_client()
+        response = c.get('/admin/tracker/ticket/%d/change/' % ticket.id)
+        self.assertEqual(200, response.status_code)
+
+        templates = [t.name for t in response.templates]
+        self.assertIn('admin/tracker/ticket/preexpediture.html', templates)
+        # The signatures, the media and the preexpenditures are tabular inlines.
+        self.assertGreaterEqual(templates.count('admin/edit_inline/tabular.html'), 3)
 
 
 class PreferencesTests(TestCase):
