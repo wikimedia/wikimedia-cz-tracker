@@ -263,10 +263,8 @@ class CofinancingAdminForm(forms.ModelForm):
         available_accounts = FioPaymentManager.get_available_accounts()
         self.fields['cofinance_source_account'].choices = [('', '---------')] + [(acc, acc) for acc in available_accounts]
 
-        tickets = models.Ticket.objects.select_related('topic__grant').all()
-        mapping = {t.id: t.topic.grant_id for t in tickets if t.topic and t.topic.grant_id}
-        self.fields['cofinance_source_ticket'].widget.attrs['data-ticket-grants'] = json.dumps(mapping)
-
+        # Show only the tickets that are not completed, that is, not archived and not closed.
+        ticket_filter = Q(is_completed=False)
         # Show only the active grants, that is, the grants with a topic that is open for tickets.
         grant_filter = Q(topic__open_for_tickets=True)
 
@@ -278,6 +276,10 @@ class CofinancingAdminForm(forms.ModelForm):
                 source_ticket_id = linked.ticket_id
                 self.fields['cofinance_source_ticket'].initial = source_ticket_id
                 self.fields['cofinance_source_accounting_info'].initial = linked.accounting_info
+                # Keep the source ticket, also when the ticket is completed.
+                # Django validates the initial value of a disabled field. If the
+                # value is not a choice, a paid co-financing cannot be saved.
+                ticket_filter |= Q(pk=source_ticket_id)
 
                 source_ticket = models.Ticket.objects.filter(id=source_ticket_id).select_related('topic__grant').first()
                 if source_ticket and source_ticket.topic and source_ticket.topic.grant_id:
@@ -311,6 +313,11 @@ class CofinancingAdminForm(forms.ModelForm):
                         field.disabled = True
 
         self.fields['cofinance_filter_grant'].queryset = models.Grant.objects.filter(grant_filter).distinct()
+
+        tickets = models.Ticket.objects.filter(ticket_filter).select_related('topic__grant')
+        self.fields['cofinance_source_ticket'].queryset = tickets
+        mapping = {t.id: t.topic.grant_id for t in tickets if t.topic and t.topic.grant_id}
+        self.fields['cofinance_source_ticket'].widget.attrs['data-ticket-grants'] = json.dumps(mapping)
 
     def clean(self):
         cleaned_data = super().clean()

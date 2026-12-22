@@ -2660,6 +2660,57 @@ class CofinancingAdminFormTests(TestCase):
         self.assertTrue(form.fields['cofinance_filter_grant'].disabled)
         self.assertTrue(form.is_valid(), form.errors)
 
+    def ticket_choices(self, form):
+        return set(form.fields['cofinance_source_ticket'].queryset)
+
+    def ticket_grant_mapping(self, form):
+        return json.loads(form.fields['cofinance_source_ticket'].widget.attrs['data-ticket-grants'])
+
+    def test_source_ticket_does_not_show_completed_tickets(self):
+        active = Ticket.objects.create(name='active', topic=self.target_topic)
+        archived = Ticket.objects.create(name='archived', topic=self.target_topic)
+        archived.add_acks('archive')
+        closed = Ticket.objects.create(name='closed', topic=self.target_topic)
+        closed.add_acks('close')
+
+        form = CofinancingAdminForm()
+        self.assertEqual({active}, self.ticket_choices(form))
+        self.assertEqual({str(active.id)}, set(self.ticket_grant_mapping(form)))
+
+    def test_source_ticket_keeps_completed_source_of_existing_cofinancing(self):
+        target = Ticket.objects.create(name='target', topic=self.target_topic)
+        source = Ticket.objects.create(name='source', topic=self.target_topic)
+        other_closed = Ticket.objects.create(name='other closed', topic=self.target_topic)
+        income = Expediture.objects.create(ticket=target, description='income', amount=0, payment_type=PaymentType.INCOME)
+        PaymentService.process_cofinancing_link(income, source, None, 500)
+        income.refresh_from_db()
+        source.add_acks('close')
+        other_closed.add_acks('close')
+
+        form = CofinancingAdminForm(instance=income)
+        self.assertIn(source, self.ticket_choices(form))
+        self.assertNotIn(other_closed, self.ticket_choices(form))
+        self.assertEqual(source.id, form.fields['cofinance_source_ticket'].initial)
+
+    def test_paid_cofinancing_from_completed_ticket_is_valid(self):
+        """
+        A paid co-financing has disabled fields. Django then validates the
+        initial values. The source ticket must thus stay a valid choice, also
+        when the ticket is completed.
+        """
+        target = Ticket.objects.create(name='target', topic=self.target_topic)
+        source = Ticket.objects.create(name='source', topic=self.target_topic)
+        income = Expediture.objects.create(ticket=target, description='income', amount=0, payment_type=PaymentType.INCOME)
+        PaymentService.process_cofinancing_link(income, source, None, 500)
+        income.refresh_from_db()
+        income.mark_paid()
+        income.refresh_from_db()
+        source.add_acks('archive')
+
+        form = CofinancingAdminForm(data={}, instance=income)
+        self.assertTrue(form.fields['cofinance_source_ticket'].disabled)
+        self.assertTrue(form.is_valid(), form.errors)
+
     def test_source_account_initial_comes_from_the_field(self):
         target = Ticket.objects.create(name='target', topic=self.target_topic)
         income = Expediture.objects.create(ticket=target, description='income', amount=0, payment_type=PaymentType.INCOME)
