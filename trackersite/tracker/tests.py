@@ -49,6 +49,7 @@ from tracker.models import Ticket, Topic, Subtopic, Grant, MediaInfo, Expediture
     ReconciledTransaction, FinanceStatus, TicketAck
 from users.models import UserWrapper
 from tracker.validators import validate_full_bank_account
+from tracker.views import TicketForm
 
 
 class SimpleTicketTest(TestCase):
@@ -2054,6 +2055,21 @@ class MediaWikiClientTests(SimpleTestCase):
         with patch.object(MediaWiki, 'request', return_value=response):
             with self.assertRaises(MediaWikiError):
                 self.mw.get_contents([1])
+
+
+class UnsavedTicketTests(TestCase):
+    def test_new_ticket_reads_no_relations(self):
+        """
+        Ticket.save() and TicketForm read the expenditures, the acks and the
+        signatures of a new ticket before its first save. From Django 4.1, a
+        related manager of an object that is not saved raises ValueError.
+        """
+        ticket = Ticket(name='new')
+        with self.assertNumQueries(0):
+            ticket.update_payment_status(save_afterwards=False)
+            self.assertEqual(set(), ticket.ack_set())
+        self.assertEqual('n/a', ticket.payment_status)
+        self.assertFalse(TicketForm().fields['statutory_declaration'].initial)
 
 
 class MediaInfoTestCase(TestCase):

@@ -238,7 +238,12 @@ class TicketForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super(TicketForm, self).__init__(*args, **kwargs)
         self.fields['topic'].queryset = self.get_topic_queryset()
-        self.fields['statutory_declaration'].initial = self.instance.signature_set.filter(user=self.instance.requested_user).exists()
+        # A new ticket is not saved, thus it has no signature. From Django 4.1,
+        # a related manager of such a ticket raises ValueError.
+        self.fields['statutory_declaration'].initial = (
+            self.instance.pk is not None and
+            self.instance.signature_set.filter(user=self.instance.requested_user).exists()
+        )
 
     def get_topic_queryset(self):
         return Topic.objects.filter(open_for_tickets=True)

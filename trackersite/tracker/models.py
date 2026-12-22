@@ -329,8 +329,13 @@ class Ticket(CachedModel, ModelDiffMixin):
         return settings.TRACKER_CURRENCY
 
     def update_payment_status(self, save_afterwards=True):
-        paid_len = len(self.expediture_set.filter(paid=True))
-        all_len = len(self.expediture_set.all())
+        # A ticket that is not saved has no expenditures. From Django 4.1, a
+        # related manager of such a ticket raises ValueError.
+        if self.pk is None:
+            paid_len = all_len = 0
+        else:
+            paid_len = len(self.expediture_set.filter(paid=True))
+            all_len = len(self.expediture_set.all())
 
         if all_len == 0:
             self.payment_status = 'n/a'
@@ -582,6 +587,10 @@ class Ticket(CachedModel, ModelDiffMixin):
 
     @cached_getter
     def ack_set(self):
+        # A ticket that is not saved has no acks. From Django 4.1, a related
+        # manager of such a ticket raises ValueError.
+        if self.pk is None:
+            return set()
         return set([x.ack_type for x in self.ticketack_set.only('ack_type')])
 
     def has_ack(self, ack_type):
