@@ -80,7 +80,7 @@ $( '#emailModal' ).on('hidden.bs.modal', (e) => {
 				{% if MANUAL_LINK %}
 					<li><a href="{{ MANUAL_LINK }}">{% trans "help" %}</a></li>
 				{% endif %}
-				<li><a href="{% url "tracker_logout" %}">{% trans "logout" %}</a></li>
+				<li><form class="navbar-logout-form" method="post" action="{% url "tracker_logout" %}">{% csrf_token %}<button type="submit" class="navbar-logout">{% trans "logout" %}</button></form></li>
 			{% else %}
 				{% url 'tracker_logout' as tracker_logout_url %}
 				{% if request.path != tracker_logout_url%}

@@ -417,6 +417,34 @@ td.field-wage input.form-control[ type='checkbox' ] {
 	border-radius: 0;
 }
 
+/* Django 5.0 and later log out only on POST. Thus the logout item of the menu is a form. Its button looks like the other links of the menu. */
+.navbar-default .navbar-nav > li > .navbar-logout-form {
+	margin: 0;
+}
+
+.navbar-default .navbar-nav > li > .navbar-logout-form > .navbar-logout {
+	display: block;
+	width: 100%;
+	padding: 10px 15px;
+	border: 0;
+	background-color: transparent;
+	color: #fff;
+	line-height: 21px;
+	text-align: left;
+}
+
+.navbar-default .navbar-nav > li > .navbar-logout-form > .navbar-logout:hover,
+.navbar-default .navbar-nav > li > .navbar-logout-form > .navbar-logout:focus {
+	color: #18bc9c;
+}
+
+@media ( min-width: 768px ) {
+	.navbar-default .navbar-nav > li > .navbar-logout-form > .navbar-logout {
+		padding-top: 19.5px;
+		padding-bottom: 19.5px;
+	}
+}
+
 .ratingpercentageunder100 {
 	font-weight: bold;
 	background: #f00;

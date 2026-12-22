@@ -10,6 +10,7 @@ from django import forms
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.admin import widgets as adminwidgets
+from django.contrib.auth import logout as auth_logout
 from django.contrib.auth.decorators import login_required, permission_required
 from django.contrib.auth.models import User
 from django.contrib.auth.views import redirect_to_login
@@ -619,8 +620,11 @@ def deactivate_account(request):
                     # Context.
                     email_html = email_html_tempate.render({"username": request.user.username})
                     request.user.email_user(email_subject, strip_tags(email_html), html_message=email_html)
+                # Log out here. Django 5.0 and later do not log out on a GET
+                # request, thus a redirect to the logout page does not work.
+                auth_logout(request)
                 messages.success(request, _('Your account has been deactivated.'))
-                return HttpResponseRedirect(reverse('tracker_logout'))
+                return HttpResponseRedirect(reverse('ticket_list'))
             else:
                 form.add_error("password", _("Password is incorrect."))
     else:

@@ -1809,17 +1809,18 @@ class DeactivateAccountTests(TestCase):
         self.user = User.objects.create_user(username='leaving', email='leaving@example.com', password=self.password)
         self.client.login(username=self.user.username, password=self.password)
 
-    def test_deactivation_sends_an_email(self):
+    def test_deactivation_sends_an_email_and_logs_out(self):
         response = self.client.post(reverse('deactivate_account'), {'password': self.password})
 
-        self.assertRedirects(response, reverse('tracker_logout'))
+        self.assertRedirects(response, reverse('ticket_list'))
         self.user.refresh_from_db()
         self.assertFalse(self.user.is_active)
+        self.assertNotIn('_auth_user_id', self.client.session)
         self.assertEqual(len(mail.outbox), 1)
         self.assertEqual(mail.outbox[0].to, ['leaving@example.com'])
         self.assertIn('"leaving"', mail.outbox[0].body)
 
-    def test_deactivation_shows_a_message(self):
+    def test_deactivation_message_shows_after_the_logout(self):
         response = self.client.post(reverse('deactivate_account'), {'password': self.password}, follow=True)
 
         self.assertContains(response, 'Your account has been deactivated.')

@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+import re
 from unittest.mock import patch
 
 from django.core import mail
@@ -100,6 +101,32 @@ class CreateUserTest(TestCase):
         self.assertIn('name', response.context['form'].errors)
         self.assertIn('bank', response.context['form'].errors)
         self.assertEqual(0, user.trackerprofile.bank_accounts.count())
+
+
+class LogoutTests(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user(username='foouser', password='foo')
+
+    def test_menu_logs_out_with_a_post_form(self):
+        # Django 5.0 and later do not log out on a GET request. The client
+        # does the CSRF check, thus the test also checks the token of the form.
+        client = Client(enforce_csrf_checks=True)
+        client.force_login(self.user)
+        logout_url = reverse('tracker_logout')
+
+        content = client.get(reverse('ticket_list')).content.decode()
+
+        self.assertFalse('href="%s"' % logout_url in content, 'The menu links to the logout page')
+        form = re.search(
+            r'<form class="navbar-logout-form" method="post" action="%s">'
+            r'<input type="hidden" name="csrfmiddlewaretoken" value="([^"]+)">' % re.escape(logout_url),
+            content)
+        self.assertIsNotNone(form, 'The menu has no logout form with a CSRF token')
+
+        response = client.post(logout_url, {'csrfmiddlewaretoken': form.group(1)})
+
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn('_auth_user_id', client.session)
 
 
 class PasswordResetTests(TestCase):
