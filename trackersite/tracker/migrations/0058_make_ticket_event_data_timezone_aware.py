@@ -1,19 +1,17 @@
 # -*- coding: utf-8 -*-
 from __future__ import unicode_literals
-from pytz import timezone
+import zoneinfo
 from django.db import migrations, models
+from django.utils import timezone
 
 
 def make_ticket_timezone_aware(apps, schema_editor):
     Ticket = apps.get_model('tracker', 'Ticket')
-    localtz = timezone('Europe/Prague')
+    localtz = zoneinfo.ZoneInfo('Europe/Prague')
     for ticket in Ticket.objects.all():
-        try:
-            ticket.updated = localtz.localize(ticket.updated)
-        except ValueError:
-            # Ticket already has a timezone
-            pass
-        else:
+        # Do not change a ticket that has a time zone already.
+        if timezone.is_naive(ticket.updated):
+            ticket.updated = ticket.updated.replace(tzinfo=localtz)
             ticket.save()
 
 

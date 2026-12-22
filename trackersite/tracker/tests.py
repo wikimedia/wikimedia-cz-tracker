@@ -1,11 +1,13 @@
 # -*- coding: utf-8 -*-
 
+import ast
 import base64
 import csv
 import datetime
 import importlib
 import io
 import json
+import pathlib
 import random
 import re
 import xml.etree.ElementTree as ET
@@ -4046,6 +4048,29 @@ class BankTimezoneTests(SimpleTestCase):
         zone = zoneinfo.ZoneInfo.no_cache(BANK_TIMEZONE_NAME)
         self.assertEqual(datetime.timedelta(hours=1), datetime.datetime(2026, 1, 15, 12, tzinfo=zone).utcoffset())
         self.assertEqual(datetime.timedelta(hours=2), datetime.datetime(2026, 7, 15, 12, tzinfo=zone).utcoffset())
+
+
+class PytzImportTests(SimpleTestCase):
+    def test_no_file_imports_pytz(self):
+        """
+        Django 4.0 does not install pytz. Django imports each migration file
+        when it makes the migration graph. Thus an import of pytz in any file,
+        also in an old migration, stops the site or the migrations.
+        """
+        site_dir = pathlib.Path(__file__).resolve().parent.parent
+        imports = []
+        for path in sorted(site_dir.rglob('*.py')):
+            tree = ast.parse(path.read_text(encoding='utf-8'), filename=str(path))
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Import):
+                    modules = [alias.name for alias in node.names]
+                elif isinstance(node, ast.ImportFrom) and node.level == 0:
+                    modules = [node.module]
+                else:
+                    continue
+                if any(module.split('.')[0] == 'pytz' for module in modules):
+                    imports.append('%s:%d' % (path.relative_to(site_dir), node.lineno))
+        self.assertEqual([], imports)
 
 
 @override_settings(FIO_API_TOKENS={'2000145399/2010': 'mock_fio_token'})
