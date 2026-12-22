@@ -24,6 +24,7 @@ from django.contrib import admin
 from django.contrib.auth.models import User, Permission
 from django.contrib.contenttypes.models import ContentType
 from django.contrib.staticfiles import finders
+from django.core import mail
 from django.core.cache import cache
 from django.core.exceptions import ValidationError
 from django.core.files.base import ContentFile
@@ -1800,6 +1801,36 @@ class PreferencesTests(TestCase):
         self.assertTrue("close" in preferences.muted_ack)
         self.assertEqual(preferences.display_items, 20)
         self.assertEqual(preferences.email_language, "es")
+
+
+class DeactivateAccountTests(TestCase):
+    def setUp(self):
+        self.password = 'bar'
+        self.user = User.objects.create_user(username='leaving', email='leaving@example.com', password=self.password)
+        self.client.login(username=self.user.username, password=self.password)
+
+    def test_deactivation_sends_an_email(self):
+        response = self.client.post(reverse('deactivate_account'), {'password': self.password})
+
+        self.assertRedirects(response, reverse('tracker_logout'))
+        self.user.refresh_from_db()
+        self.assertFalse(self.user.is_active)
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(mail.outbox[0].to, ['leaving@example.com'])
+        self.assertIn('"leaving"', mail.outbox[0].body)
+
+    def test_deactivation_shows_a_message(self):
+        response = self.client.post(reverse('deactivate_account'), {'password': self.password}, follow=True)
+
+        self.assertContains(response, 'Your account has been deactivated.')
+
+    def test_wrong_password_keeps_the_account(self):
+        response = self.client.post(reverse('deactivate_account'), {'password': 'wrong'})
+
+        self.assertEqual(response.status_code, 200)
+        self.user.refresh_from_db()
+        self.assertTrue(self.user.is_active)
+        self.assertIn('_auth_user_id', self.client.session)
 
 
 class FakeCommons:

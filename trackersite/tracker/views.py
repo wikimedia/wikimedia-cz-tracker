@@ -21,7 +21,6 @@ from django.forms.models import fields_for_model, inlineformset_factory, BaseInl
 from django.http import HttpResponse, HttpResponseRedirect, HttpResponseBadRequest, Http404
 from django.http import JsonResponse
 from django.shortcuts import render, get_object_or_404, redirect
-from django.template import Context
 from django.template.loader import get_template
 from django.urls import reverse, reverse_lazy
 from django.utils import timezone
@@ -616,11 +615,10 @@ def deactivate_account(request):
                 if request.user.email:
                     email_subject = "[WMCZ Tracker] %s" % _("Account deactivation")
                     email_html_tempate = get_template('tracker/user_deactivate_email.html')
-                    html_context_dict = {"username": request.user.username}
-                    email_context = Context(html_context_dict)
-                    request.user.email_user(email_subject,
-                                            strip_tags(email_html_tempate.render(email_context)),
-                                            html_message=email_html_tempate.render(email_context))
+                    # The template of a template backend takes a dict, not a
+                    # Context.
+                    email_html = email_html_tempate.render({"username": request.user.username})
+                    request.user.email_user(email_subject, strip_tags(email_html), html_message=email_html)
                 messages.success(request, _('Your account has been deactivated.'))
                 return HttpResponseRedirect(reverse('tracker_logout'))
             else:
