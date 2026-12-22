@@ -10,8 +10,8 @@
 # the lines for pip and wheel.
 #
 # Source: the versions that pip selected for requirements.txt on 22 December
-# 2026, with Python 3.13.15 and Django 4.0. Django 4.1.13 came later, with no
-# other change.
+# 2026, with Python 3.13.15 and Django 4.0. Django 4.1.13 and 4.2.30 came
+# later, with no other change.
 #
 # While the upgrade goes from Django 4.0 to 4.2 (T437811), change only the
 # Django line. Thus a Django update brings no other package and no migration
@@ -23,7 +23,7 @@ cffi==2.1.1
 charset-normalizer==3.5.3
 cryptography==51.0.1
 defusedxml==0.7.1
-Django==4.1.13
+Django==4.2.30
 django-background-tasks==1.2.8
 django-contrib-comments==2.2.0
 django-crequest==2018.5.11
