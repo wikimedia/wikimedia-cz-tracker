@@ -736,10 +736,13 @@ class FinanceStatus(object):
         elif ticket.payment_status == 'paid':
             self.paid += ticket.accepted_expeditures()
         elif ticket.payment_status == 'partially_paid':
-            self.paid += sum([e.amount for e in Expediture.objects.filter(ticket_id=ticket.id,
-                                                                          paid=True)]) * ticket.rating_percentage / 100
-            self.unpaid += sum([e.amount for e in Expediture.objects.filter(ticket_id=ticket.id,
-                                                                            paid=False)]) * ticket.rating_percentage / 100
+            # Start each sum at Decimal(0). If the list is empty, sum() gives int 0, and 0 * x / 100 gives a float.
+            paid = sum([e.amount for e in Expediture.objects.filter(ticket_id=ticket.id, paid=True)],
+                       decimal.Decimal(0))
+            unpaid = sum([e.amount for e in Expediture.objects.filter(ticket_id=ticket.id, paid=False)],
+                         decimal.Decimal(0))
+            self.paid += paid * ticket.rating_percentage / 100
+            self.unpaid += unpaid * ticket.rating_percentage / 100
 
     def add_finance(self, other):
         self.fuzzy = self.fuzzy or other.fuzzy
@@ -2132,6 +2135,15 @@ def notify_del_expediture(sender, instance, **kwargs):
         text = _(
             'User <tt>%(user)s</tt> removed real expeditures <tt>%(expeditures)s</tt> from ticket <a href="%(ticket_url)s">%(ticket)s</a>.')
         Notification.fire_notification(instance.ticket, text, "expeditures_change", get_user(True), text_data=text_data)
+
+
+@receiver(post_delete, sender=Expediture)
+def update_payment_status_after_expediture_delete(sender, instance, **kwargs):
+    # A delete does not call Expediture.save(). Thus update the payment status here.
+    # Do not use instance.ticket: the ticket can be deleted in the same cascade.
+    ticket = Ticket.objects.filter(id=instance.ticket_id).first()
+    if ticket is not None:
+        ticket.update_payment_status()
 
 
 @receiver(post_save, sender=MediaInfo)

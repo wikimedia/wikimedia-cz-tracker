@@ -46,7 +46,7 @@ from tracker.mediainfo import MediaInfoSync
 from tracker.services import PaymentService
 from tracker.models import Ticket, Topic, Subtopic, Grant, MediaInfo, Expediture, Preexpediture, TrackerProfile, \
     Document, TrackerPreferences, BankAccount, Template, PaymentInfo, PaymentType, ExpenditureState, ImportInfo, \
-    ReconciledTransaction
+    ReconciledTransaction, FinanceStatus
 from users.models import UserWrapper
 from tracker.validators import validate_full_bank_account
 
@@ -188,6 +188,86 @@ class TicketSumTests(TestCase):
         self.assertEqual(32, self.topic.media_count())
         self.assertEqual({'count': 2, 'amount': 200}, self.topic.expeditures())
         self.assertEqual({'count': 2, 'amount': 200}, full_ticket.preexpeditures())
+
+
+class TopicFinanceTests(TestCase):
+    def setUp(self):
+        # payment_summary() is cached by the topic ID. Other tests can use the same ID.
+        cache.clear()
+        self.topic = Topic.objects.create(name='topic',
+                                          grant=Grant.objects.create(full_name='g', short_name='g', slug='g'))
+
+    def create_ticket(self, *expeditures):
+        ticket = Ticket.objects.create(topic=self.topic, requested_text='someone', name='ticket')
+        for amount, paid in expeditures:
+            ticket.expediture_set.create(description='expense', amount=amount, paid=paid)
+        ticket.refresh_from_db()
+        return ticket
+
+    def make_stale(self, ticket):
+        # Before the fix, a delete of an expenditure did not update the payment status.
+        # Production has tickets with such a stale status.
+        Ticket.objects.filter(id=ticket.id).update(payment_status='partially_paid')
+
+    def test_delete_of_unpaid_expediture_updates_payment_status(self):
+        ticket = self.create_ticket((20, True), (30, False))
+        self.assertEqual('partially_paid', ticket.payment_status)
+
+        ticket.expediture_set.get(paid=False).delete()
+
+        ticket.refresh_from_db()
+        self.assertEqual('paid', ticket.payment_status)
+
+    def test_delete_of_last_expediture_updates_payment_status(self):
+        ticket = self.create_ticket((30, False))
+
+        ticket.expediture_set.get().delete()
+
+        ticket.refresh_from_db()
+        self.assertEqual('n/a', ticket.payment_status)
+
+    def test_delete_of_ticket_deletes_its_expeditures(self):
+        # The delete of the ticket also deletes its expenditures. Make sure that the
+        # update of the payment status does not save the deleted ticket again.
+        ticket = self.create_ticket((20, True), (30, False))
+
+        ticket.delete()
+
+        self.assertFalse(Ticket.objects.filter(id=ticket.id).exists())
+        self.assertFalse(Expediture.objects.filter(ticket_id=ticket.id).exists())
+
+    def test_payment_summary_of_stale_ticket_without_unpaid_expeditures(self):
+        stale = self.create_ticket((20, True))
+        # Tickets are in the order -id. Thus the summary adds this ticket first.
+        self.create_ticket((10, False))
+        self.make_stale(stale)
+
+        summary = self.topic.payment_summary()
+
+        self.assertEqual(FinanceStatus(unpaid=0, paid=20), summary)
+        self.assertIsInstance(summary.unpaid, Decimal)
+        self.assertIsInstance(summary.paid, Decimal)
+
+    def test_payment_summary_of_stale_ticket_without_paid_expeditures(self):
+        stale = self.create_ticket((30, False))
+        # Tickets are in the order -id. Thus the summary adds this ticket first.
+        self.create_ticket((10, True))
+        self.make_stale(stale)
+
+        summary = self.topic.payment_summary()
+
+        self.assertEqual(FinanceStatus(unpaid=30, paid=0), summary)
+        self.assertIsInstance(summary.unpaid, Decimal)
+        self.assertIsInstance(summary.paid, Decimal)
+
+    def test_topic_finance_page_with_stale_ticket(self):
+        stale = self.create_ticket((20, True))
+        self.create_ticket((10, False))
+        self.make_stale(stale)
+
+        response = Client().get(reverse('topic_finance'))
+
+        self.assertEqual(200, response.status_code)
 
 
 class TicketTests(TestCase):
