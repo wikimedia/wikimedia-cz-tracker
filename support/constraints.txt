@@ -13,6 +13,9 @@
 # (Python 3.13.12). Production had the same versions on 14 September 2026.
 # The one exception is setuptools: CI had 67.6.1 and production had 84.0.0.
 # This file uses 84.0.0, thus a deploy does not downgrade production.
+#
+# tzdata is not in that source. It was added on 22 December 2026, with the
+# latest version of that day.
 asgiref==3.12.1
 bleach==6.4.0
 certifi==2026.7.22
@@ -49,6 +52,7 @@ six==1.17.0
 social-auth-app-django==5.4.3
 social-auth-core==4.9.1
 sqlparse==0.6.0
+tzdata==2026.6
 urllib3==2.7.0
 wcwidth==0.8.3
 webencodings==0.6.1

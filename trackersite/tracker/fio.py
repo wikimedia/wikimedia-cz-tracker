@@ -18,19 +18,14 @@ logger = logging.getLogger(__name__)
 
 # The time zone that Fio writes the dates in. The JSON API gives the date as a
 # number of milliseconds at midnight local time, thus a conversion in another
-# zone moves the date by one day. The project does not set TIME_ZONE, and so
-# the Django default is not the zone of the bank.
+# zone moves the date by one day. common_settings.py does not set TIME_ZONE,
+# thus the site can use a zone that is not the zone of the bank.
+#
+# zoneinfo reads the time zone database of the system. A small container can
+# leave out that database. zoneinfo then reads the tzdata package, thus
+# requirements.txt names tzdata.
 BANK_TIMEZONE_NAME = 'Europe/Prague'
-
-try:
-    BANK_TIMEZONE = zoneinfo.ZoneInfo(BANK_TIMEZONE_NAME)
-except zoneinfo.ZoneInfoNotFoundError:  # pragma: no cover
-    # zoneinfo reads the time zone database of the system, which a small
-    # container can leave out. pytz carries its own copy, and Django needs
-    # pytz anyway.
-    import pytz
-
-    BANK_TIMEZONE = pytz.timezone(BANK_TIMEZONE_NAME)
+BANK_TIMEZONE = zoneinfo.ZoneInfo(BANK_TIMEZONE_NAME)
 
 
 class FioPaymentManager:

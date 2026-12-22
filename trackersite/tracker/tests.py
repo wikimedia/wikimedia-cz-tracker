@@ -9,6 +9,7 @@ import json
 import random
 import re
 import xml.etree.ElementTree as ET
+import zoneinfo
 from collections import Counter
 from decimal import Decimal
 from unittest.mock import patch, Mock
@@ -38,7 +39,7 @@ from social_django.models import UserSocialAuth
 from socialauth.api import MediaWiki, MediaWikiError
 
 from tracker.admin import CofinancingAdmin, CofinancingAdminForm, ExpeditureAdmin, ExpeditureInlineFormSet
-from tracker.fio import FioPaymentManager
+from tracker.fio import BANK_TIMEZONE_NAME, FioPaymentManager
 from tracker.mediainfo import MediaInfoSync
 from tracker.services import PaymentService
 from tracker.models import Ticket, Topic, Subtopic, Grant, MediaInfo, Expediture, Preexpediture, TrackerProfile, \
@@ -4031,6 +4032,20 @@ class FioMessageMatchingTests(SimpleTestCase):
                     FioPaymentManager._message_matches(expected_msg, message),
                     should_match,
                 )
+
+
+class BankTimezoneTests(SimpleTestCase):
+    def test_bank_timezone_without_the_system_database(self):
+        """
+        A small container can leave out the time zone database of the system.
+        zoneinfo then reads the tzdata package, which requirements.txt names.
+        """
+        zoneinfo.reset_tzpath(to=[])
+        self.addCleanup(zoneinfo.reset_tzpath)
+
+        zone = zoneinfo.ZoneInfo.no_cache(BANK_TIMEZONE_NAME)
+        self.assertEqual(datetime.timedelta(hours=1), datetime.datetime(2026, 1, 15, 12, tzinfo=zone).utcoffset())
+        self.assertEqual(datetime.timedelta(hours=2), datetime.datetime(2026, 7, 15, 12, tzinfo=zone).utcoffset())
 
 
 @override_settings(FIO_API_TOKENS={'2000145399/2010': 'mock_fio_token'})

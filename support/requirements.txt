@@ -20,6 +20,11 @@ django-filter
 setuptools
 legacy-cgi
 
+# Time zone data for zoneinfo, if the system has no time zone database.
+# Django 4.0 and later use zoneinfo for TIME_ZONE. tracker/fio.py uses it for
+# the zone of the bank.
+tzdata
+
 # For makesettings
 questionary
 
