@@ -46,8 +46,6 @@ class ChapterWiki(BaseOAuth1):
         params.update(self.get_scope_argument())
         params['title'] = 'Special:OAuth/initiate'
         key, secret = self.get_key_and_secret()
-        print(key, secret)
-        print(self.setting('URL'))
         response = self.request(
             self.setting('URL'),
             params=params,
