@@ -308,6 +308,15 @@ class TicketTests(TestCase):
         response = Client().get(reverse('create_ticket'))
         self.assertEqual(302, response.status_code)  # redirects to login
 
+    @override_settings(STATIC_URL='/assets/')
+    def test_ticket_form_loads_admin_scripts_from_static_url(self):
+        # The form scripts get their URLs from STATIC_URL. The tracker does
+        # not need an ADMIN_MEDIA_PREFIX setting.
+        response = self.get_client().get(reverse('create_ticket'))
+        for path in ('admin/js/vendor/jquery/jquery.min.js', 'jquery.both.js',
+                     'admin/js/core.js', 'admin/js/inlines.js'):
+            self.assertContains(response, '<script src="/assets/%s"></script>' % path, html=True)
+
     def test_ticket_creation(self):
         c = self.get_client()
         response = c.get(reverse('create_ticket'))

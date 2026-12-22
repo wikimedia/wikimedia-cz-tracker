@@ -345,11 +345,13 @@ def get_edit_ticket_form_class(ticket):
         return EditTicketForm
 
 
+# Paths are relative to the static files root. Media adds STATIC_URL when it
+# renders them.
 adminCore = forms.Media(js=(
-    settings.ADMIN_MEDIA_PREFIX + "js/vendor/jquery/jquery.min.js",
-    settings.STATIC_URL + "jquery.both.js",
-    settings.ADMIN_MEDIA_PREFIX + "js/core.js",
-    settings.ADMIN_MEDIA_PREFIX + "js/inlines.js",
+    "admin/js/vendor/jquery/jquery.min.js",
+    "jquery.both.js",
+    "admin/js/core.js",
+    "admin/js/inlines.js",
 ))
 
 

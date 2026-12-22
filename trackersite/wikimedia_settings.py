@@ -40,7 +40,6 @@ PRODUCTION = False
 TRACKER_DOCS_ROOT = os.path.join(os.environ['DEPLOY_DIR'], 'docs')
 SENDFILE_ROOT = TRACKER_DOCS_ROOT
 SITE_ID = 1
-ADMIN_MEDIA_PREFIX = '/static/admin/'
 STATIC_URL = '/static/'
 # Google's public reCAPTCHA test keys. They always validate.
 RECAPTCHA_PUBLIC_KEY = '6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI'
