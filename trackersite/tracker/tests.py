@@ -319,8 +319,8 @@ class TicketTests(TestCase):
             'preexpediture-TOTAL_FORMS': '0',
         })
         self.assertEqual(200, response.status_code)
-        self.assertFormError(response, 'ticketform', 'name', 'This field is required.')
-        self.assertFormError(response, 'ticketform', 'deposit', 'This field is required.')
+        self.assertFormError(response.context['ticketform'], 'name', 'This field is required.')
+        self.assertFormError(response.context['ticketform'], 'deposit', 'This field is required.')
 
         response = c.post(reverse('create_ticket'), {
             'name': 'ticket',
@@ -334,7 +334,7 @@ class TicketTests(TestCase):
             'preexpediture-TOTAL_FORMS': '0',
         })
         self.assertEqual(200, response.status_code)
-        self.assertFormError(response, 'ticketform', 'statutory_declaration', 'You are required to do statutory declaration')
+        self.assertFormError(response.context['ticketform'], 'statutory_declaration', 'You are required to do statutory declaration')
 
         response = c.post(reverse('create_ticket'), {
             'name': 'ticket',
@@ -367,7 +367,7 @@ class TicketTests(TestCase):
             'preexpediture-TOTAL_FORMS': '0',
         })
         self.assertEqual(200, response.status_code)
-        self.assertFormError(response, 'ticketform', 'topic', 'Select a valid choice. That choice is not one of the available choices.')
+        self.assertFormError(response.context['ticketform'], 'topic', 'Select a valid choice. That choice is not one of the available choices.')
 
     def test_closed_topic(self):
         closed_topic = Topic(name='closed topic', open_for_tickets=False, grant=self.get_grant())
@@ -385,7 +385,7 @@ class TicketTests(TestCase):
             'preexpediture-TOTAL_FORMS': '0',
         })
         self.assertEqual(200, response.status_code)
-        self.assertFormError(response, 'ticketform', 'topic', 'Select a valid choice. That choice is not one of the available choices.')
+        self.assertFormError(response.context['ticketform'], 'topic', 'Select a valid choice. That choice is not one of the available choices.')
 
     def test_too_big_deposit(self):
         c = self.get_client()
@@ -400,7 +400,7 @@ class TicketTests(TestCase):
             'preexpediture-TOTAL_FORMS': '0',
         })
         self.assertEqual(200, response.status_code)
-        self.assertFormError(response, 'ticketform', 'deposit', 'Your deposit is bigger than your preexpeditures')
+        self.assertFormError(response.context['ticketform'], 'deposit', 'Your deposit is bigger than your preexpeditures')
 
     def test_too_big_deposit2(self):
         c = self.get_client()
@@ -417,7 +417,7 @@ class TicketTests(TestCase):
             'preexpediture-0-amount': '50',
         })
         self.assertEqual(200, response.status_code)
-        self.assertFormError(response, 'ticketform', 'deposit', 'Your deposit is bigger than your preexpeditures')
+        self.assertFormError(response.context['ticketform'], 'deposit', 'Your deposit is bigger than your preexpeditures')
 
     def test_too_big_deposit3(self):
         c = self.get_client()
@@ -434,7 +434,7 @@ class TicketTests(TestCase):
             'preexpediture-0-amount': '-1000',
         })
         self.assertEqual(200, response.status_code)
-        self.assertFormError(response, 'ticketform', 'deposit', 'Your deposit is bigger than your preexpeditures')
+        self.assertFormError(response.context['ticketform'], 'deposit', 'Your deposit is bigger than your preexpeditures')
 
     def test_correct_deposit2(self):
         c = self.get_client()
@@ -469,7 +469,7 @@ class TicketTests(TestCase):
             'preexpediture-TOTAL_FORMS': '0',
         })
         self.assertEqual(200, response.status_code)
-        self.assertFormError(response, 'ticketform', 'subtopic', 'Subtopic must belong to the topic you used. You probably have JavaScript turned off.')
+        self.assertFormError(response.context['ticketform'], 'subtopic', 'Subtopic must belong to the topic you used. You probably have JavaScript turned off.')
 
     def test_valid_subtopic(self):
         c = self.get_client()

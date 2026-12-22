@@ -1,7 +1,7 @@
 # Package versions are in constraints.txt. Update it when you change this file.
 
 # just our usual stuff
-Django==4.0.*
+Django==4.1.*
 django-sendfile2
 django-recaptcha
 django-contrib-comments
@@ -15,10 +15,6 @@ bleach
 # For API
 djangorestframework
 django-filter
-
-# For B&C with Python3.13
-setuptools
-legacy-cgi
 
 # Time zone data for zoneinfo, if the system has no time zone database.
 # Django 4.0 and later use zoneinfo for TIME_ZONE. tracker/fio.py uses it for

@@ -10,8 +10,12 @@
 # the lines for pip and wheel.
 #
 # Source: the versions that pip selected for requirements.txt on 22 December
-# 2026, with Python 3.13.15. These are the latest versions that agree with
-# Django 4.0.
+# 2026, with Python 3.13.15 and Django 4.0. Django 4.1.13 came later, with no
+# other change.
+#
+# While the upgrade goes from Django 4.0 to 4.2 (T437811), change only the
+# Django line. Thus a Django update brings no other package and no migration
+# of another package.
 asgiref==3.14.0
 bleach==6.4.0
 certifi==2026.11.20
@@ -19,7 +23,7 @@ cffi==2.1.1
 charset-normalizer==3.5.3
 cryptography==51.0.1
 defusedxml==0.7.1
-Django==4.0.10
+Django==4.1.13
 django-background-tasks==1.2.8
 django-contrib-comments==2.2.0
 django-crequest==2018.5.11
@@ -29,7 +33,6 @@ django-sendfile2==0.7.2
 django-widget-tweaks==1.5.0
 djangorestframework==3.15.1
 idna==3.22
-legacy-cgi==2.6.4
 mysql==0.0.3
 mysqlclient==2.3.2
 oauthlib==4.0.1
@@ -41,7 +44,6 @@ python3-openid==3.2.0
 questionary==2.1.1
 requests==2.34.2
 requests-oauthlib==2.0.0
-setuptools==84.2.1
 six==1.17.0
 social-auth-app-django==5.4.3
 social-auth-core==4.9.1
