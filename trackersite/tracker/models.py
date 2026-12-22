@@ -1038,6 +1038,8 @@ class MediaInfo(Model):
     @cached_property
     def _as_str(self):
         if self.page_title == '' or self.page_title is None:
+            if self.page_id is None:
+                return ''
             mw = MediaWiki(user=None)
             data = mw.request({
                 "action": "query",
@@ -1047,7 +1049,11 @@ class MediaInfo(Model):
             try:
                 self.page_title = data['query']['pages'][list(data['query']['pages'].keys())[0]]['title']
             except KeyError:
-                return None
+                # Commons gives no title for a page that does not exist, for
+                # example a deleted file. __str__() must return a string, and
+                # mediawiki_link() uses it. Special:Redirect finds the page by
+                # its ID.
+                return 'Special:Redirect/page/%d' % self.page_id
             self.save()
         return self.page_title
 

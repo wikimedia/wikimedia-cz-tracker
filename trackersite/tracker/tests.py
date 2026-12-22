@@ -1982,6 +1982,35 @@ class MediaInfoTestCase(TestCase):
         return Task.objects.filter(task_name='tracker.models.%s' % name)
 
 
+class MediaInfoTitleTests(MediaInfoTestCase):
+    MISSING = {'query': {'pages': {'123': {'pageid': 123, 'missing': ''}}}}
+
+    def test_missing_page_has_a_string_and_a_link(self):
+        """
+        Commons gives no title for a deleted file. The string of the media
+        must still be a string, because the pages and the API show it.
+        """
+        media = self.create_media(123)
+        with patch.object(MediaWiki, 'request', return_value=Mock(json=Mock(return_value=self.MISSING))):
+            self.assertEqual('Special:Redirect/page/123', str(media))
+        self.assertEqual(settings.MEDIAINFO_MEDIAWIKI_ARTICLE + 'Special:Redirect/page/123', media.mediawiki_link())
+        media.refresh_from_db()
+        self.assertIsNone(media.page_title)
+
+    def test_show_media_with_a_missing_page(self):
+        self.create_media(123)
+        with patch.object(MediaWiki, 'request', return_value=Mock(json=Mock(return_value=self.MISSING))):
+            response = self.client.get(reverse('show_media', kwargs={'ticket_id': self.ticket.id}))
+        self.assertEqual(200, response.status_code)
+        self.assertContains(response, '>Special:Redirect/page/123</a>')
+
+    def test_media_without_id_and_title(self):
+        media = MediaInfo(ticket=self.ticket)
+        with patch.object(MediaWiki, 'request') as request:
+            self.assertEqual('', str(media))
+        request.assert_not_called()
+
+
 class MediaInfoRefreshTests(MediaInfoTestCase):
     def test_refresh_sends_batches_of_50(self):
         for page_id in range(1, 121):
