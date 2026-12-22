@@ -29,12 +29,19 @@ document.addEventListener( 'DOMContentLoaded', async () => {
 		}
 	}
 
+	// Find the amount inputs by their name. The stacked inline shows more than
+	// one field on a row, and that row has the class of each field. Thus the
+	// class selector of the amount also finds the other inputs of the row, for
+	// example the accounting info.
+	const amountSelector = 'input[name$="-amount"]';
+	const cofinanceAmountSelector = 'input[name$="-cofinance_amount"]';
+
 	const preexpeditureDiv = document.querySelector( '#preexpediture_set-wrapper' );
 	const expeditureDiv = document.querySelector( '#expediture_set-wrapper' );
 	const cofinancingDiv = document.querySelector( '#expediture_set-2-wrapper' );
 
 	function updatePreexpediture() {
-		showTotal( preexpeditureDiv, sumAmounts( preexpeditureDiv, '.field-amount input' ) );
+		showTotal( preexpeditureDiv, sumAmounts( preexpeditureDiv, amountSelector ) );
 	}
 
 	// The expenditure total is below the co-financings. The server adds the
@@ -42,8 +49,8 @@ document.addEventListener( 'DOMContentLoaded', async () => {
 	// with a negative amount, but its form shows the amount as a positive
 	// number. Thus subtract the co-financings from the expenditures.
 	function updateExpediture() {
-		let sum = sumAmounts( expeditureDiv, '.field-amount input' ) -
-			sumAmounts( cofinancingDiv, '.field-cofinance_amount input' );
+		let sum = sumAmounts( expeditureDiv, amountSelector ) -
+			sumAmounts( cofinancingDiv, cofinanceAmountSelector );
 		showTotal( cofinancingDiv, sum );
 	}
 

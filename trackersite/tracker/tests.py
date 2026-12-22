@@ -1540,6 +1540,9 @@ class AdminTests(TestCase):
         grant = Grant.objects.create(full_name='g', short_name='g', slug='g')
         topic = Topic.objects.create(name='topic', grant=grant)
         ticket = Ticket.objects.create(name='T1', topic=topic)
+        Preexpediture.objects.create(ticket=ticket, description='p', amount=20)
+        Expediture.objects.create(ticket=ticket, description='e', amount=10, accounting_info='60x')
+        Expediture.objects.create(ticket=ticket, description='c', amount=-5, payment_type=PaymentType.INCOME)
 
         c = self.get_client()
         response = c.get('/admin/tracker/ticket/%d/change/' % ticket.id)
@@ -1569,6 +1572,13 @@ class AdminTests(TestCase):
         ids = Counter(re.findall(r'\sid="([^"]+)"', html))
         self.assertEqual({}, {i: n for i, n in ids.items() if n > 1})
 
+        # expediture.js finds the amounts by the name of the input. A row of the
+        # stacked inline has the class of each field on it, thus a class selector
+        # also finds the description and the accounting info.
+        self.assertIn('name="preexpediture_set-0-amount"', html)
+        self.assertIn('name="expediture_set-0-amount"', html)
+        self.assertIn('name="expediture_set-2-0-cofinance_amount"', html)
+
         js_path = finders.find('admin/tracker/ticket/expediture.js')
         self.assertIsNotNone(js_path)
         with open(js_path, encoding='utf-8') as fd:
@@ -1577,7 +1587,10 @@ class AdminTests(TestCase):
         self.assertIn("'#preexpediture_set-wrapper'", js)
         self.assertIn("'#expediture_set-wrapper'", js)
         self.assertIn("'#expediture_set-2-wrapper'", js)
-        self.assertIn("'.field-cofinance_amount input'", js)
+        self.assertIn('\'input[name$="-amount"]\'', js)
+        self.assertIn('\'input[name$="-cofinance_amount"]\'', js)
+        self.assertNotIn('.field-amount input', js)
+        self.assertNotIn('.field-cofinance_amount input', js)
 
     def test_ticket_change_page_uses_the_inline_templates_of_django(self):
         """
