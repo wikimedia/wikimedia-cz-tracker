@@ -46,7 +46,7 @@ from tracker.mediainfo import MediaInfoSync
 from tracker.services import PaymentService
 from tracker.models import Ticket, Topic, Subtopic, Grant, MediaInfo, Expediture, Preexpediture, TrackerProfile, \
     Document, TrackerPreferences, BankAccount, Template, PaymentInfo, PaymentType, ExpenditureState, ImportInfo, \
-    ReconciledTransaction, FinanceStatus
+    ReconciledTransaction, FinanceStatus, TicketAck
 from users.models import UserWrapper
 from tracker.validators import validate_full_bank_account
 
@@ -2586,6 +2586,48 @@ class InvalidOauthMiddlewareTests(TestCase):
         self.assertTrue(first['Location'].startswith(expected))
         self.assertTrue(second['Location'].startswith(expected))
         self.assertEqual(request.call_count, 2)
+
+
+@override_settings(CACHES={'default': {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
+                                       'LOCATION': 'cached-model-tests'}})
+class CachedModelTests(TestCase):
+    def setUp(self):
+        cache.clear()
+        grant = Grant.objects.create(full_name='g', short_name='g', slug='g')
+        topic = Topic.objects.create(name='t', grant=grant)
+        self.ticket = Ticket.objects.create(name='ticket', topic=topic)
+
+    def lose_version_key(self):
+        """ The version key can expire, or the cache can evict it. """
+        cache.delete(self.ticket._get_version_key())
+
+    def test_flush_does_not_reuse_a_version(self):
+        versions = {self.ticket._cache_version()}
+        for _ in range(3):
+            self.lose_version_key()
+            self.ticket.flush_cache()
+            version = self.ticket._cache_version()
+            self.assertNotIn(version, versions)
+            versions.add(version)
+
+    def test_missing_version_key_gets_a_new_stored_version(self):
+        old_version = self.ticket._cache_version()
+        self.lose_version_key()
+        new_version = self.ticket._cache_version()
+        self.assertNotEqual(old_version, new_version)
+        # All later reads must use the same version, else the cache never hits.
+        self.assertEqual(new_version, self.ticket._cache_version())
+
+    def test_added_ack_is_not_offered_after_lost_version_key(self):
+        """
+        The ticket page must not offer an ack that the user added, also when
+        the version key is lost before the add.
+        """
+        for ack_type in ('user_precontent', 'user_content'):
+            self.assertIn(ack_type, self.ticket.possible_user_ack_types())
+            self.lose_version_key()
+            TicketAck.objects.create(ticket=self.ticket, ack_type=ack_type)
+            self.assertNotIn(ack_type, self.ticket.possible_user_ack_types())
 
 
 class BankAccountDeleteTests(TestCase):

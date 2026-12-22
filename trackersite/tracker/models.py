@@ -4,6 +4,7 @@ import decimal
 import json
 import logging
 import re
+import uuid
 from collections import OrderedDict
 
 from background_task import background
@@ -203,11 +204,27 @@ class CachedModel(Model):
     def _get_version_key(self):
         return u'm:%s:%s:_version' % (self.__class__.__name__, self.id)
 
+    @staticmethod
+    def _new_cache_version():
+        # Each version must be a value that no earlier version used. A counter
+        # does not do this. When the version key expires or the cache evicts
+        # it, the counter starts again, and old entries become valid again.
+        return uuid.uuid4().int
+
     def _cache_version(self):
-        return cache.get(self._get_version_key()) or 1
+        key = self._get_version_key()
+        version = cache.get(key)
+        if version is None:
+            # The version key is missing, but old entries can stay in the
+            # cache. Thus, make a new version. If a different process adds the
+            # key first, add() keeps its value. Use that value.
+            version = self._new_cache_version()
+            if not cache.add(key, version):
+                version = cache.get(key, version)
+        return version
 
     def flush_cache(self):
-        cache.set(self._get_version_key(), self._cache_version() + 1)
+        cache.set(self._get_version_key(), self._new_cache_version())
 
     flush_cache.alters_data = True
 
