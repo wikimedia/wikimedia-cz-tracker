@@ -1,12 +1,11 @@
 # -*- coding: utf-8 -*-
-import datetime
-
 from django import forms
 from django.conf import settings
 from django.utils.translation import gettext_lazy as _
 from django.contrib.contenttypes.models import ContentType
 from django_comments.models import Comment
 from django_comments.forms import CommentSecurityForm, COMMENT_MAX_LENGTH
+from django.utils import timezone
 from django.utils.encoding import force_str
 from tracker.utils import get_request
 
@@ -63,7 +62,8 @@ class CustomCommentForm(CommentSecurityForm):
             object_pk=force_str(self.target_object._get_pk_val()),
             user_name=self.cleaned_data["name"],
             comment=self.cleaned_data["comment"],
-            submit_date=datetime.datetime.now(),
+            # USE_TZ is on, thus the date must have a time zone.
+            submit_date=timezone.now(),
             site_id=site_id or settings.SITE_ID,
             is_public=True,
             is_removed=False,

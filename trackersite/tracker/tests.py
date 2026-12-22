@@ -10,6 +10,7 @@ import json
 import pathlib
 import random
 import re
+import warnings
 import xml.etree.ElementTree as ET
 import zoneinfo
 from collections import Counter
@@ -36,6 +37,8 @@ from django.urls import reverse
 from django.utils import timezone
 
 from background_task.models import Task
+from django_comments.forms import CommentSecurityForm
+from django_comments.models import Comment
 from social_django.models import UserSocialAuth
 
 from socialauth.api import MediaWiki, MediaWikiError
@@ -2055,6 +2058,28 @@ class MediaWikiClientTests(SimpleTestCase):
         with patch.object(MediaWiki, 'request', return_value=response):
             with self.assertRaises(MediaWikiError):
                 self.mw.get_contents([1])
+
+
+class CommentPostTests(TestCase):
+    def test_comment_has_a_submit_date_with_a_time_zone(self):
+        """
+        USE_TZ is on, thus the submit date of a comment must have a time zone.
+        For a naive date, Django gives a RuntimeWarning, and it reads the date
+        in TIME_ZONE. On a system in another time zone, the date is then wrong.
+        """
+        User.objects.create_user(username='commenter', password='pw')
+        topic = Topic.objects.create(name='t', grant=Grant.objects.create(full_name='g', short_name='g', slug='g'))
+        ticket = Ticket.objects.create(name='T1', topic=topic)
+        self.client.login(username='commenter', password='pw')
+        data = CommentSecurityForm(ticket).generate_security_data()
+        data.update(name='commenter', comment='A comment.')
+
+        with warnings.catch_warnings():
+            warnings.simplefilter('error', RuntimeWarning)
+            response = self.client.post(reverse('comments-post-comment'), data)
+
+        self.assertEqual(302, response.status_code)
+        self.assertTrue(Comment.objects.filter(object_pk=str(ticket.pk), comment='A comment.').exists())
 
 
 class UnsavedTicketTests(TestCase):
