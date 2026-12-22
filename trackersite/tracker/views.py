@@ -162,6 +162,9 @@ ticket_ack_add = TicketAckAddView.as_view()
 
 class TicketAckDeleteView(DeleteView):
     model = TicketAck
+    # DeletionMixin.delete() handles the DELETE method, and it does not do the
+    # checks of form_valid(). The confirmation page uses only GET and POST.
+    http_method_names = ['get', 'post', 'head', 'options']
 
     def get_object(self, queryset=None):
         try:
@@ -171,9 +174,10 @@ class TicketAckDeleteView(DeleteView):
             raise Http404
         return ack
 
-    def delete(self, request, *args, **kwargs):
-        ack = self.get_object()
-        if not (self.ticket.can_edit(request.user) and ack.user_removable):
+    # Django 4.0 and later send a POST to form_valid(), not to delete().
+    def form_valid(self, form):
+        ack = self.object
+        if not (self.ticket.can_edit(self.request.user) and ack.user_removable):
             raise PermissionDenied(_('You cannot edit this'))
 
         ack_display = ack.get_ack_type_display()
@@ -182,7 +186,7 @@ class TicketAckDeleteView(DeleteView):
         msg = _('Ticket %(ticket_id)s confirmation "%(confirmation)s" has been deleted.') % {
             'ticket_id': self.ticket.id, 'confirmation': ack_display,
         }
-        messages.success(request, msg)
+        messages.success(self.request, msg)
         return HttpResponseRedirect(self.ticket.get_absolute_url())
 
 
@@ -1270,15 +1274,19 @@ class BankAccountDeleteView(DeleteView):
     model = BankAccount
     template_name = 'tracker/bank_account_confirm_delete.html'
     success_url = reverse_lazy('bank_account_list')
+    # DeletionMixin.delete() handles the DELETE method, and it removes the row.
+    # The confirmation page uses only GET and POST.
+    http_method_names = ['get', 'post', 'head', 'options']
 
     def get_queryset(self):
         return BankAccount.objects.filter(user=self.request.user.trackerprofile)
 
-    def delete(self, request, *args, **kwargs):
-        self.object = self.get_object()
+    # Django 4.0 and later send a POST to form_valid(), not to delete(). Do not
+    # remove the row, because payment details link to the account.
+    def form_valid(self, form):
         self.object.deleted_at = timezone.now()
         self.object.save()
-        messages.success(request, _('Bank account was successfully removed.'))
+        messages.success(self.request, _('Bank account was successfully removed.'))
         return HttpResponseRedirect(self.get_success_url())
 
 

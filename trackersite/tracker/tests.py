@@ -775,6 +775,20 @@ class TicketAckTests(TestCase):
         response = c.post(reverse('ticket_ack_delete', kwargs={'pk': self.ticket.id, 'ack_id': cont.id}))
         self.assertEqual(response.status_code, 403)
 
+    def test_ack_not_deletable_with_delete_method(self):
+        """
+        DeletionMixin.delete() handles the DELETE method without the checks of
+        the view. Thus the view must refuse that method.
+        """
+        self.ticket.add_acks('content')
+        cont = self.ticket.ticketack_set.get(ack_type='content')
+
+        c = Client()
+        c.login(username=self.user.username, password=self.password)
+        response = c.delete(reverse('ticket_ack_delete', kwargs={'pk': self.ticket.id, 'ack_id': cont.id}))
+        self.assertEqual(response.status_code, 405)
+        self.assertTrue(self.ticket.ticketack_set.filter(id=cont.id).exists())
+
     def test_topic_content_acks_per_user(self):
         c = Client()
         response = c.get(reverse('topic_content_acks_per_user'))
@@ -2492,6 +2506,40 @@ class InvalidOauthMiddlewareTests(TestCase):
         self.assertTrue(first['Location'].startswith(expected))
         self.assertTrue(second['Location'].startswith(expected))
         self.assertEqual(request.call_count, 2)
+
+
+class BankAccountDeleteTests(TestCase):
+    def setUp(self):
+        self.password = 'bar'
+        self.user = User.objects.create_user(username='owner', password=self.password)
+        self.account = BankAccount.objects.create(user=self.user.trackerprofile, name='Main', number='2000145399', bank='0800')
+        self.payment_info = PaymentInfo.objects.create(saved_account=self.account)
+        self.url = reverse('bank_account_delete', kwargs={'pk': self.account.id})
+        self.client.login(username=self.user.username, password=self.password)
+
+    def test_delete_marks_the_account_as_deleted(self):
+        """
+        Payment details link to a saved account. Thus a delete must keep the
+        row and only mark it as deleted.
+        """
+        self.assertEqual(200, self.client.get(self.url).status_code)
+
+        response = self.client.post(self.url)
+        self.assertRedirects(response, reverse('bank_account_list'))
+
+        self.account.refresh_from_db()
+        self.assertIsNotNone(self.account.deleted_at)
+        self.payment_info.refresh_from_db()
+        self.assertEqual(self.account, self.payment_info.saved_account)
+
+    def test_delete_method_is_refused(self):
+        """
+        DeletionMixin.delete() removes the row. Thus the view must refuse the
+        DELETE method.
+        """
+        self.assertEqual(405, self.client.delete(self.url).status_code)
+        self.account.refresh_from_db()
+        self.assertIsNone(self.account.deleted_at)
 
 
 class AutomationPaymentTests(TestCase):
