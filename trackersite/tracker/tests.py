@@ -7,7 +7,9 @@ import importlib
 import io
 import json
 import random
+import re
 import xml.etree.ElementTree as ET
+from collections import Counter
 from decimal import Decimal
 from unittest.mock import patch, Mock
 
@@ -1552,12 +1554,27 @@ class AdminTests(TestCase):
             r'(?:(?!_set-wrapper").)*<p class="total">\s*[^<]*<b>',
         )
 
+        # expediture.js finds the expenditure total in the co-financing wrapper.
+        self.assertRegex(
+            html,
+            r'(?s)<div id="expediture_set-2-wrapper">\s*<div[^>]* id="expediture_set-2-group"'
+            r'(?:(?!-wrapper").)*<p class="total">\s*[^<]*<b>',
+        )
+
+        # expediture.js finds the wrappers by their id. If two elements have
+        # the same id, it finds only the first one.
+        ids = Counter(re.findall(r'\sid="([^"]+)"', html))
+        self.assertEqual({}, {i: n for i, n in ids.items() if n > 1})
+
         js_path = finders.find('admin/tracker/ticket/expediture.js')
         self.assertIsNotNone(js_path)
         with open(js_path, encoding='utf-8') as fd:
             js = fd.read()
         self.assertNotIn('{%', js)
         self.assertIn("'#preexpediture_set-wrapper'", js)
+        self.assertIn("'#expediture_set-wrapper'", js)
+        self.assertIn("'#expediture_set-2-wrapper'", js)
+        self.assertIn("'.field-cofinance_amount input'", js)
 
     def test_ticket_change_page_uses_the_inline_templates_of_django(self):
         """

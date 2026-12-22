@@ -38,13 +38,17 @@
 	margin-top: -30px;
 }
 
-#expediture_set-wrapper {
+#expediture_set-wrapper,
+#expediture_set-2-wrapper {
 	margin-bottom: 30px;
 }
 
 #expediture_set-wrapper .inline-group .aligned label:has(+ input),
 #expediture_set-wrapper .inline-group .aligned label:has(+ select),
-#expediture_set-wrapper .inline-group .aligned label:has(+ div a){
+#expediture_set-wrapper .inline-group .aligned label:has(+ div a),
+#expediture_set-2-wrapper .inline-group .aligned label:has(+ input),
+#expediture_set-2-wrapper .inline-group .aligned label:has(+ select),
+#expediture_set-2-wrapper .inline-group .aligned label:has(+ div a) {
 	text-align: right;
 }
 
@@ -53,22 +57,27 @@
 	display:none;
 }
 
-#expediture_set-wrapper .inline-group .aligned label {
+#expediture_set-wrapper .inline-group .aligned label,
+#expediture_set-2-wrapper .inline-group .aligned label {
 	width: 130px;
 }
 
-#expediture_set-wrapper .help {
+#expediture_set-wrapper .help,
+#expediture_set-2-wrapper .help {
 	margin-left: 130px;
 }
 
-#expediture_set-wrapper .field-wage label.vCheckboxLabel {
+#expediture_set-wrapper .field-wage label.vCheckboxLabel,
+#expediture_set-2-wrapper .field-wage label.vCheckboxLabel {
 	width: 50px;
 }
 
-#expediture_set-wrapper fieldset .fieldBox {
+#expediture_set-wrapper fieldset .fieldBox,
+#expediture_set-2-wrapper fieldset .fieldBox {
 	margin-right: 10px;
 }
 
-#expediture_set-wrapper .inline-related.has_original .fieldBox.field-template_choice {
+#expediture_set-wrapper .inline-related.has_original .fieldBox.field-template_choice,
+#expediture_set-2-wrapper .inline-related.has_original .fieldBox.field-template_choice {
 	display: none;
 }

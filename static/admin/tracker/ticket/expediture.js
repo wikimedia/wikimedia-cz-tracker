@@ -1,9 +1,13 @@
 document.addEventListener( 'DOMContentLoaded', async () => {
-	function updateTotal( div ) {
-		let amountInputs = div.querySelectorAll( '.field-amount input' );
+	// Add the numbers in the inputs that the selector finds in div. Do not add
+	// the empty form, which the admin copies when it adds a row.
+	function sumAmounts( div, selector ) {
 		let sum = 0;
+		if ( !div ) {
+			return sum;
+		}
 
-		amountInputs.forEach( ( input ) => {
+		div.querySelectorAll( selector ).forEach( ( input ) => {
 			if ( input.name && !input.name.includes( '__prefix__' ) ) {
 				let val = parseFloat( input.value );
 				if ( !isNaN( val ) ) {
@@ -12,33 +16,45 @@ document.addEventListener( 'DOMContentLoaded', async () => {
 			}
 		} );
 
-		sum = parseFloat( sum ).toFixed( 2 );
+		return sum;
+	}
 
+	function showTotal( div, sum ) {
 		// The template renders the label and the number. This file is static,
 		// thus it cannot translate a label of its own. Write only the number and
 		// keep the translated label that the server sent.
 		let totalValue = div.querySelector( '.total b' );
 		if ( totalValue ) {
-			totalValue.textContent = sum;
+			totalValue.textContent = parseFloat( sum ).toFixed( 2 );
 		}
 	}
 
 	const preexpeditureDiv = document.querySelector( '#preexpediture_set-wrapper' );
 	const expeditureDiv = document.querySelector( '#expediture_set-wrapper' );
+	const cofinancingDiv = document.querySelector( '#expediture_set-2-wrapper' );
 
 	function updatePreexpediture() {
-		updateTotal( preexpeditureDiv );
+		showTotal( preexpeditureDiv, sumAmounts( preexpeditureDiv, '.field-amount input' ) );
 	}
 
+	// The expenditure total is below the co-financings. The server adds the
+	// amounts of all the expenditure rows of the ticket. A co-financing is a row
+	// with a negative amount, but its form shows the amount as a positive
+	// number. Thus subtract the co-financings from the expenditures.
 	function updateExpediture() {
-		updateTotal( expeditureDiv );
+		let sum = sumAmounts( expeditureDiv, '.field-amount input' ) -
+			sumAmounts( cofinancingDiv, '.field-cofinance_amount input' );
+		showTotal( cofinancingDiv, sum );
 	}
 
 	if ( preexpeditureDiv ) {
 		preexpeditureDiv.addEventListener( 'input', updatePreexpediture );
 	}
-	if ( expeditureDiv ) {
-		expeditureDiv.addEventListener( 'input', updateExpediture );
+	if ( cofinancingDiv ) {
+		if ( expeditureDiv ) {
+			expeditureDiv.addEventListener( 'input', updateExpediture );
+		}
+		cofinancingDiv.addEventListener( 'input', updateExpediture );
 	}
 
 	function togglePaymentDetails( selectElement ) {
