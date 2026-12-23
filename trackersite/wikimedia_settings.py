@@ -20,7 +20,10 @@ DATABASES = {
         'HOST': '',
         'PORT': '',
         'OPTIONS': {
-            'unix_socket': '/tmp/mysqld/mysqld.sock'
+            'unix_socket': '/tmp/mysqld/mysqld.sock',
+            # Django 5.2 connects with utf8mb4 by default. Production uses
+            # utf8mb3, thus the tests use it too.
+            'charset': 'utf8mb3',
         },
         'TEST': {
             'COLLATION': 'utf8_general_ci'

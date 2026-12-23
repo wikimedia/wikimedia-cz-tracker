@@ -1,20 +1,21 @@
-#expediture_set-group fieldset fieldset.module h2 {
-	background: transparent !important;
-	color: var(--body-quiet-color) !important;
-	padding: 5px 0 5px 0 !important;
-	font-size: 12px !important;
-	border-bottom: 1px dotted var(--border-color) !important;
-	text-transform: uppercase !important;
-	font-weight: bold !important;
-	margin-bottom: 10px !important;
-	box-shadow: none !important;
-	text-shadow: none !important;
+/* The payment details of an expenditure are a collapsible fieldset. Since
+   Django 5.1, its heading is in a summary element. Show it as a small label,
+   not as a bar. */
+#expediture_set-group .inline-related .collapse summary {
+	background: transparent;
+	color: var(--body-quiet-color);
+	padding: 5px 0;
+	font-size: 12px;
+	border: 0;
+	border-bottom: 1px dotted var(--border-color);
+	text-transform: uppercase;
+	font-weight: bold;
+	margin-bottom: 10px;
 }
 
-#expediture_set-group fieldset.module h2 a.collapse-toggle {
-	color: var(--link-fg) !important;
-	font-weight: normal;
-	margin-left: 10px;
+#expediture_set-group .inline-related .collapse summary .fieldset-heading {
+	font-size: inherit;
+	font-weight: inherit;
 }
 
 #expediture_set-group .inline-related {

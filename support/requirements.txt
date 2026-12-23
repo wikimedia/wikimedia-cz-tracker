@@ -1,7 +1,7 @@
 # Package versions are in constraints.txt. Update it when you change this file.
 
 # just our usual stuff
-Django==4.2.*
+Django==5.2.*
 django-sendfile2
 django-recaptcha
 django-contrib-comments
