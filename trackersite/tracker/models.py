@@ -39,7 +39,6 @@ from django_comments.moderation import CommentModerator, moderator
 from django_comments.signals import comment_was_posted
 
 from socialauth.api import MediaWiki
-from tracker.mediainfo import MediaInfoSync
 from tracker.utils import notify_on_failure, get_request
 from users.models import UserWrapper
 from tracker.validators import validate_cnb_mod_11, validate_bank_code, validate_full_bank_account
@@ -406,12 +405,9 @@ class Ticket(CachedModel, ModelDiffMixin):
     @background(schedule=10, remove_existing_tasks=True)
     def _update_mediainfo(ticket_id, user_id):
         """ Make sure that the MediaWiki page of each media has the correct template. """
-        try:
-            ticket = Ticket.objects.get(id=ticket_id)
-            user = User.objects.get(id=user_id)
-        except (Ticket.DoesNotExist, User.DoesNotExist):
-            return
-        MediaInfoSync(user).add_templates(ticket.mediainfo_set.all())
+        # tracker.tasks imports this module, thus import it here.
+        from tracker import tasks
+        tasks.update_mediainfo(ticket_id, user_id)
 
     def _note_comment(self, **kwargs):
         self.save()
@@ -626,16 +622,9 @@ class Ticket(CachedModel, ModelDiffMixin):
     @staticmethod
     @background(schedule=10, remove_existing_tasks=True)
     def update_media(ticket_id):
-        try:
-            ticket = Ticket.objects.get(id=ticket_id)
-        except Ticket.DoesNotExist:
-            return
-        MediaInfoSync().refresh_ticket(ticket)
-
-        # A user can remove the template from MediaWiki. Add it again.
-        user_id = MediaInfo.get_maintenance_user_id()
-        if user_id:
-            Ticket._update_mediainfo(ticket.id, user_id)
+        """ Get the data of all the media of the ticket from MediaWiki. """
+        from tracker import tasks
+        tasks.update_media(ticket_id)
 
     def get_cached_ticket(self):
         subtopic = self.subtopic
@@ -1092,21 +1081,16 @@ class MediaInfo(Model):
     @staticmethod
     @background(schedule=10)
     def remove_from_mediawiki(media_id, user_id):
-        try:
-            user = User.objects.get(id=user_id)
-        except User.DoesNotExist:
-            return
-        MediaInfoSync(user).remove_template_from_page(media_id)
+        """ Remove the template from the MediaWiki page with this page ID. """
+        from tracker import tasks
+        tasks.remove_from_mediawiki(media_id, user_id)
 
     @staticmethod
     @background(schedule=10)
     def add_to_mediawiki(media_id, user_id):
-        try:
-            media = MediaInfo.objects.get(id=media_id)
-            user = User.objects.get(id=user_id)
-        except (MediaInfo.DoesNotExist, User.DoesNotExist):
-            return
-        MediaInfoSync(user).add_template_to_page(media)
+        """ Add the template to the MediaWiki page of the media. """
+        from tracker import tasks
+        tasks.add_to_mediawiki(media_id, user_id)
 
     def mediawiki_link(self):
         return settings.MEDIAINFO_MEDIAWIKI_ARTICLE + str(self)
@@ -1114,12 +1098,6 @@ class MediaInfo(Model):
     @staticmethod
     def get_maintenance_user_id():
         return settings.TRACKER_MAINTENANCE_USER_ID if hasattr(settings, 'TRACKER_MAINTENANCE_USER_ID') else None
-
-    @staticmethod
-    @background(schedule=10)
-    def store_mediawiki_data(media_id):
-        # Tracker does not add this task now. The task stays for the tasks that are in the queue.
-        MediaInfoSync().refresh(MediaInfo.objects.filter(id=media_id))
 
     def save(self, no_update=False, *args, **kwargs):
         if MediaInfo.objects.filter(ticket_id=self.ticket_id, page_title=self.page_title).exclude(id=self.id).exists():

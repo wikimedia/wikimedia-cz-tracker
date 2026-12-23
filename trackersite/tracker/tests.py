@@ -48,6 +48,7 @@ from tracker.admin import CofinancingAdmin, CofinancingAdminForm, ExpeditureAdmi
 from tracker.fio import BANK_TIMEZONE_NAME, FioPaymentManager
 from tracker.mediainfo import MediaInfoSync
 from tracker.services import PaymentService
+from tracker import tasks
 from tracker.models import Ticket, Topic, Subtopic, Grant, MediaInfo, Expediture, Preexpediture, TrackerProfile, \
     Document, TrackerPreferences, BankAccount, Template, PaymentInfo, PaymentType, ExpenditureState, ImportInfo, \
     ReconciledTransaction, FinanceStatus, TicketAck
@@ -2193,7 +2194,7 @@ class MediaInfoRefreshTests(MediaInfoTestCase):
             self.commons.add_file(page_id, 'File:%d.jpg' % page_id)
             self.create_media(page_id, 'File:%d.jpg' % page_id)
 
-        Ticket.update_media.task_function(self.ticket.id)
+        tasks.update_media(self.ticket.id)
 
         requests_sent = self.commons.file_requests()
         self.assertEqual(len(requests_sent), 3)
@@ -2212,7 +2213,7 @@ class MediaInfoRefreshTests(MediaInfoTestCase):
         media = self.create_media(1, 'File:1.jpg')
         self.create_media(2, 'File:2.jpg')
 
-        Ticket.update_media.task_function(self.ticket.id)
+        tasks.update_media(self.ticket.id)
 
         self.assertEqual(sorted(media.mediainfocategory_set.values_list('title', flat=True)),
                          ['Category:A', 'Category:B', 'Category:C', 'Category:D'])
@@ -2225,7 +2226,7 @@ class MediaInfoRefreshTests(MediaInfoTestCase):
         self.commons.add_file(1, 'File:1.jpg', categories=['Category:Visible', ('Category:Hidden', True)])
         media = self.create_media(1, 'File:1.jpg')
 
-        Ticket.update_media.task_function(self.ticket.id)
+        tasks.update_media(self.ticket.id)
 
         self.assertEqual(list(media.mediainfocategory_set.values_list('title', flat=True)), ['Category:Visible'])
 
@@ -2235,8 +2236,8 @@ class MediaInfoRefreshTests(MediaInfoTestCase):
         media = self.create_media(100, 'File:Target.jpg')
         without_title = self.create_media(100, None, ticket=Ticket.objects.create(name='other', topic=self.topic))
 
-        Ticket.update_media.task_function(self.ticket.id)
-        Ticket.update_media.task_function(without_title.ticket_id)
+        tasks.update_media(self.ticket.id)
+        tasks.update_media(without_title.ticket_id)
 
         for media in (MediaInfo.objects.get(id=media.id), MediaInfo.objects.get(id=without_title.id)):
             self.assertEqual(media.page_id, 200)
@@ -2248,7 +2249,7 @@ class MediaInfoRefreshTests(MediaInfoTestCase):
         self.commons.add_file(1, 'File:1.jpg', categories=['Category:A'])
         self.create_media(1, 'File:1.jpg')
 
-        Ticket.update_media.task_function(self.ticket.id)
+        tasks.update_media(self.ticket.id)
 
         self.assertEqual(len(self.commons.calls), 1)
         self.assertFalse(any('iistart' in call for call in self.commons.calls))
@@ -2256,12 +2257,12 @@ class MediaInfoRefreshTests(MediaInfoTestCase):
     def test_refresh_does_not_write_unchanged_data(self):
         self.commons.add_file(1, 'File:1.jpg', categories=['Category:A', 'Category:B'], usages=['U1'])
         media = self.create_media(1, 'File:1.jpg')
-        Ticket.update_media.task_function(self.ticket.id)
+        tasks.update_media(self.ticket.id)
         category_ids = set(media.mediainfocategory_set.values_list('id', flat=True))
         usage_ids = set(media.mediainfousage_set.values_list('id', flat=True))
 
         with patch.object(MediaInfo, 'save', autospec=True) as save:
-            Ticket.update_media.task_function(self.ticket.id)
+            tasks.update_media(self.ticket.id)
         save.assert_not_called()
         self.assertEqual(set(media.mediainfocategory_set.values_list('id', flat=True)), category_ids)
         self.assertEqual(set(media.mediainfousage_set.values_list('id', flat=True)), usage_ids)
@@ -2269,13 +2270,13 @@ class MediaInfoRefreshTests(MediaInfoTestCase):
     def test_refresh_writes_only_changed_rows(self):
         self.commons.add_file(1, 'File:1.jpg', categories=['Category:A', 'Category:B'], usages=['U1', 'U2'])
         media = self.create_media(1, 'File:1.jpg')
-        Ticket.update_media.task_function(self.ticket.id)
+        tasks.update_media(self.ticket.id)
         kept_category = media.mediainfocategory_set.get(title='Category:A')
         kept_usage = media.mediainfousage_set.get(title='U1')
 
         self.commons.files[1]['categories'] = ['Category:A', 'Category:C']
         self.commons.files[1]['usages'] = ['U1', 'U3']
-        Ticket.update_media.task_function(self.ticket.id)
+        tasks.update_media(self.ticket.id)
 
         self.assertEqual(sorted(media.mediainfocategory_set.values_list('title', flat=True)), ['Category:A', 'Category:C'])
         self.assertEqual(sorted(media.mediainfousage_set.values_list('title', flat=True)), ['U1', 'U3'])
@@ -2286,7 +2287,7 @@ class MediaInfoRefreshTests(MediaInfoTestCase):
         self.commons.add_file(1, 'File:New name.jpg')
         media = self.create_media(1, 'File:Old name.jpg')
 
-        Ticket.update_media.task_function(self.ticket.id)
+        tasks.update_media(self.ticket.id)
 
         media.refresh_from_db()
         self.assertEqual(media.page_title, 'File:New name.jpg')
@@ -2295,7 +2296,7 @@ class MediaInfoRefreshTests(MediaInfoTestCase):
         self.commons.add_file(200, 'File:Uploaded again.jpg', usages=['U1'])
         media = self.create_media(100, 'File:Uploaded again.jpg')
 
-        Ticket.update_media.task_function(self.ticket.id)
+        tasks.update_media(self.ticket.id)
 
         media.refresh_from_db()
         self.assertEqual(media.page_id, 200)
@@ -2307,7 +2308,7 @@ class MediaInfoRefreshTests(MediaInfoTestCase):
         media = self.create_media(5, 'File:No id.jpg')
         MediaInfo.objects.filter(id=media.id).update(page_id=None)
 
-        Ticket.update_media.task_function(self.ticket.id)
+        tasks.update_media(self.ticket.id)
 
         media.refresh_from_db()
         self.assertEqual(media.page_id, 5)
@@ -2318,7 +2319,7 @@ class MediaInfoRefreshTests(MediaInfoTestCase):
         self.create_media(1, 'File:Exists.jpg')
         self.create_media(2, 'File:Deleted.jpg')
 
-        Ticket.update_media.task_function(self.ticket.id)
+        tasks.update_media(self.ticket.id)
 
         self.assertEqual(list(MediaInfo.objects.values_list('page_title', flat=True)), ['File:Exists.jpg'])
 
@@ -2326,7 +2327,7 @@ class MediaInfoRefreshTests(MediaInfoTestCase):
         media = self.create_media(3, 'File:x.jpg')
         MediaInfo.objects.filter(id=media.id).update(page_id=None, page_title=None)
 
-        Ticket.update_media.task_function(self.ticket.id)
+        tasks.update_media(self.ticket.id)
 
         self.assertTrue(MediaInfo.objects.filter(id=media.id).exists())
 
@@ -2336,7 +2337,7 @@ class MediaInfoRefreshTests(MediaInfoTestCase):
         duplicate = self.create_media(9, 'File:Same_file.jpg')
         MediaInfo.objects.filter(id=duplicate.id).update(page_id=None)
 
-        Ticket.update_media.task_function(self.ticket.id)
+        tasks.update_media(self.ticket.id)
 
         self.assertEqual(list(MediaInfo.objects.values_list('page_title', flat=True)), ['File:Same file.jpg'])
 
@@ -2347,7 +2348,7 @@ class MediaInfoRefreshTests(MediaInfoTestCase):
         self.commons.fail_page_ids = {10}
 
         with self.assertRaises(MediaWikiError):
-            Ticket.update_media.task_function(self.ticket.id)
+            tasks.update_media(self.ticket.id)
 
         # The first batch failed. Its media do not change, and they are not deleted.
         self.assertEqual(MediaInfo.objects.count(), 60)
@@ -2367,7 +2368,7 @@ class MediaInfoRefreshTests(MediaInfoTestCase):
             return refresh(sync, medias)
 
         with patch.object(MediaInfoSync, 'refresh', autospec=True, side_effect=refresh_with_concurrent_edit):
-            Ticket.update_media.task_function(self.ticket.id)
+            tasks.update_media(self.ticket.id)
 
         ticket = Ticket.objects.get(id=self.ticket.id)
         self.assertIsNotNone(ticket.media_updated)
@@ -2380,7 +2381,7 @@ class MediaInfoRefreshTests(MediaInfoTestCase):
         self.create_media(2, 'File:Deleted.jpg')
         self.assertEqual(Ticket.objects.get(id=self.ticket.id).media_count(), 2)
 
-        Ticket.update_media.task_function(self.ticket.id)
+        tasks.update_media(self.ticket.id)
 
         self.assertEqual(Ticket.objects.get(id=self.ticket.id).media_count(), 1)
 
@@ -2389,19 +2390,10 @@ class MediaInfoRefreshTests(MediaInfoTestCase):
         self.create_media(1, 'File:1.jpg')
 
         with override_settings(TRACKER_MAINTENANCE_USER_ID=self.owner.id):
-            Ticket.update_media.task_function(self.ticket.id)
+            tasks.update_media(self.ticket.id)
 
         task = self.tasks('_update_mediainfo').get()
         self.assertEqual(json.loads(task.task_params), [[self.ticket.id, self.owner.id], {}])
-
-    def test_queued_store_mediawiki_data_task_still_works(self):
-        self.commons.add_file(1, 'File:Example.svg')
-        media = self.create_media(1)
-
-        MediaInfo.store_mediawiki_data.task_function(media.id)
-
-        media.refresh_from_db()
-        self.assertEqual(media.page_title, 'File:Example.svg')
 
 
 class MediaInfoSchedulingTests(MediaInfoTestCase):
@@ -2418,7 +2410,6 @@ class MediaInfoSchedulingTests(MediaInfoTestCase):
             MediaInfo.objects.create(ticket=self.ticket, page_id=page_id, page_title='File:%d.jpg' % page_id)
 
         self.assertEqual(self.tasks('update_media').count(), 1)
-        self.assertEqual(self.tasks('store_mediawiki_data').count(), 0)
 
     def test_media_saved_during_refresh_schedules_new_refresh(self):
         Ticket.update_media(self.ticket.id)
@@ -2467,7 +2458,7 @@ class MediaInfoTemplateTests(MediaInfoTestCase):
         self.commons.contents[937952] = '{{Information|description=Example}}\n[[Category:Example]]'
         media = self.create_media(937952)
 
-        MediaInfo.add_to_mediawiki.task_function(media.id, self.owner.id)
+        tasks.add_to_mediawiki(media.id, self.owner.id)
 
         page_id, text, minor = self.commons.edits[0]
         self.assertEqual(page_id, 937952)
@@ -2478,7 +2469,7 @@ class MediaInfoTemplateTests(MediaInfoTestCase):
         media = self.create_media(937952)
         self.commons.contents[937952] = '{{Information}}\n%s\n[[Category:Example]]' % self.template(media)
 
-        MediaInfo.remove_from_mediawiki.task_function(media.page_id, self.owner.id)
+        tasks.remove_from_mediawiki(media.page_id, self.owner.id)
 
         self.assertEqual(self.commons.edits, [(937952, '{{Information}}\n[[Category:Example]]', True)])
 
@@ -2494,9 +2485,9 @@ class MediaInfoTemplateTests(MediaInfoTestCase):
         ]
 
         with self.assertRaises(MediaWikiError):
-            Ticket._update_mediainfo.task_function(self.ticket.id, self.owner.id)
+            tasks.update_mediainfo(self.ticket.id, self.owner.id)
         with self.assertRaises(MediaWikiError):
-            MediaInfo.add_to_mediawiki.task_function(media.id, self.owner.id)
+            tasks.add_to_mediawiki(media.id, self.owner.id)
 
         self.assertEqual(self.commons.edits, [])
 
@@ -2505,7 +2496,7 @@ class MediaInfoTemplateTests(MediaInfoTestCase):
             self.commons.contents[page_id] = '{{Information}}'
             self.create_media(page_id, 'File:%d.jpg' % page_id)
 
-        Ticket._update_mediainfo.task_function(self.ticket.id, self.owner.id)
+        tasks.update_mediainfo(self.ticket.id, self.owner.id)
 
         reads = [call for call in self.commons.calls if call.get('prop') == 'revisions']
         self.assertEqual(len(reads), 2)
@@ -2524,7 +2515,7 @@ class MediaInfoTemplateTests(MediaInfoTestCase):
             settings.MEDIAINFO_MEDIAWIKI_TEMPLATE, self.ticket.id)
         self.commons.contents[3] = 'No information template'
 
-        Ticket._update_mediainfo.task_function(self.ticket.id, self.owner.id)
+        tasks.update_mediainfo(self.ticket.id, self.owner.id)
 
         outdated = MediaInfo.objects.get(id=outdated.id)
         without_information = MediaInfo.objects.get(id=without_information.id)
@@ -2540,7 +2531,7 @@ class MediaInfoTemplateTests(MediaInfoTestCase):
         self.commons.fail_page_ids = {1}
 
         with self.assertRaises(MediaWikiError):
-            Ticket._update_mediainfo.task_function(self.ticket.id, self.owner.id)
+            tasks.update_mediainfo(self.ticket.id, self.owner.id)
 
         self.assertEqual(sorted(page_id for page_id, text, minor in self.commons.edits), list(range(51, 61)))
 
@@ -2555,9 +2546,9 @@ class MediaInfoTemplateTests(MediaInfoTestCase):
         self.commons.contents[1] = '{{Information}}'
         media = self.create_media(1, 'File:1.jpg')
 
-        Ticket._update_mediainfo.task_function(self.ticket.id, self.owner.id)
-        MediaInfo.add_to_mediawiki.task_function(media.id, self.owner.id)
-        MediaInfo.remove_from_mediawiki.task_function(media.page_id, self.owner.id)
+        tasks.update_mediainfo(self.ticket.id, self.owner.id)
+        tasks.add_to_mediawiki(media.id, self.owner.id)
+        tasks.remove_from_mediawiki(media.page_id, self.owner.id)
 
         self.assertEqual(self.commons.calls, [])
 
