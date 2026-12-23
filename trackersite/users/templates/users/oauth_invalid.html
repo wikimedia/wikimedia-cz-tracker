@@ -7,5 +7,9 @@
 {% block content %}
 <h1>{% blocktrans %}Connection to {{ provider }} account is no longer valid{% endblocktrans %}</h1>
 <p>{% trans "To keep Tracker fully working, you should refresh the connection, by clicking the button below" %}:</p>
-<a class="btn btn-primary" href="{% url 'social:begin' provider %}?next={{ next }}">{% blocktrans %}Refresh connection with {{ provider }}{% endblocktrans %}</a>
+<form class="wiki-login-form" method="post" action="{% url 'social:begin' provider %}">
+{% csrf_token %}
+<input type="hidden" name="next" value="{{ next }}">
+<button type="submit" class="btn btn-primary">{% blocktrans %}Refresh connection with {{ provider }}{% endblocktrans %}</button>
+</form>
 {% endblock %}

@@ -26,7 +26,8 @@
 </div>
 </form>
 <h2>{% trans "Or..." %}</h2>
-<form method="get" action="{% url 'social:begin' 'mediawiki' %}">
+<form method="post" action="{% url 'social:begin' 'mediawiki' %}">
+{% csrf_token %}
 <div class="form-group form-check">
 <input class="btn btn-primary btn-md btn-block" type="submit" value="{% trans "Login with Meta Wiki" %}" />
 </div>

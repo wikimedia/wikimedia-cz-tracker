@@ -417,6 +417,11 @@ td.field-wage input.form-control[ type='checkbox' ] {
 	border-radius: 0;
 }
 
+/* social-auth-app-django 6.0 and later start a login with a wiki only on POST. Thus a button that starts it is in a form. The form stays on the line, as the link before it did. */
+.wiki-login-form {
+	display: inline;
+}
+
 /* Django 5.0 and later log out only on POST. Thus the logout item of the menu is a form. Its button looks like the other links of the menu. */
 .navbar-default .navbar-nav > li > .navbar-logout-form {
 	margin: 0;

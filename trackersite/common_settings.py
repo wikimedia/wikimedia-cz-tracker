@@ -169,6 +169,10 @@ AUTHENTICATION_BACKENDS = (
 SOCIAL_AUTH_MEDIAWIKI_CALLBACK = 'oob'
 SOCIAL_AUTH_CHAPTERWIKI_CALLBACK = 'oob'
 SOCIAL_AUTH_PROTECTED_USER_FIELDS = ['groups', ]
+# The data key of the user ID in each connected account. Migration 0020 of
+# social_django writes it to the existing accounts. It knows the key of the
+# built-in mediawiki backend, but not the key of the chapterwiki backend.
+SOCIAL_AUTH_OLD_ID_KEYS = {'chapterwiki': 'userID'}
 SOCIAL_AUTH_NEW_USER_REDIRECT_URL = '/account/register/details'
 SOCIAL_AUTH_PIPELINE = (
     'social_core.pipeline.social_auth.social_details',

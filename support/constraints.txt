@@ -14,6 +14,8 @@
 # later. On 23 December 2026, djangorestframework, django-filter and
 # django-widget-tweaks changed to the newest releases that install with both
 # Django 4.2 and Django 5.2. Django 5.2.20 came later, with no other change.
+# Then social-auth-app-django 8.3.0 and social-auth-core 7.4.0 came, which
+# need Django 5.2 or later. Their other requirements were already met.
 #
 # During the upgrade to Django 5.2 and 6.x (T437811), a Django update changes
 # only the Django line. Other packages change in their own commits, to
@@ -48,8 +50,8 @@ questionary==2.1.1
 requests==2.34.2
 requests-oauthlib==2.0.0
 six==1.17.0
-social-auth-app-django==5.4.3
-social-auth-core==4.9.1
+social-auth-app-django==8.3.0
+social-auth-core==7.4.0
 sqlparse==0.6.1
 tzdata==2026.6
 urllib3==2.8.1
