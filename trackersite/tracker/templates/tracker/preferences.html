@@ -89,6 +89,7 @@
 	</form>
 	{% endif %}
 	<br>
+	{% if chapterwiki_connect_data.is_connected or chapterwiki_connect_data.can_connect %}
 	<h3>{% trans "Chapter account" %}</h3>
 	{% if chapterwiki_connect_data.is_connected %}
 	<tr>
@@ -119,6 +120,7 @@
 	</form>
 	{% endif %}
 	<br>
+	{% endif %}
 	<h3>{% trans "Account actions" %}</h3>
 	<a href="{% url 'deactivate_account' %}">
 		<button class="btn btn-danger">{% trans "Deactivate account" %}</button>

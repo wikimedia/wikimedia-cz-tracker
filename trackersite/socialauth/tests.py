@@ -237,3 +237,31 @@ class WikiLoginTests(TestCase):
         fields = self.start_login(reverse('manage_media', kwargs={'ticket_id': 1}), 'mediawiki')
 
         self.assertEqual(fields['next'], reverse('manage_media', kwargs={'ticket_id': 1}))
+
+
+@override_settings(SOCIAL_AUTH_CHAPTERWIKI_KEY=None, SOCIAL_AUTH_CHAPTERWIKI_SECRET=None)
+class ChapterWikiNotConfiguredTests(TestCase):
+    """ An instance without an OAuth consumer of the chapter wiki, such as tracker2. """
+
+    def setUp(self):
+        self.user = User.objects.create_user(username='foouser', password='foo')
+        self.client.force_login(self.user)
+
+    def test_preferences_do_not_offer_to_link_chapter_account(self):
+        content = self.client.get(reverse('preferences')).content.decode()
+
+        self.assertNotIn(reverse('social:begin', args=['chapterwiki']), content)
+        self.assertIn(reverse('social:begin', args=['mediawiki']), content)
+
+    def test_user_can_disconnect_chapter_account(self):
+        UserSocialAuth.objects.create(user=self.user, provider='chapterwiki', uid='1234', id_key='userID', extra_data={})
+        disconnect_url = reverse('social:disconnect', args=['chapterwiki'])
+
+        content = self.client.get(reverse('preferences')).content.decode()
+        self.assertIn(disconnect_url, content)
+
+        response = self.client.post(disconnect_url + '?next=' + reverse('preferences'))
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(urlparse(response['Location']).path, reverse('preferences'))
+        self.assertFalse(UserSocialAuth.objects.filter(provider='chapterwiki').exists())

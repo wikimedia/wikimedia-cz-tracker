@@ -34,6 +34,7 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.generic import ListView, DetailView, FormView, DeleteView, CreateView
 from django_sendfile import sendfile
 
+from socialauth import chapterwiki
 from socialauth.api import MediaWiki
 
 from tracker.validators import validate_full_bank_account
@@ -581,6 +582,8 @@ def preferences(request):
 
         mediawiki_connect_data = get_socialauth_connection_data(request.user, 'mediawiki')
         chapterwiki_connect_data = get_socialauth_connection_data(request.user, 'chapterwiki')
+        # Without an OAuth consumer of the chapter wiki, a user cannot link a chapter account.
+        chapterwiki_connect_data['can_connect'] = chapterwiki.is_configured()
 
         # TODO: get this to get_socialauth_connection_data
         mediawiki_connect_data['username'] = request.user.trackerprofile.mediawiki_username

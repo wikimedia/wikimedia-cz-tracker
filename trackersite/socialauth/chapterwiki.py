@@ -5,7 +5,16 @@ The chapter wiki uses the OAuth extension of MediaWiki. Thus this backend is
 the MediaWiki backend of social-core with a different name and URL.
 """
 
+from django.conf import settings
+
 from socialauth.providers import MediaWikiWithUA
+
+
+def is_configured():
+    """ Return True if the settings give an OAuth consumer of the chapter wiki. """
+    key = getattr(settings, 'SOCIAL_AUTH_CHAPTERWIKI_KEY', None)
+    secret = getattr(settings, 'SOCIAL_AUTH_CHAPTERWIKI_SECRET', None)
+    return bool(key and secret)
 
 
 class ChapterWiki(MediaWikiWithUA):
