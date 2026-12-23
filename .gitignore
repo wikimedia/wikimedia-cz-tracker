@@ -1,6 +1,8 @@
 /.tox
 /deploy
 /node_modules
+/.coverage
+/htmlcov
 # Prevents from uploading configurations
 /.idea
 /.vscode
