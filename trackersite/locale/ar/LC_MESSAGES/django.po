@@ -11,8 +11,8 @@
 msgid ""
 msgstr ""
 ""
-"PO-Revision-Date: 2026-12-10 12:07:25+0000\n"
-"X-POT-Import-Date: 2026-12-03 22:30:26+0000\n"
+"PO-Revision-Date: 2026-12-24 12:08:01+0000\n"
+"X-POT-Import-Date: 2026-12-22 14:33:00+0000\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: ar\n"
@@ -280,40 +280,40 @@ msgstr[3] ""
 msgstr[4] ""
 msgstr[5] ""
 
-#: tracker/admin.py:56 tracker/views.py:421
+#: tracker/admin.py:56 tracker/views.py:416
 #, python-format
 msgid "Cannot delete expenditure #%(id)s: It is locked (paid, imported, or co-financing)."
 msgstr "لا يمكن حذف المصروفات رقم %(id)s: إنها مقفلة (مدفوعة، أو مستوردة، أو ممولة بشكل مشترك)."
 
-#: tracker/admin.py:72
+#: tracker/admin.py:93
 msgid "Load from a template"
 msgstr "التحميل من قالب"
 
-#: tracker/admin.py:84
+#: tracker/admin.py:105
 msgid "Or enter manually:"
 msgstr "أو أدخل البيانات يدويًا:"
 
-#: tracker/admin.py:156
+#: tracker/admin.py:199
 msgid "Payment Details (Bank Transfer)"
 msgstr "تفاصيل الدفع (تحويل بنكي)"
 
-#: tracker/admin.py:177
+#: tracker/admin.py:220
 msgid "Linked Co-financing"
 msgstr "التمويل المشترك المرتبط"
 
-#: tracker/admin.py:187
+#: tracker/admin.py:240
 msgid "Filter by Grant"
 msgstr "تصفية حسب المنحة"
 
-#: tracker/admin.py:188
+#: tracker/admin.py:241
 msgid "Source ticket"
 msgstr "تذكرة المصدر"
 
-#: tracker/admin.py:189 tracker/models.py:1231
+#: tracker/admin.py:242 tracker/models.py:1231
 msgid "Source account"
 msgstr "المصدر"
 
-#: tracker/admin.py:190 tracker/models.py:1148
+#: tracker/admin.py:243 tracker/models.py:1148
 #: tracker/templates/tracker/cluster_detail.html:19
 #: tracker/templates/tracker/expediture_formset.html:16
 #: tracker/templates/tracker/export.html:153
@@ -328,89 +328,89 @@ msgstr "المصدر"
 msgid "Amount"
 msgstr "الكمية"
 
-#: tracker/admin.py:192
+#: tracker/admin.py:245
 msgid "Source accounting info"
 msgstr "معلومات محاسبية مصدر"
 
-#: tracker/admin.py:260
+#: tracker/admin.py:331
 msgid "You must enter a positive amount for co-financing."
 msgstr "يجب عليك إدخال مبلغ موجب للتمويل المشترك."
 
-#: tracker/admin.py:262
+#: tracker/admin.py:333
 msgid "You must select either a source ticket or a source account."
 msgstr "يجب عليك اختيار إما تذكرة مصدر أو حساب مصدر."
 
-#: tracker/admin.py:264
+#: tracker/admin.py:335
 msgid "Choose only one co-financing source, not both."
 msgstr "اختر مصدراً واحداً فقط للتمويل المشترك، وليس كليهما."
 
-#: tracker/admin.py:299
+#: tracker/admin.py:376
 msgid "Co-financing"
 msgstr "التمويل المشترك"
 
-#: tracker/admin.py:300
+#: tracker/admin.py:377
 msgid "Co-financings"
 msgstr "التمويل المشترك"
 
-#: tracker/admin.py:325
+#: tracker/admin.py:402
 #: tracker/templates/tracker/ticket_expediture_import.html:72
 #: tracker/templates/tracker/ticket_expediture_import.html:132
 #: tracker/templates/tracker/ticket_expediture_import.html:175
 msgid "Linked ticket"
 msgstr "تذكرة مرتبطة"
 
-#: tracker/admin.py:333 tracker/admin.py:339
+#: tracker/admin.py:415 tracker/admin.py:421
 #: tracker/templates/tracker/ticket_expediture_import.html:59
 #: tracker/templates/tracker/ticket_expediture_import.html:120
 #: tracker/templates/tracker/ticketack_confirm_delete.html:10
 msgid "Type"
 msgstr "النوع"
 
-#: tracker/admin.py:347
+#: tracker/admin.py:429
 msgid "Add ack"
 msgstr "أضف إشعار تأكيد"
 
-#: tracker/admin.py:479
+#: tracker/admin.py:561
 msgid "Mark selected topics as opened for new tickets"
 msgstr "تعليم الموضوعات المحددة كمفتوحة للتذاكر الجديدة"
 
-#: tracker/admin.py:486
+#: tracker/admin.py:568
 msgid "Mark selected topics as closed for new tickets"
 msgstr "تعليم الموضوعات المحددة كمغلقة للتذاكر الجديدة"
 
-#: tracker/admin.py:521 tracker/models.py:931
+#: tracker/admin.py:603 tracker/models.py:931
 msgid "Source bank account"
 msgstr "الحساب المصرفي المصدر"
 
-#: tracker/admin.py:522 tracker/models.py:932
+#: tracker/admin.py:604 tracker/models.py:932
 msgid "Number of the transparent account from which the funds will be disbursed"
 msgstr "رقم الحساب الشفاف الذي سيتم صرف الأموال منه"
 
-#: tracker/admin.py:527
+#: tracker/admin.py:609
 msgid "Modify this value by opening or closing topics in this grant to tickets"
 msgstr "تعديل هذه القيمة عن طريق فتح أو إغلاق المواضيع في هذه المنحة للتذاكر"
 
-#: tracker/admin.py:552
+#: tracker/admin.py:634
 msgid "Main Template Info"
 msgstr "معلومات القالب الرئيسي"
 
-#: tracker/admin.py:553
+#: tracker/admin.py:635
 msgid "You can use templates to quickly create new expenditures. Payment data will be automatically filled in for you."
 msgstr "يمكنك استخدام القوالب لإنشاء نفقات جديدة بسرعة. سيتم ملء بيانات الدفع تلقائيًا نيابةً عنك."
 
-#: tracker/admin.py:556
+#: tracker/admin.py:638
 msgid "Payment Destination"
 msgstr "وجهة الدفع"
 
-#: tracker/admin.py:557
+#: tracker/admin.py:639
 msgid "Specify the recipient account. You must choose exactly one way to specify the account: either a saved account OR enter it manually."
 msgstr "حدد حساب المستلم. يجب عليك اختيار طريقة واحدة فقط لتحديد الحساب: إما حساب محفوظ أو إدخاله يدويًا."
 
-#: tracker/admin.py:560
+#: tracker/admin.py:642
 msgid "Symbols"
 msgstr "الرموز"
 
-#: tracker/admin.py:561
+#: tracker/admin.py:643
 msgid "Optional payment symbols."
 msgstr "رموز الدفع اختيارية."
 
@@ -642,7 +642,7 @@ msgstr "مستورد"
 msgid "unknown"
 msgstr "غير معروف"
 
-#: tracker/models.py:191 tracker/models.py:1688
+#: tracker/models.py:191 tracker/models.py:1715
 msgid "created"
 msgstr "تم الإنشاء"
 
@@ -687,7 +687,7 @@ msgid "Text description of who requested for this ticket, in case user is not fi
 msgstr "الوصف النصي لمن طلب هذه التذكرة، في حالة عدم ملء المستخدم"
 
 #: tracker/models.py:279 tracker/models.py:756 tracker/models.py:828
-#: tracker/views.py:971
+#: tracker/views.py:962
 msgid "name"
 msgstr "الاسم"
 
@@ -695,7 +695,7 @@ msgstr "الاسم"
 msgid "Name for the ticket"
 msgstr "اسم للتذكرة"
 
-#: tracker/models.py:280 tracker/models.py:761 tracker/views.py:723
+#: tracker/models.py:280 tracker/models.py:761 tracker/views.py:714
 msgid "topic"
 msgstr "الموضوع"
 
@@ -747,7 +747,7 @@ msgstr "رابط إلى صفحة عامة تصف الحدث، إذا كانت م
 
 #: tracker/models.py:292 tracker/models.py:757 tracker/models.py:844
 #: tracker/models.py:929 tracker/models.py:988 tracker/models.py:1212
-#: tracker/models.py:1415 tracker/models.py:1618 tracker/views.py:972
+#: tracker/models.py:1442 tracker/models.py:1645 tracker/views.py:963
 msgid "description"
 msgstr "الوصف"
 
@@ -847,7 +847,7 @@ msgstr "في انتظار الموافقة المسبقة"
 msgid "draft"
 msgstr "مسودة"
 
-#: tracker/models.py:445 tracker/models.py:1395
+#: tracker/models.py:445 tracker/models.py:1419
 #: tracker/templates/tracker/export.html:30
 msgid "state"
 msgstr "الحالة"
@@ -856,7 +856,7 @@ msgstr "الحالة"
 msgid "E-mail"
 msgstr "البريد الإلكتروني"
 
-#: tracker/models.py:470 tracker/models.py:1517
+#: tracker/models.py:470 tracker/models.py:1544
 #: tracker/templates/tracker/admin_user_list.html:32
 #: tracker/templates/tracker/admin_user_list.html:35
 msgid "Other contact"
@@ -912,7 +912,7 @@ msgstr "الموضوع الفرعي"
 msgid "Subtopics"
 msgstr "المواضيع الفرعية"
 
-#: tracker/models.py:829 tracker/views.py:752
+#: tracker/models.py:829 tracker/views.py:743
 msgid "grant"
 msgstr "منحة"
 
@@ -1042,7 +1042,7 @@ msgid "Grants"
 msgstr "منح"
 
 #: tracker/models.py:986 tracker/models.py:1014 tracker/models.py:1210
-#: tracker/models.py:1413 tracker/views.py:678
+#: tracker/models.py:1440 tracker/views.py:669
 msgid "ticket"
 msgstr "تذكرة"
 
@@ -1176,12 +1176,12 @@ msgstr "رقم تعريف المعاملة فيو"
 msgid "account"
 msgstr "الحساب"
 
-#: tracker/models.py:1191 tracker/models.py:1611
+#: tracker/models.py:1191 tracker/models.py:1638
 msgid "date"
 msgstr "التاريخ"
 
-#: tracker/models.py:1192 tracker/models.py:1213 tracker/models.py:1416
-#: tracker/models.py:1616
+#: tracker/models.py:1192 tracker/models.py:1213 tracker/models.py:1443
+#: tracker/models.py:1643
 msgid "amount"
 msgstr "المبلغ"
 
@@ -1217,7 +1217,7 @@ msgstr "وصف هذه النفقة"
 msgid "Expediture amount in"
 msgstr "كمية الإنفاق في"
 
-#: tracker/models.py:1215 tracker/models.py:1619
+#: tracker/models.py:1215 tracker/models.py:1646
 msgid "accounting info"
 msgstr "المعلومات المحاسبية"
 
@@ -1225,7 +1225,7 @@ msgstr "المعلومات المحاسبية"
 msgid "Accounting info, this is editable only through admin field"
 msgstr "معلومات المحاسبة، هي قابلة للتحرير فقط من خلال حقل الإداري"
 
-#: tracker/models.py:1218 tracker/models.py:1418
+#: tracker/models.py:1218 tracker/models.py:1445
 msgid "wage"
 msgstr "الأجر"
 
@@ -1257,398 +1257,402 @@ msgstr "سند التمويل المشترك"
 msgid "Explain why the co-financing was made. The source ticket and the target ticket show this text."
 msgstr "اشرح سبب قيام التمويل المشترك. يظهر هذا النص في كل من تذكرة المصدر وتذكرة الهدف."
 
-#: tracker/models.py:1306
+#: tracker/models.py:1318
 #, python-brace-format
 msgid "Co-financing from ticket {ticket}"
 msgstr "التمويل المشترك من تيكيت {ticket}"
 
-#: tracker/models.py:1309
+#: tracker/models.py:1321
 #, python-brace-format
 msgid "Co-financing from account {account}"
 msgstr "التمويل المشترك من الحساب {account}"
 
-#: tracker/models.py:1312
+#: tracker/models.py:1324
 #, python-brace-format
 msgid "Co-financing for ticket {ticket}"
 msgstr "التمويل المشترك للتذكرة {ticket}"
 
-#: tracker/models.py:1333
+#: tracker/models.py:1345
 #: tracker/templates/tracker/global_expediture_import.html:23
 msgid "Ready"
 msgstr "جاهز"
 
-#: tracker/models.py:1336
+#: tracker/models.py:1348
 msgid "Already paid."
 msgstr "تم الدفع مسبقاً."
 
-#: tracker/models.py:1339
+#: tracker/models.py:1351
 msgid "Already imported."
 msgstr "تم استيرادها بالفعل."
 
-#: tracker/models.py:1342
+#: tracker/models.py:1354
 msgid "Payment type of this expenditure is not supported for import."
 msgstr "نوع الدفع لهذا المصروف غير مدعوم للاستيراد."
 
-#: tracker/models.py:1345
+#: tracker/models.py:1357
 msgid "Amount is not specified."
 msgstr "المبلغ غير محدد."
 
-#: tracker/models.py:1349
+#: tracker/models.py:1361
 msgid "Source account is not specified."
 msgstr "لم يتم تحديد حساب المصدر."
 
-#: tracker/models.py:1352
+#: tracker/models.py:1365
+msgid "This internal transfer is not a part of a co-financing."
+msgstr ""
+
+#: tracker/models.py:1368
 msgid "Receiver's bank account is not specified."
 msgstr "لم يتم تحديد الحساب المصرفي للمستلم."
 
-#: tracker/models.py:1355
+#: tracker/models.py:1371
 msgid "Grant bank account is not specified."
 msgstr "لم يتم تحديد الحساب المصرفي للمنحة."
 
-#: tracker/models.py:1357 tracker/templates/tracker/ticket_show_media.html:25
+#: tracker/models.py:1373 tracker/templates/tracker/ticket_show_media.html:25
 msgid "Unknown"
 msgstr "غير معروف"
 
-#: tracker/models.py:1398
+#: tracker/models.py:1422
 #, python-format
 msgid "%(description)s (%(amount)s %(currency)s, %(state)s)"
 msgstr "%(description)s (%(amount)s %(currency)s, %(state)s)"
 
-#: tracker/models.py:1407
+#: tracker/models.py:1431
 msgid "Ticket expediture"
 msgstr "نفقة التذكرة"
 
-#: tracker/models.py:1408
+#: tracker/models.py:1432
 msgid "Ticket expeditures"
 msgstr "نفقات التذاكر"
 
-#: tracker/models.py:1414
+#: tracker/models.py:1441
 msgid "Ticket this preexpediture belongs to"
 msgstr "التذكرة التي تنتمي هذه النفقة المسبقة إليها"
 
-#: tracker/models.py:1415
+#: tracker/models.py:1442
 msgid "Description of this preexpediture"
 msgstr "وصف هذه النفقة المسبقة"
 
-#: tracker/models.py:1417
+#: tracker/models.py:1444
 msgid "Preexpediture amount in"
 msgstr "كمية الإنفاق المسبق في"
 
-#: tracker/models.py:1421
+#: tracker/models.py:1448
 #, python-format
 msgid "%(description)s (%(amount)s %(currency)s)"
 msgstr "%(description)s (%(amount)s %(currency)s)"
 
-#: tracker/models.py:1425
+#: tracker/models.py:1452
 msgid "Ticket preexpediture"
 msgstr "نفقة التذكرة المسبقة"
 
-#: tracker/models.py:1426
+#: tracker/models.py:1453
 msgid "Ticket preexpeditures"
 msgstr "نفقات التذاكر المسبقة"
 
-#: tracker/models.py:1430
+#: tracker/models.py:1457
 msgid "uploader"
 msgstr "الرافع"
 
-#: tracker/models.py:1440 tracker/views.py:971
+#: tracker/models.py:1467 tracker/views.py:962
 msgid "We need a sane file name, such as my-invoice123.jpg"
 msgstr "نحتاج إلى اسم ملف عاقل ، مثل فاتورتي.jpg"
 
-#: tracker/models.py:1481
+#: tracker/models.py:1508
 msgid "Ignored acks"
 msgstr "تم تجاهل إشعارات التأكيد"
 
-#: tracker/models.py:1482
+#: tracker/models.py:1509
 msgid "Muted notifications"
 msgstr "إشعارات صامتة"
 
-#: tracker/models.py:1483
+#: tracker/models.py:1510
 msgid "Email language"
 msgstr "لغة البريد الإلكتروني"
 
-#: tracker/models.py:1485
+#: tracker/models.py:1512
 msgid "Display items"
 msgstr "عرض العناصر"
 
-#: tracker/models.py:1486
+#: tracker/models.py:1513
 msgid "How many items should we display in tables at once"
 msgstr "عدد العناصر التي يجب أن نعرضها في الجداول في وقت واحد"
 
-#: tracker/models.py:1505
+#: tracker/models.py:1532
 msgid "Tracker user preference"
 msgstr "تفضيل مستخدم المقتفي"
 
-#: tracker/models.py:1506
+#: tracker/models.py:1533
 msgid "Tracker user preferences"
 msgstr "تفضيلات مستخدم المقتفي"
 
-#: tracker/models.py:1511
+#: tracker/models.py:1538
 msgid "Username on mediawiki"
 msgstr "اسم المستخدم على ميدياويكي"
 
-#: tracker/models.py:1512
+#: tracker/models.py:1539
 msgid "Chapter-issued username"
 msgstr "اسم المستخدم الصادر عن الفصل"
 
-#: tracker/models.py:1515 tracker/models.py:1605
+#: tracker/models.py:1542 tracker/models.py:1632
 #: tracker/templates/tracker/admin_user_list.html:30
 msgid "Bank account"
 msgstr "الحساب المصرفي"
 
-#: tracker/models.py:1516
+#: tracker/models.py:1543
 msgid "Bank account information for money transfers"
 msgstr "معلومات الحساب المصرفي للتحويلات المالية"
 
-#: tracker/models.py:1518
+#: tracker/models.py:1545
 msgid "Other contact such as wiki account; can be useful in case of topic administrators need to clarify some information"
 msgstr "جهة اتصال أخرى مثل حساب ويكي، يمكن أن تكون مفيدة في حالة حاجة إداريي الموضوع إلى توضيح بعض المعلومات"
 
-#: tracker/models.py:1519 tracker/templates/tracker/admin_user_list.html:33
+#: tracker/models.py:1546 tracker/templates/tracker/admin_user_list.html:33
 msgid "Other identification"
 msgstr "هوية أخرى"
 
-#: tracker/models.py:1520
+#: tracker/models.py:1547
 msgid "Address, or other identification information, so we know who are we sending money to"
 msgstr "العنوان، أو غيرها من المعلومات التعريفية; حتى نعرف إلى من نرسل الأموال"
 
-#: tracker/models.py:1561 tracker/models.py:1606
+#: tracker/models.py:1588 tracker/models.py:1633
 #: tracker/templates/tracker/admin_user_list.html:31
 msgid "Bank accounts"
 msgstr "الحسابات المصرفية"
 
-#: tracker/models.py:1567
+#: tracker/models.py:1594
 msgid "Tracker profile"
 msgstr "الملف الشخصي للمتعقب"
 
-#: tracker/models.py:1568
+#: tracker/models.py:1595
 msgid "Tracker profiles"
 msgstr "الملفات الشخصية للمتعقبين"
 
-#: tracker/models.py:1585
+#: tracker/models.py:1612
 msgid "Account owner"
 msgstr "مالك الحساب"
 
-#: tracker/models.py:1586
+#: tracker/models.py:1613
 msgid "Account name"
 msgstr "اسم الحساب"
 
-#: tracker/models.py:1587
+#: tracker/models.py:1614
 msgid "Account prefix"
 msgstr "بادئة الحساب"
 
-#: tracker/models.py:1588 tracker/templates/tracker/bank_account_list.html:20
+#: tracker/models.py:1615 tracker/templates/tracker/bank_account_list.html:20
 #: tracker/views.py:366
 msgid "Account number"
 msgstr "رقم الحساب"
 
-#: tracker/models.py:1589
+#: tracker/models.py:1616
 msgid "Account bank code"
 msgstr "رمز الحساب المصرفي"
 
-#: tracker/models.py:1590
+#: tracker/models.py:1617
 msgid "Deleted at"
 msgstr "تم الحذف في"
 
-#: tracker/models.py:1612 tracker/models.py:1636
+#: tracker/models.py:1639 tracker/models.py:1663
 msgid "other party"
 msgstr "الطرف الآخر"
 
-#: tracker/models.py:1613
+#: tracker/models.py:1640
 msgid "The other party; user who sent or received the payment"
 msgstr "الطرف الآخر: المستخدم الذي أرسل أو تلقى الدفعة"
 
-#: tracker/models.py:1614
+#: tracker/models.py:1641
 msgid "other party (text)"
 msgstr "الطرف الآخر (نص)"
 
-#: tracker/models.py:1615
+#: tracker/models.py:1642
 msgid "The other party; this text is used when user is not selected"
 msgstr "الطرف الآخر: يتم استخدام هذا النص عندما لا يتم تحديد المستخدم"
 
-#: tracker/models.py:1617
+#: tracker/models.py:1644
 msgid "Payment amount; Positive value means transaction to the user, negative is a transaction from the user"
 msgstr "مبلغ الدفعة:  القيمة الموجبة تعني معاملة إلى المستخدم، والسلبية هي معاملة من المستخدم"
 
-#: tracker/models.py:1618
+#: tracker/models.py:1645
 msgid "Description of this transaction"
 msgstr "وصف هذه الصفقة"
 
-#: tracker/models.py:1619 tracker/templates/tracker/cluster_detail.html:19
+#: tracker/models.py:1646 tracker/templates/tracker/cluster_detail.html:19
 #: tracker/templates/tracker/ticket_common_detail.html:64
 #: tracker/templates/tracker/ticket_detail.html:34
 #: tracker/templates/tracker/ticket_expediture_import.html:58
-#: tracker/templates/tracker/user_detail.html:22 tracker/views.py:1941
+#: tracker/templates/tracker/user_detail.html:22 tracker/views.py:1932
 msgid "Accounting info"
 msgstr "المعلومات المحاسبية"
 
-#: tracker/models.py:1620
+#: tracker/models.py:1647
 msgid "related tickets"
 msgstr "تذاكر ذات صلة"
 
-#: tracker/models.py:1621
+#: tracker/models.py:1648
 msgid "Tickets this trackaction is related to"
 msgstr "التذاكر المرتبطة بهذه العملية"
 
-#: tracker/models.py:1663
+#: tracker/models.py:1690
 msgid "Transaction"
 msgstr "عملية تجارية"
 
-#: tracker/models.py:1664 tracker/templates/tracker/cluster_detail.html:18
+#: tracker/models.py:1691 tracker/templates/tracker/cluster_detail.html:18
 #: tracker/templates/tracker/ticket_detail.html:30
 #: tracker/templates/tracker/user_detail.html:19
 msgid "Transactions"
 msgstr "المعاملات"
 
-#: tracker/models.py:1690
+#: tracker/models.py:1717
 msgid "comment"
 msgstr "تعليق"
 
-#: tracker/models.py:1816
+#: tracker/models.py:1843
 #, python-format
 msgid "Comment <tt>%(comment)s</tt> was added to ticket <a href=\"%(ticket_url)s\">%(ticket)s</a> by user <tt>%(user)s</tt>"
 msgstr "تمت إضافة التعليق <tt>%(comment)s</tt> إلى التذكرة <a href=\"%(ticket_url)s\">%(ticket)s</a> بواسطة المستخدم <tt>%(user)s</tt>"
 
-#: tracker/models.py:1847
+#: tracker/models.py:1874
 #, python-format
 msgid "User <tt>%(user)s</tt> created ticket <a href=\"%(ticket_url)s\">%(ticket)s</a> in topic <tt>%(topic)s</tt>."
 msgstr "المستخدم <tt>%(user)s</tt> أنشأ التذكرة <a href=\"%(ticket_url)s\">%(ticket)s</a> في موضوع <tt>%(topic)s</tt>."
 
-#: tracker/models.py:1863
+#: tracker/models.py:1890
 #, python-format
 msgid "User <tt>%(user)s</tt> changed supervisor notes of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "قام المستخدم <tt>%(user)s</tt>  بتغيير ملاحظات المشرف على التذكرة <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 
-#: tracker/models.py:1883
+#: tracker/models.py:1910
 #, python-format
 msgid "User <tt>%(user)s</tt> changed description of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "قام المستخدم <tt>%(user)s</tt> بتغيير وصف التذكرة <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 
-#: tracker/models.py:1886
+#: tracker/models.py:1913
 #, python-format
 msgid "User <tt>%(user)s</tt> changed name of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "قام المستخدم <tt>%(user)s</tt> بتغيير اسم التذكرة <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 
-#: tracker/models.py:1889
+#: tracker/models.py:1916
 #, python-format
 msgid "User <tt>%(user)s</tt> changed link to report of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "المستخدم <tt>%(user)s</tt> غير الرابط إلى تقرير التذكرة <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 
-#: tracker/models.py:1893
+#: tracker/models.py:1920
 #, python-format
 msgid "User <tt>%(user)s</tt> changed requested deposit of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "المستخدم <tt>%(user)s</tt> قام بتغيير الإيداع المطلوب للتذكرة <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 
-#: tracker/models.py:1903
+#: tracker/models.py:1930
 #, python-format
 msgid "User <tt>%(user)s</tt> changed \"Is report mandatory?\" field of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "قام المستخدم <tt>%(user)s</tt> بتغيير حقل التذكرة \"هل التقرير إلزامي؟\" <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 
-#: tracker/models.py:1915
+#: tracker/models.py:1942
 #, python-format
 msgid "Ticket \"%(ticket)s\" was deleted by user %(user)s"
 msgstr "تم حذف التذكرة \"%(ticket)s\" بواسطة المستخدم %(user)s"
 
-#: tracker/models.py:1932
+#: tracker/models.py:1959
 #, python-format
 msgid "User <tt>%(user)s</tt> added ack <tt>%(ack_type)s</tt> to ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "أضاف المستخدم <tt>%(user)s</tt> إشعار التأكيد <tt>%(ack_type)s</tt> إلى التذكرة <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 
-#: tracker/models.py:1946
+#: tracker/models.py:1973
 #, python-format
 msgid "User <tt>%(user)s</tt> removed ack <tt>%(ack_type)s</tt> from ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>"
 msgstr "قام المستخدم <tt>%(user)s</tt> بإزالة إشعار التأكيد <tt>%(ack_type)s</tt> من التذكرة <a href=\"%(ticket_url)s\">%(ticket)s</a>"
 
-#: tracker/models.py:1977
+#: tracker/models.py:2004
 #, python-format
 msgid "User <tt>%(user)s</tt> added planned expeditures <tt>%(expeditures)s</tt> to ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "أضاف المستخدم <tt>%(user)s</tt> النفقات المخطط لها <tt>%(expeditures)s</tt> إلى التذكرة <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 
-#: tracker/models.py:1998
+#: tracker/models.py:2025
 #, python-format
 msgid "User <tt>%(user)s</tt> changed planned expediture from <tt>%(old_expediture)s</tt> to <tt>%(expeditures)s</tt> of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "قام المستخدم <tt>%(user)s</tt> بتغيير المصروفات المخطط لها من <tt>%(old_expediture)s</tt> إلى <tt>%(expeditures)s</tt> التذكرة <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 
-#: tracker/models.py:2005
+#: tracker/models.py:2032
 #, python-format
 msgid "User <tt>%(user)s</tt> set planned expediture <tt>%(expeditures)s</tt> of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a> as wage."
 msgstr "المستخدم <tt>%(user)s</tt> حدد أن النفقات المخطط لها <tt>%(expeditures)s</tt> للتذكرة <a href=\"%(ticket_url)s\">%(ticket)s</a> أجر."
 
-#: tracker/models.py:2008
+#: tracker/models.py:2035
 #, python-format
 msgid "User <tt>%(user)s</tt> set planned expediture <tt>%(expeditures)s</tt> of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a> as not wage."
 msgstr "المستخدم <tt>%(user)s</tt> حدد أن النفقات المخطط لها <tt>%(expeditures)s</tt> للتذكرة <a href=\"%(ticket_url)s\">%(ticket)s</a> ليست أجرا."
 
-#: tracker/models.py:2025
+#: tracker/models.py:2052
 #, python-format
 msgid "User <tt>%(user)s</tt> removed planned expediture <tt>%(expediture)s</tt> from ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "أزال المستخدم <tt>%(user)s</tt> النفقات المخطط لها <tt>%(expediture)s</tt> من التذكرة <a href=\"%(ticket_url)s\">%(ticket)s</a>"
 
-#: tracker/models.py:2046
+#: tracker/models.py:2073
 #, python-format
 msgid "User <tt>%(user)s</tt> added real expeditures <tt>%(expeditures)s</tt> to ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "أضاف المستخدم <tt>%(user)s</tt> النفقات الحقيقية <tt>%(expeditures)s</tt> إلى التذكرة <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 
-#: tracker/models.py:2067
+#: tracker/models.py:2094
 #, python-format
 msgid "User <tt>%(user)s</tt> changed real expediture from <tt>%(old_expediture)s</tt> to <tt>%(expeditures)s</tt> of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "قام المستخدم <tt>%(user)s</tt> بتغيير المصروفات المخطط لها من <tt>%(old_expediture)s</tt> إلى <tt>%(expeditures)s</tt> للتذكرة <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 
-#: tracker/models.py:2073
+#: tracker/models.py:2100
 #, python-format
 msgid "User <tt>%(user)s</tt> set real expediture <tt>%(expeditures)s</tt> of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a> as paid."
 msgstr "قام المستخدم <tt>%(user)s</tt> بتعيين الإنفاق الحقيقي <tt>%(expeditures)s</tt> التذكرة <a href=\"%(ticket_url)s\">%(ticket)s</a> كمدفوعة."
 
-#: tracker/models.py:2076
+#: tracker/models.py:2103
 #, python-format
 msgid "User <tt>%(user)s</tt> set real expediture <tt>%(expeditures)s</tt> of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a> as not paid."
 msgstr "قام المستخدم <tt>%(user)s</tt> بتعيين الإنفاق الحقيقي <tt>%(expeditures)s</tt> التذكرة <a href=\"%(ticket_url)s\">%(ticket)s</a> كغير مدفوعة."
 
-#: tracker/models.py:2081
+#: tracker/models.py:2108
 #, python-format
 msgid "User <tt>%(user)s</tt> set real expediture <tt>%(expeditures)s</tt> of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a> as wage."
 msgstr "قام المستخدم <tt>%(user)s</tt> بتعيين الإنفاق الحقيقي <tt>%(expeditures)s</tt> التذكرة <a href=\"%(ticket_url)s\">%(ticket)s</a> كأجر."
 
-#: tracker/models.py:2084
+#: tracker/models.py:2111
 #, python-format
 msgid "User <tt>%(user)s</tt> set real expediture <tt>%(expeditures)s</tt> of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a> as not wage."
 msgstr "قام المستخدم <tt>%(user)s</tt> بتعيين الإنفاق الحقيقي <tt>%(expeditures)s</tt> التذكرة <a href=\"%(ticket_url)s\">%(ticket)s</a> على أنها ليست أجرا."
 
-#: tracker/models.py:2100
+#: tracker/models.py:2127
 #, python-format
 msgid "User <tt>%(user)s</tt> removed real expeditures <tt>%(expeditures)s</tt> from ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "أزال المستخدم <tt>%(user)s</tt> النفقات الحقيقية <tt>%(expeditures)s</tt> من التذكرة <a href=\"%(ticket_url)s\">%(ticket)s</a>"
 
-#: tracker/models.py:2114
+#: tracker/models.py:2141
 #, python-format
 msgid "User <tt>%(user)s</tt> added media to ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "أضاف المستخدم <tt>%(user)s</tt> وسائط إلى التذكرة <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 
-#: tracker/models.py:2117
+#: tracker/models.py:2144
 #, python-format
 msgid "User <tt>%(user)s</tt> changed media of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "قام المستخدم <tt>%(user)s</tt> بتغيير وسائط التذكرة <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 
-#: tracker/models.py:2131
+#: tracker/models.py:2158
 #, python-format
 msgid "User <tt>%(user)s</tt> removed media from ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "قام المستخدم <tt>%(user)s</tt>بإزالة الوسائط من التذكرة <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 
-#: tracker/models.py:2144 tracker/models.py:2164
+#: tracker/models.py:2171 tracker/models.py:2191
 msgid "no description"
 msgstr "لا يوجد وصف"
 
-#: tracker/models.py:2148
+#: tracker/models.py:2175
 #, python-format
 msgid "User <tt>%(user)s</tt> added document <tt>%(document_filename)s (%(document_description)s)</tt> to ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>"
 msgstr "المستخدم <tt>%(user)s</tt> أضاف المستند <tt>%(document_filename)s (%(document_description)s)</tt> للتذكرة <a href=\"%(ticket_url)s\">%(ticket)s</a>"
 
-#: tracker/models.py:2150
+#: tracker/models.py:2177
 #, python-format
 msgid "User <tt>%(user)s</tt> changed document <tt>%(document_filename)s</tt> assigned to ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "المستخدم <tt>%(user)s</tt> غير الوثيقة <tt>%(document_filename)s</tt> الموكلة للتذكرة <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 
-#: tracker/models.py:2167
+#: tracker/models.py:2194
 #, python-format
 msgid "User <tt>%(user)s</tt> removed document <tt>%(document_filename)s (%(document_description)s)</tt> from ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>"
 msgstr "المستخدم  <tt>%(user)s</tt> أزال المستند <tt>%(document_filename)s (%(document_description)s)</tt> من التذكرة <a href=\"%(ticket_url)s\">%(ticket)s</a>"
@@ -1686,8 +1690,8 @@ msgid "add new ack"
 msgstr "إضافة إشعار تأكيد جديد"
 
 #: tracker/templates/admin/tracker/ticket/change_form.html:14
-#: tracker/templates/tracker/ticket_common_detail.html:7 tracker/views.py:1939
-#: tracker/views.py:1948 tracker/views.py:1958
+#: tracker/templates/tracker/ticket_common_detail.html:7 tracker/views.py:1930
+#: tracker/views.py:1939 tracker/views.py:1949
 msgid "Ticket ID"
 msgstr "معرف التذكرة"
 
@@ -1699,21 +1703,21 @@ msgstr "الموافقات"
 msgid "ADD ACK"
 msgstr "إضافة إشعار تأكيد"
 
-#: tracker/templates/admin/tracker/ticket/change_form.html:50
+#: tracker/templates/admin/tracker/ticket/change_form.html:52
 msgid "Ticket documents"
 msgstr "وثائق التذاكر"
 
-#: tracker/templates/admin/tracker/ticket/change_form.html:53
+#: tracker/templates/admin/tracker/ticket/change_form.html:55
 #: tracker/templates/tracker/edit_ticket.html:20
 #: tracker/templates/tracker/ticket_detail.html:18
 msgid "edit ticket documents"
 msgstr "تحرير وثائق التذكرة"
 
-#: tracker/templates/admin/tracker/ticket/change_form.html:60
+#: tracker/templates/admin/tracker/ticket/change_form.html:62
 msgid "There are no documents uploaded for this ticket."
 msgstr "لا توجد وثائق مرفوعة لهذه التذكرة."
 
-#: tracker/templates/admin/tracker/ticket/change_form.html:63
+#: tracker/templates/admin/tracker/ticket/change_form.html:65
 #: tracker/templates/tracker/ticket_detail.html:64
 #, python-format
 msgid "There is 1 document uploaded."
@@ -1726,8 +1730,7 @@ msgstr[4] ""
 msgstr[5] ""
 
 #: tracker/templates/admin/tracker/ticket/expediture.html:7
-#: tracker/templates/admin/tracker/ticket/tabular.html:76
-#: tracker/templates/admin/tracker/ticket/tabular.html:86
+#: tracker/templates/admin/tracker/ticket/preexpediture.html:7
 #: tracker/templates/tracker/dumpaccounts/index.html:17
 #: tracker/templates/tracker/grant_table.html:34
 #: tracker/templates/tracker/topic_table.html:38
@@ -1736,27 +1739,9 @@ msgid "Total"
 msgstr "الإجمالي"
 
 #: tracker/templates/admin/tracker/ticket/expediture.html:10
-#: tracker/templates/admin/tracker/ticket/tabular.html:95
 #: tracker/templates/tracker/dumpaccounts/index.html:28
 msgid "Accepted"
 msgstr "مقبول"
-
-#: tracker/templates/admin/tracker/ticket/tabular.html:20
-msgid "Delete?"
-msgstr "حذف؟"
-
-#: tracker/templates/admin/tracker/ticket/tabular.html:34
-#: tracker/templates/tracker/admin_index_override.html:27
-msgid "Change"
-msgstr "تغيير"
-
-#: tracker/templates/admin/tracker/ticket/tabular.html:34
-msgid "View"
-msgstr "عرض"
-
-#: tracker/templates/admin/tracker/ticket/tabular.html:36
-msgid "View on site"
-msgstr "العرض على الموقع"
 
 #: tracker/templates/notification/notification_html.html:4
 msgid "List of new tickets"
@@ -1840,6 +1825,10 @@ msgstr "%(name)s"
 msgid "Add"
 msgstr "إضافة"
 
+#: tracker/templates/tracker/admin_index_override.html:27
+msgid "Change"
+msgstr "تغيير"
+
 #: tracker/templates/tracker/admin_index_override.html:39
 #: tracker/templates/tracker/user_list.html:4
 #: tracker/templates/tracker/user_list.html:8
@@ -1867,15 +1856,15 @@ msgid "Home"
 msgstr "الرئيسية"
 
 #: tracker/templates/tracker/admin_user_list.html:25
-#: tracker/templates/tracker/user_details_change.html:12 tracker/views.py:1953
+#: tracker/templates/tracker/user_details_change.html:12 tracker/views.py:1944
 msgid "Username"
 msgstr "اسم المستخدم"
 
-#: tracker/templates/tracker/admin_user_list.html:28 tracker/views.py:1953
+#: tracker/templates/tracker/admin_user_list.html:28 tracker/views.py:1944
 msgid "First name"
 msgstr "الاسم الأول"
 
-#: tracker/templates/tracker/admin_user_list.html:29 tracker/views.py:1953
+#: tracker/templates/tracker/admin_user_list.html:29 tracker/views.py:1944
 msgid "Last name"
 msgstr "الاسم الأخير"
 
@@ -2002,9 +1991,9 @@ msgstr "المستخدم"
 #: tracker/templates/tracker/expediture_formset.html:15
 #: tracker/templates/tracker/ticket_common_detail.html:30
 #: tracker/templates/tracker/ticket_detail.html:34
-#: tracker/templates/tracker/user_detail.html:22 tracker/views.py:1920
-#: tracker/views.py:1925 tracker/views.py:1930 tracker/views.py:1939
-#: tracker/views.py:1948
+#: tracker/templates/tracker/user_detail.html:22 tracker/views.py:1911
+#: tracker/views.py:1916 tracker/views.py:1921 tracker/views.py:1930
+#: tracker/views.py:1939
 msgid "Description"
 msgstr "الوصف"
 
@@ -3210,7 +3199,7 @@ msgstr "تمت إضافة تأكيد التذكرة رقم %(ticket_id)s \"%(con
 msgid "Ticket %(ticket_id)s confirmation \"%(confirmation)s\" has been added."
 msgstr "تمت إضافة تأكيد التذكرة %(ticket_id)s \"%(confirmation)s\" ."
 
-#: tracker/views.py:177 tracker/views.py:1970
+#: tracker/views.py:177 tracker/views.py:1961
 msgid "You cannot edit this"
 msgstr "لا يمكنك تعديل هذا"
 
@@ -3255,235 +3244,235 @@ msgstr "رمز محدد"
 msgid "Constant symbol"
 msgstr "رمز ثابت"
 
-#: tracker/views.py:493 tracker/views.py:496
+#: tracker/views.py:484 tracker/views.py:487
 msgid "You cannot edit this expenditure."
 msgstr "لا يمكنك تعديل هذا المصروف."
 
-#: tracker/views.py:560
+#: tracker/views.py:551
 msgid "We've updated your preferences"
 msgstr "لقد قمنا بتحديث تفضيلاتك"
 
-#: tracker/views.py:602
+#: tracker/views.py:593
 msgid "Please enter your password to confirm the deactivation of your account."
 msgstr "يُرجَى إدخال كلمة مرورك لتأكيد إلغاء تنشيط حسابك."
 
-#: tracker/views.py:617
+#: tracker/views.py:608
 msgid "Account deactivation"
 msgstr "تعطيل الحساب"
 
-#: tracker/views.py:624
+#: tracker/views.py:615
 msgid "Your account has been deactivated."
 msgstr "تم تعطيل حسابك."
 
-#: tracker/views.py:627
+#: tracker/views.py:618
 msgid "Password is incorrect."
 msgstr "كلمة المرور غير صحيحة."
 
-#: tracker/views.py:659
+#: tracker/views.py:650
 #, python-format
 msgid "Ticket's %s watching settings are changed."
 msgstr "تم تغيير إعدادات مراقبة التذكرة %s."
 
-#: tracker/views.py:708
+#: tracker/views.py:699
 #, python-format
 msgid "Topic's %s watching settings are changed."
 msgstr "تم تغيير إعدادات مراقبة الموضوع %s."
 
-#: tracker/views.py:738
+#: tracker/views.py:729
 #, python-format
 msgid "%s's watching settings are changed."
 msgstr "تم تغيير إعدادات مراقبة %s."
 
-#: tracker/views.py:784
+#: tracker/views.py:775
 #, python-format
 msgid "Ticket %s is created"
 msgstr "تم إنشاء التذكرة %s"
 
-#: tracker/views.py:832 tracker/views.py:956
+#: tracker/views.py:823 tracker/views.py:947
 msgid "One or more fields are invalid. Check them to get more information."
 msgstr "حقل واحد أو أكثر غير صالح، تحقق منها للحصول على مزيد من المعلومات."
 
-#: tracker/views.py:843
+#: tracker/views.py:834
 msgid "I confirm the above"
 msgstr "أؤكد ما سبق"
 
-#: tracker/views.py:850
+#: tracker/views.py:841
 msgid "You cannot add statutory declaration to a ticket that does not support it."
 msgstr "لا يمكنك إضافة تعريف قانوني إلى تذكرة لا تدعمه."
 
-#: tracker/views.py:852
+#: tracker/views.py:843
 msgid "You cannot use this view to add a statutory declaration to a ticket you created. Use edit ticket button for this."
 msgstr "لا يمكنك استخدام هذا العرض لإضافة تعريف قانوني إلى تذكرة قمت بإنشائها، استخدم زر تعديل التذاكر لهذا."
 
-#: tracker/views.py:859
+#: tracker/views.py:850
 msgid "You successfully added a statutory declaration to this ticket."
 msgstr "قمت بنجاح بإضافة تصريح قانوني لهذه التذكرة."
 
-#: tracker/views.py:862
+#: tracker/views.py:853
 msgid "You successfully removed a statutory declaration from this ticket."
 msgstr "قمت بنجاح بإزالة تصريح قانوني من هذه التذكرة."
 
-#: tracker/views.py:888 tracker/views.py:899
+#: tracker/views.py:879 tracker/views.py:890
 msgid "You cannot edit this ticket"
 msgstr "لا يمكنك تحرير هذه التذكرة."
 
-#: tracker/views.py:935
+#: tracker/views.py:926
 #, python-format
 msgid "Ticket %s saved."
 msgstr "تم حفظ التذكرة %s."
 
-#: tracker/views.py:970
+#: tracker/views.py:961
 msgid "file"
 msgstr "ملف"
 
-#: tracker/views.py:1000
+#: tracker/views.py:991
 msgid "You cannot edit this ticket documents, as it's no longer editable"
 msgstr "لا يمكنك تحرير مستندات هذه التذكرة; لأنها لم تعد قابلة للتعديل"
 
-#: tracker/views.py:1009
+#: tracker/views.py:1000
 msgid "You cannot see this ticket's documents."
 msgstr "لا يمكنك رؤية وثائق هذه التذكرة."
 
-#: tracker/views.py:1036
+#: tracker/views.py:1027
 #, python-format
 msgid "Document changes for ticket %s saved."
 msgstr "تم حفظ تغييرات وثيقة التذكرة %s."
 
-#: tracker/views.py:1059
+#: tracker/views.py:1050
 msgid "There is already a document with that name. Please try to reupload with a different name."
 msgstr "هناك بالفعل وثيقة بهذا الاسم؛ الرجاء محاولة إعادة الرفع باسم مختلف."
 
-#: tracker/views.py:1071
+#: tracker/views.py:1062
 #, python-format
 msgid "File %(filename)s has been saved."
 msgstr "تم حفظ الملف %(filename)s."
 
-#: tracker/views.py:1235
+#: tracker/views.py:1226
 msgid "Your details have been saved."
 msgstr "تم حفظ تفاصيلك."
 
-#: tracker/views.py:1274
+#: tracker/views.py:1265
 msgid "Bank account was succesfully created."
 msgstr "تم إنشاء الحساب المصرفي بنجاح."
 
-#: tracker/views.py:1290
+#: tracker/views.py:1281
 msgid "Bank account was successfully removed."
 msgstr "تم حذف الحساب المصرفي بنجاح."
 
-#: tracker/views.py:1737
+#: tracker/views.py:1728
 msgid "You must be staffer in order to export users"
 msgstr "يجب أن تكون موظفا لتصدير المستخدمين"
 
-#: tracker/views.py:1739
+#: tracker/views.py:1730
 msgid "You must fill the form validly"
 msgstr "يجب عليك ملء النموذج بشكل صحيح"
 
-#: tracker/views.py:1758
+#: tracker/views.py:1749
 #, python-format
 msgid "You do not have permission to import more than %(input_row_limit)s rows. First %(input_row_limit)s rows have already been imported."
 msgstr "ليس لديك صلاحية لاستيراد أكثر من %(input_row_limit)s من الصفوف; تم بالفعل استيراد أول %(input_row_limit)s من الصفوف."
 
-#: tracker/views.py:1785
+#: tracker/views.py:1776
 msgid "You must be a staffer in order to be able to import topics."
 msgstr "يجب أن تكون موظفا حتى تتمكن من استيراد المواضيع."
 
-#: tracker/views.py:1818
+#: tracker/views.py:1809
 msgid "You must be a staffer in order to be able to import grants."
 msgstr "يجب أن تكون موظفا حتى تتمكن من استيراد المنح."
 
-#: tracker/views.py:1848 tracker/views.py:1862
+#: tracker/views.py:1839 tracker/views.py:1853
 msgid "You can't add preexpenses to a ticket that you did not create."
 msgstr "لا يمكنك إضافة نفقات مسبقة إلى بطاقة لم تنشئها."
 
-#: tracker/views.py:1886
+#: tracker/views.py:1877
 msgid "You can't add media items to a ticket that you did not create."
 msgstr "لا يمكنك إضافة عناصر وسائط إلى تذكرة لم تنشئها."
 
-#: tracker/views.py:1892
+#: tracker/views.py:1883
 msgid "You must be a superuser in order to be able to import users."
 msgstr "يجب أن تكون موظفا حتى تتمكن من استيراد المستخدمين."
 
-#: tracker/views.py:1910
+#: tracker/views.py:1901
 msgid "The form has returned strange values. Please contact the systemadmin and tell him what you tried to do."
 msgstr "قام النموذج بإرجاع قيم غريبة; يُرجَى الاتصال بإداري النظام وقل له ما حاولت القيام به."
 
-#: tracker/views.py:1912
+#: tracker/views.py:1903
 msgid "Your CSV file was imported."
 msgstr "تم استيراد ملف CSV الخاص بك."
 
-#: tracker/views.py:1920
+#: tracker/views.py:1911
 msgid "Name of a ticket"
 msgstr "اسم التذكرة"
 
-#: tracker/views.py:1920 tracker/views.py:1925
+#: tracker/views.py:1911 tracker/views.py:1916
 msgid "Name of a topic"
 msgstr "اسم الموضوع"
 
-#: tracker/views.py:1925
+#: tracker/views.py:1916
 msgid "Name of a grant"
 msgstr "اسم المنحة"
 
-#: tracker/views.py:1925
+#: tracker/views.py:1916
 msgid "Form description"
 msgstr "وصف النموذج"
 
-#: tracker/views.py:1930
+#: tracker/views.py:1921
 msgid "Full name"
 msgstr "الاسم الكامل"
 
-#: tracker/views.py:1930
+#: tracker/views.py:1921
 msgid "Short name"
 msgstr "اسم قصير"
 
-#: tracker/views.py:1930
+#: tracker/views.py:1921
 msgid "Slug"
 msgstr "بزاق"
 
-#: tracker/views.py:1953
+#: tracker/views.py:1944
 msgid "Password"
 msgstr "كلمة السر"
 
-#: tracker/views.py:1977
+#: tracker/views.py:1968
 msgid "Preexpeditures were succesfully copied to expeditures."
 msgstr "تم بنجاح نسخ النفقات المسبقة إلى النفقات"
 
-#: tracker/views.py:1993
+#: tracker/views.py:1984
 msgid "Executing API call with any action than whitelisted is prohibited."
 msgstr "يحظر تنفيذ اتصال واجهة برمجة التطبيقات بأي إجراء غير مدرج في القائمة البيضاء."
 
-#: tracker/views.py:2004
+#: tracker/views.py:1995
 msgid "No media to show are available"
 msgstr "لا توجد وسائط متاحة لإظهارها"
 
-#: tracker/views.py:2024
+#: tracker/views.py:2015
 msgid "Updating of medias for this ticket was successfully scheduled."
 msgstr "تمت بنجاح جدولة تحديث الوسائط لهذه التذكرة."
 
-#: tracker/views.py:2029
+#: tracker/views.py:2020
 msgid "List of media was successfully updated"
 msgstr "تم تحديث قائمة الوسائط بنجاح"
 
-#: tracker/views.py:2034
+#: tracker/views.py:2025
 msgid "There was an error while processing your request"
 msgstr "حدث خطأ أثناء معالجة طلبك."
 
-#: tracker/views.py:2068
+#: tracker/views.py:2059
 msgid "Import status was successfully cleared."
 msgstr "تمت إزالة حالة الاستيراد بنجاح."
 
-#: tracker/views.py:2070
+#: tracker/views.py:2061
 msgid "Cannot revert import: missing import info."
 msgstr "لا يمكن التراجع عن عملية الاستيراد: معلومات الاستيراد مفقودة."
 
-#: tracker/views.py:2160
+#: tracker/views.py:2151
 msgid "Invalid or past execution date selected."
 msgstr "تم اختيار تاريخ تنفيذ غير صالح أو منتهٍ."
 
-#: tracker/views.py:2167
+#: tracker/views.py:2158
 msgid "No valid expenditures selected for import."
 msgstr "لم يتم تحديد أي نفقات صالحة للاستيراد."
 
-#: tracker/views.py:2173
+#: tracker/views.py:2164
 #, python-brace-format
 msgid "Successfully sent {} payments to Fio API."
 msgstr "تم إرسال {} دفعة بنجاح إلى واجهة برمجة تطبيقات Fio."

@@ -8,8 +8,8 @@
 msgid ""
 msgstr ""
 ""
-"PO-Revision-Date: 2026-12-07 12:07:05+0000\n"
-"X-POT-Import-Date: 2026-12-03 22:30:26+0000\n"
+"PO-Revision-Date: 2026-12-24 12:08:03+0000\n"
+"X-POT-Import-Date: 2026-12-22 14:33:00+0000\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: zh-Hant\n"
@@ -272,40 +272,40 @@ msgid "Please correct the error below"
 msgid_plural "Please correct the errors below"
 msgstr[0] "請更正以下錯誤"
 
-#: tracker/admin.py:56 tracker/views.py:421
+#: tracker/admin.py:56 tracker/views.py:416
 #, python-format
 msgid "Cannot delete expenditure #%(id)s: It is locked (paid, imported, or co-financing)."
 msgstr ""
 
-#: tracker/admin.py:72
+#: tracker/admin.py:93
 msgid "Load from a template"
 msgstr ""
 
-#: tracker/admin.py:84
+#: tracker/admin.py:105
 msgid "Or enter manually:"
 msgstr ""
 
-#: tracker/admin.py:156
+#: tracker/admin.py:199
 msgid "Payment Details (Bank Transfer)"
 msgstr ""
 
-#: tracker/admin.py:177
+#: tracker/admin.py:220
 msgid "Linked Co-financing"
 msgstr ""
 
-#: tracker/admin.py:187
+#: tracker/admin.py:240
 msgid "Filter by Grant"
 msgstr ""
 
-#: tracker/admin.py:188
+#: tracker/admin.py:241
 msgid "Source ticket"
 msgstr ""
 
-#: tracker/admin.py:189 tracker/models.py:1231
+#: tracker/admin.py:242 tracker/models.py:1231
 msgid "Source account"
 msgstr ""
 
-#: tracker/admin.py:190 tracker/models.py:1148
+#: tracker/admin.py:243 tracker/models.py:1148
 #: tracker/templates/tracker/cluster_detail.html:19
 #: tracker/templates/tracker/expediture_formset.html:16
 #: tracker/templates/tracker/export.html:153
@@ -320,89 +320,89 @@ msgstr ""
 msgid "Amount"
 msgstr "金額"
 
-#: tracker/admin.py:192
+#: tracker/admin.py:245
 msgid "Source accounting info"
 msgstr ""
 
-#: tracker/admin.py:260
+#: tracker/admin.py:331
 msgid "You must enter a positive amount for co-financing."
 msgstr ""
 
-#: tracker/admin.py:262
+#: tracker/admin.py:333
 msgid "You must select either a source ticket or a source account."
 msgstr ""
 
-#: tracker/admin.py:264
+#: tracker/admin.py:335
 msgid "Choose only one co-financing source, not both."
 msgstr ""
 
-#: tracker/admin.py:299
+#: tracker/admin.py:376
 msgid "Co-financing"
 msgstr ""
 
-#: tracker/admin.py:300
+#: tracker/admin.py:377
 msgid "Co-financings"
 msgstr ""
 
-#: tracker/admin.py:325
+#: tracker/admin.py:402
 #: tracker/templates/tracker/ticket_expediture_import.html:72
 #: tracker/templates/tracker/ticket_expediture_import.html:132
 #: tracker/templates/tracker/ticket_expediture_import.html:175
 msgid "Linked ticket"
 msgstr ""
 
-#: tracker/admin.py:333 tracker/admin.py:339
+#: tracker/admin.py:415 tracker/admin.py:421
 #: tracker/templates/tracker/ticket_expediture_import.html:59
 #: tracker/templates/tracker/ticket_expediture_import.html:120
 #: tracker/templates/tracker/ticketack_confirm_delete.html:10
 msgid "Type"
 msgstr "類型"
 
-#: tracker/admin.py:347
+#: tracker/admin.py:429
 msgid "Add ack"
 msgstr "添加確認"
 
-#: tracker/admin.py:479
+#: tracker/admin.py:561
 msgid "Mark selected topics as opened for new tickets"
 msgstr "標記所選主題對新案件為開放"
 
-#: tracker/admin.py:486
+#: tracker/admin.py:568
 msgid "Mark selected topics as closed for new tickets"
 msgstr "標記所選主題對新案件為關閉"
 
-#: tracker/admin.py:521 tracker/models.py:931
+#: tracker/admin.py:603 tracker/models.py:931
 msgid "Source bank account"
 msgstr ""
 
-#: tracker/admin.py:522 tracker/models.py:932
+#: tracker/admin.py:604 tracker/models.py:932
 msgid "Number of the transparent account from which the funds will be disbursed"
 msgstr ""
 
-#: tracker/admin.py:527
+#: tracker/admin.py:609
 msgid "Modify this value by opening or closing topics in this grant to tickets"
 msgstr "透過在此案件授予上開放或關閉主題來變動值"
 
-#: tracker/admin.py:552
+#: tracker/admin.py:634
 msgid "Main Template Info"
 msgstr ""
 
-#: tracker/admin.py:553
+#: tracker/admin.py:635
 msgid "You can use templates to quickly create new expenditures. Payment data will be automatically filled in for you."
 msgstr ""
 
-#: tracker/admin.py:556
+#: tracker/admin.py:638
 msgid "Payment Destination"
 msgstr ""
 
-#: tracker/admin.py:557
+#: tracker/admin.py:639
 msgid "Specify the recipient account. You must choose exactly one way to specify the account: either a saved account OR enter it manually."
 msgstr ""
 
-#: tracker/admin.py:560
+#: tracker/admin.py:642
 msgid "Symbols"
 msgstr ""
 
-#: tracker/admin.py:561
+#: tracker/admin.py:643
 msgid "Optional payment symbols."
 msgstr ""
 
@@ -634,7 +634,7 @@ msgstr ""
 msgid "unknown"
 msgstr "未知"
 
-#: tracker/models.py:191 tracker/models.py:1688
+#: tracker/models.py:191 tracker/models.py:1715
 msgid "created"
 msgstr "已建立"
 
@@ -679,7 +679,7 @@ msgid "Text description of who requested for this ticket, in case user is not fi
 msgstr "在使用者未填寫時，有關請求此案件的人之文字描述"
 
 #: tracker/models.py:279 tracker/models.py:756 tracker/models.py:828
-#: tracker/views.py:971
+#: tracker/views.py:962
 msgid "name"
 msgstr "名稱"
 
@@ -687,7 +687,7 @@ msgstr "名稱"
 msgid "Name for the ticket"
 msgstr "案件名稱"
 
-#: tracker/models.py:280 tracker/models.py:761 tracker/views.py:723
+#: tracker/models.py:280 tracker/models.py:761 tracker/views.py:714
 msgid "topic"
 msgstr "主題"
 
@@ -739,7 +739,7 @@ msgstr "連結至描述事項的公開頁面，若有存在的話"
 
 #: tracker/models.py:292 tracker/models.py:757 tracker/models.py:844
 #: tracker/models.py:929 tracker/models.py:988 tracker/models.py:1212
-#: tracker/models.py:1415 tracker/models.py:1618 tracker/views.py:972
+#: tracker/models.py:1442 tracker/models.py:1645 tracker/views.py:963
 msgid "description"
 msgstr "說明"
 
@@ -839,7 +839,7 @@ msgstr "等待預先批准"
 msgid "draft"
 msgstr "草案"
 
-#: tracker/models.py:445 tracker/models.py:1395
+#: tracker/models.py:445 tracker/models.py:1419
 #: tracker/templates/tracker/export.html:30
 msgid "state"
 msgstr "狀態"
@@ -848,7 +848,7 @@ msgstr "狀態"
 msgid "E-mail"
 msgstr "電子郵件"
 
-#: tracker/models.py:470 tracker/models.py:1517
+#: tracker/models.py:470 tracker/models.py:1544
 #: tracker/templates/tracker/admin_user_list.html:32
 #: tracker/templates/tracker/admin_user_list.html:35
 msgid "Other contact"
@@ -904,7 +904,7 @@ msgstr "副主題"
 msgid "Subtopics"
 msgstr "副主題"
 
-#: tracker/models.py:829 tracker/views.py:752
+#: tracker/models.py:829 tracker/views.py:743
 msgid "grant"
 msgstr "授予"
 
@@ -1034,7 +1034,7 @@ msgid "Grants"
 msgstr "授予"
 
 #: tracker/models.py:986 tracker/models.py:1014 tracker/models.py:1210
-#: tracker/models.py:1413 tracker/views.py:678
+#: tracker/models.py:1440 tracker/views.py:669
 msgid "ticket"
 msgstr "案件"
 
@@ -1168,12 +1168,12 @@ msgstr ""
 msgid "account"
 msgstr ""
 
-#: tracker/models.py:1191 tracker/models.py:1611
+#: tracker/models.py:1191 tracker/models.py:1638
 msgid "date"
 msgstr "日期"
 
-#: tracker/models.py:1192 tracker/models.py:1213 tracker/models.py:1416
-#: tracker/models.py:1616
+#: tracker/models.py:1192 tracker/models.py:1213 tracker/models.py:1443
+#: tracker/models.py:1643
 msgid "amount"
 msgstr "金額"
 
@@ -1209,7 +1209,7 @@ msgstr "此支出的描述"
 msgid "Expediture amount in"
 msgstr "支出金額於"
 
-#: tracker/models.py:1215 tracker/models.py:1619
+#: tracker/models.py:1215 tracker/models.py:1646
 msgid "accounting info"
 msgstr "帳號資訊"
 
@@ -1217,7 +1217,7 @@ msgstr "帳號資訊"
 msgid "Accounting info, this is editable only through admin field"
 msgstr "帳號資訊僅可透過管理欄位編輯"
 
-#: tracker/models.py:1218 tracker/models.py:1418
+#: tracker/models.py:1218 tracker/models.py:1445
 msgid "wage"
 msgstr "報酬"
 
@@ -1249,398 +1249,402 @@ msgstr ""
 msgid "Explain why the co-financing was made. The source ticket and the target ticket show this text."
 msgstr ""
 
-#: tracker/models.py:1306
+#: tracker/models.py:1318
 #, python-brace-format
 msgid "Co-financing from ticket {ticket}"
 msgstr ""
 
-#: tracker/models.py:1309
+#: tracker/models.py:1321
 #, python-brace-format
 msgid "Co-financing from account {account}"
 msgstr ""
 
-#: tracker/models.py:1312
+#: tracker/models.py:1324
 #, python-brace-format
 msgid "Co-financing for ticket {ticket}"
 msgstr ""
 
-#: tracker/models.py:1333
+#: tracker/models.py:1345
 #: tracker/templates/tracker/global_expediture_import.html:23
 msgid "Ready"
 msgstr ""
 
-#: tracker/models.py:1336
+#: tracker/models.py:1348
 msgid "Already paid."
 msgstr ""
 
-#: tracker/models.py:1339
+#: tracker/models.py:1351
 msgid "Already imported."
 msgstr ""
 
-#: tracker/models.py:1342
+#: tracker/models.py:1354
 msgid "Payment type of this expenditure is not supported for import."
 msgstr ""
 
-#: tracker/models.py:1345
+#: tracker/models.py:1357
 msgid "Amount is not specified."
 msgstr ""
 
-#: tracker/models.py:1349
+#: tracker/models.py:1361
 msgid "Source account is not specified."
 msgstr ""
 
-#: tracker/models.py:1352
+#: tracker/models.py:1365
+msgid "This internal transfer is not a part of a co-financing."
+msgstr ""
+
+#: tracker/models.py:1368
 msgid "Receiver's bank account is not specified."
 msgstr ""
 
-#: tracker/models.py:1355
+#: tracker/models.py:1371
 msgid "Grant bank account is not specified."
 msgstr ""
 
-#: tracker/models.py:1357 tracker/templates/tracker/ticket_show_media.html:25
+#: tracker/models.py:1373 tracker/templates/tracker/ticket_show_media.html:25
 msgid "Unknown"
 msgstr "不明"
 
-#: tracker/models.py:1398
+#: tracker/models.py:1422
 #, python-format
 msgid "%(description)s (%(amount)s %(currency)s, %(state)s)"
 msgstr ""
 
-#: tracker/models.py:1407
+#: tracker/models.py:1431
 msgid "Ticket expediture"
 msgstr "案件支出"
 
-#: tracker/models.py:1408
+#: tracker/models.py:1432
 msgid "Ticket expeditures"
 msgstr "案件支出"
 
-#: tracker/models.py:1414
+#: tracker/models.py:1441
 msgid "Ticket this preexpediture belongs to"
 msgstr "此預先支出所屬的案件"
 
-#: tracker/models.py:1415
+#: tracker/models.py:1442
 msgid "Description of this preexpediture"
 msgstr "此預先支出的描述"
 
-#: tracker/models.py:1417
+#: tracker/models.py:1444
 msgid "Preexpediture amount in"
 msgstr "預先支出金額於"
 
-#: tracker/models.py:1421
+#: tracker/models.py:1448
 #, python-format
 msgid "%(description)s (%(amount)s %(currency)s)"
 msgstr "%(description)s (%(amount)s %(currency)s)"
 
-#: tracker/models.py:1425
+#: tracker/models.py:1452
 msgid "Ticket preexpediture"
 msgstr "案件預先支出"
 
-#: tracker/models.py:1426
+#: tracker/models.py:1453
 msgid "Ticket preexpeditures"
 msgstr "案件預先支出"
 
-#: tracker/models.py:1430
+#: tracker/models.py:1457
 msgid "uploader"
 msgstr "上傳者"
 
-#: tracker/models.py:1440 tracker/views.py:971
+#: tracker/models.py:1467 tracker/views.py:962
 msgid "We need a sane file name, such as my-invoice123.jpg"
 msgstr "我們需要明確的檔案名稱，例如 my-invoice123.jpg"
 
-#: tracker/models.py:1481
+#: tracker/models.py:1508
 msgid "Ignored acks"
 msgstr "已忽略的確認"
 
-#: tracker/models.py:1482
+#: tracker/models.py:1509
 msgid "Muted notifications"
 msgstr "關閉通知"
 
-#: tracker/models.py:1483
+#: tracker/models.py:1510
 msgid "Email language"
 msgstr "電子郵件語言"
 
-#: tracker/models.py:1485
+#: tracker/models.py:1512
 msgid "Display items"
 msgstr "顯示項目"
 
-#: tracker/models.py:1486
+#: tracker/models.py:1513
 msgid "How many items should we display in tables at once"
 msgstr "在表格上一次應顯示出多少個項目"
 
-#: tracker/models.py:1505
+#: tracker/models.py:1532
 msgid "Tracker user preference"
 msgstr "Tracker 使用者偏好設定"
 
-#: tracker/models.py:1506
+#: tracker/models.py:1533
 msgid "Tracker user preferences"
 msgstr "Tracker 使用者偏好設定"
 
-#: tracker/models.py:1511
+#: tracker/models.py:1538
 msgid "Username on mediawiki"
 msgstr "在 mediawiki 的使用者名稱"
 
-#: tracker/models.py:1512
+#: tracker/models.py:1539
 msgid "Chapter-issued username"
 msgstr ""
 
-#: tracker/models.py:1515 tracker/models.py:1605
+#: tracker/models.py:1542 tracker/models.py:1632
 #: tracker/templates/tracker/admin_user_list.html:30
 msgid "Bank account"
 msgstr "銀行帳戶"
 
-#: tracker/models.py:1516
+#: tracker/models.py:1543
 msgid "Bank account information for money transfers"
 msgstr "用於匯款的銀行帳戶資訊"
 
-#: tracker/models.py:1518
+#: tracker/models.py:1545
 msgid "Other contact such as wiki account; can be useful in case of topic administrators need to clarify some information"
 msgstr "其它像是 wiki 帳號的聯絡方式，在主題管理員需澄清一些信息時會很有用。"
 
-#: tracker/models.py:1519 tracker/templates/tracker/admin_user_list.html:33
+#: tracker/models.py:1546 tracker/templates/tracker/admin_user_list.html:33
 msgid "Other identification"
 msgstr "其它辨識"
 
-#: tracker/models.py:1520
+#: tracker/models.py:1547
 msgid "Address, or other identification information, so we know who are we sending money to"
 msgstr "地址或其它辨識資訊讓我們了解金錢是寄送給誰"
 
-#: tracker/models.py:1561 tracker/models.py:1606
+#: tracker/models.py:1588 tracker/models.py:1633
 #: tracker/templates/tracker/admin_user_list.html:31
 msgid "Bank accounts"
 msgstr ""
 
-#: tracker/models.py:1567
+#: tracker/models.py:1594
 msgid "Tracker profile"
 msgstr "Tracker 個人檔案"
 
-#: tracker/models.py:1568
+#: tracker/models.py:1595
 msgid "Tracker profiles"
 msgstr "Tracker 個人檔案"
 
-#: tracker/models.py:1585
+#: tracker/models.py:1612
 msgid "Account owner"
 msgstr ""
 
-#: tracker/models.py:1586
+#: tracker/models.py:1613
 msgid "Account name"
 msgstr ""
 
-#: tracker/models.py:1587
+#: tracker/models.py:1614
 msgid "Account prefix"
 msgstr ""
 
-#: tracker/models.py:1588 tracker/templates/tracker/bank_account_list.html:20
+#: tracker/models.py:1615 tracker/templates/tracker/bank_account_list.html:20
 #: tracker/views.py:366
 msgid "Account number"
 msgstr ""
 
-#: tracker/models.py:1589
+#: tracker/models.py:1616
 msgid "Account bank code"
 msgstr ""
 
-#: tracker/models.py:1590
+#: tracker/models.py:1617
 msgid "Deleted at"
 msgstr ""
 
-#: tracker/models.py:1612 tracker/models.py:1636
+#: tracker/models.py:1639 tracker/models.py:1663
 msgid "other party"
 msgstr "其他方"
 
-#: tracker/models.py:1613
+#: tracker/models.py:1640
 msgid "The other party; user who sent or received the payment"
 msgstr "其他方，發送或收到支付的使用者"
 
-#: tracker/models.py:1614
+#: tracker/models.py:1641
 msgid "other party (text)"
 msgstr "其他方（文字）"
 
-#: tracker/models.py:1615
+#: tracker/models.py:1642
 msgid "The other party; this text is used when user is not selected"
 msgstr "其他方，當未選擇使用者時使用此文字"
 
-#: tracker/models.py:1617
+#: tracker/models.py:1644
 msgid "Payment amount; Positive value means transaction to the user, negative is a transaction from the user"
 msgstr "支付金額，正數代表給使用者的交易；負數代表來自於使用者的交易"
 
-#: tracker/models.py:1618
+#: tracker/models.py:1645
 msgid "Description of this transaction"
 msgstr "此交易的描述"
 
-#: tracker/models.py:1619 tracker/templates/tracker/cluster_detail.html:19
+#: tracker/models.py:1646 tracker/templates/tracker/cluster_detail.html:19
 #: tracker/templates/tracker/ticket_common_detail.html:64
 #: tracker/templates/tracker/ticket_detail.html:34
 #: tracker/templates/tracker/ticket_expediture_import.html:58
-#: tracker/templates/tracker/user_detail.html:22 tracker/views.py:1941
+#: tracker/templates/tracker/user_detail.html:22 tracker/views.py:1932
 msgid "Accounting info"
 msgstr "帳號資訊"
 
-#: tracker/models.py:1620
+#: tracker/models.py:1647
 msgid "related tickets"
 msgstr "相關案件"
 
-#: tracker/models.py:1621
+#: tracker/models.py:1648
 msgid "Tickets this trackaction is related to"
 msgstr "此追蹤操作所相關的案件"
 
-#: tracker/models.py:1663
+#: tracker/models.py:1690
 msgid "Transaction"
 msgstr "交易"
 
-#: tracker/models.py:1664 tracker/templates/tracker/cluster_detail.html:18
+#: tracker/models.py:1691 tracker/templates/tracker/cluster_detail.html:18
 #: tracker/templates/tracker/ticket_detail.html:30
 #: tracker/templates/tracker/user_detail.html:19
 msgid "Transactions"
 msgstr "交易"
 
-#: tracker/models.py:1690
+#: tracker/models.py:1717
 msgid "comment"
 msgstr "註釋"
 
-#: tracker/models.py:1816
+#: tracker/models.py:1843
 #, python-format
 msgid "Comment <tt>%(comment)s</tt> was added to ticket <a href=\"%(ticket_url)s\">%(ticket)s</a> by user <tt>%(user)s</tt>"
 msgstr "使用者<tt>%(user)s</tt>已對案件<a href=\"%(ticket_url)s\">%(ticket)s</a>添加註釋<tt>%(comment)s</tt>"
 
-#: tracker/models.py:1847
+#: tracker/models.py:1874
 #, python-format
 msgid "User <tt>%(user)s</tt> created ticket <a href=\"%(ticket_url)s\">%(ticket)s</a> in topic <tt>%(topic)s</tt>."
 msgstr "使用者<tt>%(user)s</tt>已在主題<tt>%(topic)s</tt>建立案件<a href=\"%(ticket_url)s\">%(ticket)s</a>。"
 
-#: tracker/models.py:1863
+#: tracker/models.py:1890
 #, python-format
 msgid "User <tt>%(user)s</tt> changed supervisor notes of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "使用者<tt>%(user)s</tt>已更改案件<a href=\"%(ticket_url)s\">%(ticket)s</a>的督導記錄。"
 
-#: tracker/models.py:1883
+#: tracker/models.py:1910
 #, python-format
 msgid "User <tt>%(user)s</tt> changed description of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "使用者<tt>%(user)s</tt>已更改案件<a href=\"%(ticket_url)s\">%(ticket)s</a>的描述。"
 
-#: tracker/models.py:1886
+#: tracker/models.py:1913
 #, python-format
 msgid "User <tt>%(user)s</tt> changed name of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "使用者<tt>%(user)s</tt>已更改案件<a href=\"%(ticket_url)s\">%(ticket)s</a>的名稱。"
 
-#: tracker/models.py:1889
+#: tracker/models.py:1916
 #, python-format
 msgid "User <tt>%(user)s</tt> changed link to report of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "使用者<tt>%(user)s</tt>已更改案件<a href=\"%(ticket_url)s\">%(ticket)s</a>的回報連結。"
 
-#: tracker/models.py:1893
+#: tracker/models.py:1920
 #, python-format
 msgid "User <tt>%(user)s</tt> changed requested deposit of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "使用者<tt>%(user)s</tt>已更改案件<a href=\"%(ticket_url)s\">%(ticket)s</a>的請求存款。"
 
-#: tracker/models.py:1903
+#: tracker/models.py:1930
 #, python-format
 msgid "User <tt>%(user)s</tt> changed \"Is report mandatory?\" field of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "使用者<tt>%(user)s</tt>已更改案件<a href=\"%(ticket_url)s\">%(ticket)s</a>的「有需要回報嗎？」欄位。"
 
-#: tracker/models.py:1915
+#: tracker/models.py:1942
 #, python-format
 msgid "Ticket \"%(ticket)s\" was deleted by user %(user)s"
 msgstr "案件「%(ticket)s」已被使用者%(user)s給刪除"
 
-#: tracker/models.py:1932
+#: tracker/models.py:1959
 #, python-format
 msgid "User <tt>%(user)s</tt> added ack <tt>%(ack_type)s</tt> to ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "使用者<tt>%(user)s</tt>已對案件<a href=\"%(ticket_url)s\">%(ticket)s</a>添加確認<tt>%(ack_type)s</tt>。"
 
-#: tracker/models.py:1946
+#: tracker/models.py:1973
 #, python-format
 msgid "User <tt>%(user)s</tt> removed ack <tt>%(ack_type)s</tt> from ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>"
 msgstr "使用者<tt>%(user)s</tt>已從案件<a href=\"%(ticket_url)s\">%(ticket)s</a>移除確認<tt>%(ack_type)s</tt>。"
 
-#: tracker/models.py:1977
+#: tracker/models.py:2004
 #, python-format
 msgid "User <tt>%(user)s</tt> added planned expeditures <tt>%(expeditures)s</tt> to ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "使用者<tt>%(user)s</tt>已對案件<a href=\"%(ticket_url)s\">%(ticket)s</a>添加計劃支出<tt>%(expeditures)s</tt>。"
 
-#: tracker/models.py:1998
+#: tracker/models.py:2025
 #, python-format
 msgid "User <tt>%(user)s</tt> changed planned expediture from <tt>%(old_expediture)s</tt> to <tt>%(expeditures)s</tt> of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "使用者<tt>%(user)s</tt>已對案件<a href=\"%(ticket_url)s\">%(ticket)s</a>更改計劃支出從<tt>%(old_expediture)s</tt>成為<tt>%(expeditures)s</tt>。"
 
-#: tracker/models.py:2005
+#: tracker/models.py:2032
 #, python-format
 msgid "User <tt>%(user)s</tt> set planned expediture <tt>%(expeditures)s</tt> of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a> as wage."
 msgstr "使用者<tt>%(user)s</tt>已對案件<a href=\"%(ticket_url)s\">%(ticket)s</a>計劃支出<tt>%(expeditures)s</tt>設定為報酬。"
 
-#: tracker/models.py:2008
+#: tracker/models.py:2035
 #, python-format
 msgid "User <tt>%(user)s</tt> set planned expediture <tt>%(expeditures)s</tt> of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a> as not wage."
 msgstr "使用者<tt>%(user)s</tt>已對案件<a href=\"%(ticket_url)s\">%(ticket)s</a>計劃支出<tt>%(expeditures)s</tt>設定為非報酬。"
 
-#: tracker/models.py:2025
+#: tracker/models.py:2052
 #, python-format
 msgid "User <tt>%(user)s</tt> removed planned expediture <tt>%(expediture)s</tt> from ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "使用者<tt>%(user)s</tt>已從案件<a href=\"%(ticket_url)s\">%(ticket)s</a>移除計劃支出<tt>%(expediture)s</tt>。"
 
-#: tracker/models.py:2046
+#: tracker/models.py:2073
 #, python-format
 msgid "User <tt>%(user)s</tt> added real expeditures <tt>%(expeditures)s</tt> to ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "使用者<tt>%(user)s</tt>已對案件<a href=\"%(ticket_url)s\">%(ticket)s</a>添加實際支出<tt>%(expeditures)s</tt>。"
 
-#: tracker/models.py:2067
+#: tracker/models.py:2094
 #, python-format
 msgid "User <tt>%(user)s</tt> changed real expediture from <tt>%(old_expediture)s</tt> to <tt>%(expeditures)s</tt> of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "使用者<tt>%(user)s</tt>已對案件<a href=\"%(ticket_url)s\">%(ticket)s</a>更改實際支出從<tt>%(old_expediture)s</tt>成為<tt>%(expeditures)s</tt>。"
 
-#: tracker/models.py:2073
+#: tracker/models.py:2100
 #, python-format
 msgid "User <tt>%(user)s</tt> set real expediture <tt>%(expeditures)s</tt> of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a> as paid."
 msgstr "使用者<tt>%(user)s</tt>已對案件<a href=\"%(ticket_url)s\">%(ticket)s</a>實際支出<tt>%(expeditures)s</tt>設定為已付款。"
 
-#: tracker/models.py:2076
+#: tracker/models.py:2103
 #, python-format
 msgid "User <tt>%(user)s</tt> set real expediture <tt>%(expeditures)s</tt> of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a> as not paid."
 msgstr "使用者<tt>%(user)s</tt>已對案件<a href=\"%(ticket_url)s\">%(ticket)s</a>實際支出<tt>%(expeditures)s</tt>設定為未付款。"
 
-#: tracker/models.py:2081
+#: tracker/models.py:2108
 #, python-format
 msgid "User <tt>%(user)s</tt> set real expediture <tt>%(expeditures)s</tt> of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a> as wage."
 msgstr "使用者<tt>%(user)s</tt>已對案件<a href=\"%(ticket_url)s\">%(ticket)s</a>實際支出<tt>%(expeditures)s</tt>設定為報酬。"
 
-#: tracker/models.py:2084
+#: tracker/models.py:2111
 #, python-format
 msgid "User <tt>%(user)s</tt> set real expediture <tt>%(expeditures)s</tt> of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a> as not wage."
 msgstr "使用者<tt>%(user)s</tt>已對案件<a href=\"%(ticket_url)s\">%(ticket)s</a>實際支出<tt>%(expeditures)s</tt>設定為非報酬。"
 
-#: tracker/models.py:2100
+#: tracker/models.py:2127
 #, python-format
 msgid "User <tt>%(user)s</tt> removed real expeditures <tt>%(expeditures)s</tt> from ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "使用者<tt>%(user)s</tt>已從案件<a href=\"%(ticket_url)s\">%(ticket)s</a>移除實際支出<tt>%(expeditures)s</tt>。"
 
-#: tracker/models.py:2114
+#: tracker/models.py:2141
 #, python-format
 msgid "User <tt>%(user)s</tt> added media to ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "使用者<tt>%(user)s</tt>已添加媒體給案件<a href=\"%(ticket_url)s\">%(ticket)s</a>。"
 
-#: tracker/models.py:2117
+#: tracker/models.py:2144
 #, python-format
 msgid "User <tt>%(user)s</tt> changed media of ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "使用者<tt>%(user)s</tt>已更改案件<a href=\"%(ticket_url)s\">%(ticket)s</a>的媒體。"
 
-#: tracker/models.py:2131
+#: tracker/models.py:2158
 #, python-format
 msgid "User <tt>%(user)s</tt> removed media from ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "使用者<tt>%(user)s</tt>已從案件<a href=\"%(ticket_url)s\">%(ticket)s</a>移除媒體。"
 
-#: tracker/models.py:2144 tracker/models.py:2164
+#: tracker/models.py:2171 tracker/models.py:2191
 msgid "no description"
 msgstr "沒有描述"
 
-#: tracker/models.py:2148
+#: tracker/models.py:2175
 #, python-format
 msgid "User <tt>%(user)s</tt> added document <tt>%(document_filename)s (%(document_description)s)</tt> to ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>"
 msgstr "使用者<tt>%(user)s</tt>已對案件<a href=\"%(ticket_url)s\">%(ticket)s</a>添加文件<tt>%(document_filename)s (%(document_description)s)</tt>"
 
-#: tracker/models.py:2150
+#: tracker/models.py:2177
 #, python-format
 msgid "User <tt>%(user)s</tt> changed document <tt>%(document_filename)s</tt> assigned to ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>."
 msgstr "使用者<tt>%(user)s</tt>已將文件<tt>%(document_filename)s</tt>分配給案件<a href=\"%(ticket_url)s\">%(ticket)s</a>"
 
-#: tracker/models.py:2167
+#: tracker/models.py:2194
 #, python-format
 msgid "User <tt>%(user)s</tt> removed document <tt>%(document_filename)s (%(document_description)s)</tt> from ticket <a href=\"%(ticket_url)s\">%(ticket)s</a>"
 msgstr "使用者<tt>%(user)s</tt>已移除來自案件<a href=\"%(ticket_url)s\">%(ticket)s</a>的文件<tt>%(document_filename)s (%(document_description)s)</tt>"
@@ -1678,8 +1682,8 @@ msgid "add new ack"
 msgstr "添加新的確認"
 
 #: tracker/templates/admin/tracker/ticket/change_form.html:14
-#: tracker/templates/tracker/ticket_common_detail.html:7 tracker/views.py:1939
-#: tracker/views.py:1948 tracker/views.py:1958
+#: tracker/templates/tracker/ticket_common_detail.html:7 tracker/views.py:1930
+#: tracker/views.py:1939 tracker/views.py:1949
 msgid "Ticket ID"
 msgstr "案件 ID"
 
@@ -1691,21 +1695,21 @@ msgstr "核准"
 msgid "ADD ACK"
 msgstr "添加確認"
 
-#: tracker/templates/admin/tracker/ticket/change_form.html:50
+#: tracker/templates/admin/tracker/ticket/change_form.html:52
 msgid "Ticket documents"
 msgstr "案件文件"
 
-#: tracker/templates/admin/tracker/ticket/change_form.html:53
+#: tracker/templates/admin/tracker/ticket/change_form.html:55
 #: tracker/templates/tracker/edit_ticket.html:20
 #: tracker/templates/tracker/ticket_detail.html:18
 msgid "edit ticket documents"
 msgstr "編輯案件文件"
 
-#: tracker/templates/admin/tracker/ticket/change_form.html:60
+#: tracker/templates/admin/tracker/ticket/change_form.html:62
 msgid "There are no documents uploaded for this ticket."
 msgstr "此案件沒有文件上傳。"
 
-#: tracker/templates/admin/tracker/ticket/change_form.html:63
+#: tracker/templates/admin/tracker/ticket/change_form.html:65
 #: tracker/templates/tracker/ticket_detail.html:64
 #, python-format
 msgid "There is 1 document uploaded."
@@ -1713,8 +1717,7 @@ msgid_plural "There are %(counter)s documents uploaded."
 msgstr[0] "已上傳 1 個文件。"
 
 #: tracker/templates/admin/tracker/ticket/expediture.html:7
-#: tracker/templates/admin/tracker/ticket/tabular.html:76
-#: tracker/templates/admin/tracker/ticket/tabular.html:86
+#: tracker/templates/admin/tracker/ticket/preexpediture.html:7
 #: tracker/templates/tracker/dumpaccounts/index.html:17
 #: tracker/templates/tracker/grant_table.html:34
 #: tracker/templates/tracker/topic_table.html:38
@@ -1723,27 +1726,9 @@ msgid "Total"
 msgstr "總計"
 
 #: tracker/templates/admin/tracker/ticket/expediture.html:10
-#: tracker/templates/admin/tracker/ticket/tabular.html:95
 #: tracker/templates/tracker/dumpaccounts/index.html:28
 msgid "Accepted"
 msgstr "已接受"
-
-#: tracker/templates/admin/tracker/ticket/tabular.html:20
-msgid "Delete?"
-msgstr "刪除？"
-
-#: tracker/templates/admin/tracker/ticket/tabular.html:34
-#: tracker/templates/tracker/admin_index_override.html:27
-msgid "Change"
-msgstr "變更"
-
-#: tracker/templates/admin/tracker/ticket/tabular.html:34
-msgid "View"
-msgstr "檢視"
-
-#: tracker/templates/admin/tracker/ticket/tabular.html:36
-msgid "View on site"
-msgstr "在網站上檢視"
 
 #: tracker/templates/notification/notification_html.html:4
 msgid "List of new tickets"
@@ -1827,6 +1812,10 @@ msgstr "%(name)s"
 msgid "Add"
 msgstr "添加"
 
+#: tracker/templates/tracker/admin_index_override.html:27
+msgid "Change"
+msgstr "變更"
+
 #: tracker/templates/tracker/admin_index_override.html:39
 #: tracker/templates/tracker/user_list.html:4
 #: tracker/templates/tracker/user_list.html:8
@@ -1854,15 +1843,15 @@ msgid "Home"
 msgstr "首頁"
 
 #: tracker/templates/tracker/admin_user_list.html:25
-#: tracker/templates/tracker/user_details_change.html:12 tracker/views.py:1953
+#: tracker/templates/tracker/user_details_change.html:12 tracker/views.py:1944
 msgid "Username"
 msgstr "使用者名稱"
 
-#: tracker/templates/tracker/admin_user_list.html:28 tracker/views.py:1953
+#: tracker/templates/tracker/admin_user_list.html:28 tracker/views.py:1944
 msgid "First name"
 msgstr "名"
 
-#: tracker/templates/tracker/admin_user_list.html:29 tracker/views.py:1953
+#: tracker/templates/tracker/admin_user_list.html:29 tracker/views.py:1944
 msgid "Last name"
 msgstr "姓"
 
@@ -1989,9 +1978,9 @@ msgstr "使用者"
 #: tracker/templates/tracker/expediture_formset.html:15
 #: tracker/templates/tracker/ticket_common_detail.html:30
 #: tracker/templates/tracker/ticket_detail.html:34
-#: tracker/templates/tracker/user_detail.html:22 tracker/views.py:1920
-#: tracker/views.py:1925 tracker/views.py:1930 tracker/views.py:1939
-#: tracker/views.py:1948
+#: tracker/templates/tracker/user_detail.html:22 tracker/views.py:1911
+#: tracker/views.py:1916 tracker/views.py:1921 tracker/views.py:1930
+#: tracker/views.py:1939
 msgid "Description"
 msgstr "說明"
 
@@ -3197,7 +3186,7 @@ msgstr ""
 msgid "Ticket %(ticket_id)s confirmation \"%(confirmation)s\" has been added."
 msgstr "案件%(ticket_id)s確認「%(confirmation)s」已添加。"
 
-#: tracker/views.py:177 tracker/views.py:1970
+#: tracker/views.py:177 tracker/views.py:1961
 msgid "You cannot edit this"
 msgstr "您不能編輯這個"
 
@@ -3242,235 +3231,235 @@ msgstr ""
 msgid "Constant symbol"
 msgstr ""
 
-#: tracker/views.py:493 tracker/views.py:496
+#: tracker/views.py:484 tracker/views.py:487
 msgid "You cannot edit this expenditure."
 msgstr ""
 
-#: tracker/views.py:560
+#: tracker/views.py:551
 msgid "We've updated your preferences"
 msgstr "我們已更新您的偏好設定"
 
-#: tracker/views.py:602
+#: tracker/views.py:593
 msgid "Please enter your password to confirm the deactivation of your account."
 msgstr "請輸入您的密碼來確認停用您的帳號。"
 
-#: tracker/views.py:617
+#: tracker/views.py:608
 msgid "Account deactivation"
 msgstr "帳號停用"
 
-#: tracker/views.py:624
+#: tracker/views.py:615
 msgid "Your account has been deactivated."
 msgstr "您的帳號已停用。"
 
-#: tracker/views.py:627
+#: tracker/views.py:618
 msgid "Password is incorrect."
 msgstr "密碼不正確。"
 
-#: tracker/views.py:659
+#: tracker/views.py:650
 #, python-format
 msgid "Ticket's %s watching settings are changed."
 msgstr "案件的%s監視設定已更改。"
 
-#: tracker/views.py:708
+#: tracker/views.py:699
 #, python-format
 msgid "Topic's %s watching settings are changed."
 msgstr "主題的%s監視設定已更改。"
 
-#: tracker/views.py:738
+#: tracker/views.py:729
 #, python-format
 msgid "%s's watching settings are changed."
 msgstr "%s的監視設定已更改。"
 
-#: tracker/views.py:784
+#: tracker/views.py:775
 #, python-format
 msgid "Ticket %s is created"
 msgstr "案件%s已建立"
 
-#: tracker/views.py:832 tracker/views.py:956
+#: tracker/views.py:823 tracker/views.py:947
 msgid "One or more fields are invalid. Check them to get more information."
 msgstr "一個或多個欄位無效，請檢查它們來取得更多資訊。"
 
-#: tracker/views.py:843
+#: tracker/views.py:834
 msgid "I confirm the above"
 msgstr "我已確認以上內容"
 
-#: tracker/views.py:850
+#: tracker/views.py:841
 msgid "You cannot add statutory declaration to a ticket that does not support it."
 msgstr "您不能對案件添加不支援的法定聲明。"
 
-#: tracker/views.py:852
+#: tracker/views.py:843
 msgid "You cannot use this view to add a statutory declaration to a ticket you created. Use edit ticket button for this."
 msgstr "您不可用此視角來添加法定聲明至您建立的案件，應該用編輯案件按鈕。"
 
-#: tracker/views.py:859
+#: tracker/views.py:850
 msgid "You successfully added a statutory declaration to this ticket."
 msgstr "您已成功對此案件添加法定聲明。"
 
-#: tracker/views.py:862
+#: tracker/views.py:853
 msgid "You successfully removed a statutory declaration from this ticket."
 msgstr "您已成功從案件移除法定聲明。"
 
-#: tracker/views.py:888 tracker/views.py:899
+#: tracker/views.py:879 tracker/views.py:890
 msgid "You cannot edit this ticket"
 msgstr "您不能編輯此案件"
 
-#: tracker/views.py:935
+#: tracker/views.py:926
 #, python-format
 msgid "Ticket %s saved."
 msgstr "案件%s已儲存。"
 
-#: tracker/views.py:970
+#: tracker/views.py:961
 msgid "file"
 msgstr "檔案"
 
-#: tracker/views.py:1000
+#: tracker/views.py:991
 msgid "You cannot edit this ticket documents, as it's no longer editable"
 msgstr "因不再可編輯緣故，您無法編輯此案件文件"
 
-#: tracker/views.py:1009
+#: tracker/views.py:1000
 msgid "You cannot see this ticket's documents."
 msgstr "您不能查看此案件的文件。"
 
-#: tracker/views.py:1036
+#: tracker/views.py:1027
 #, python-format
 msgid "Document changes for ticket %s saved."
 msgstr "已儲存用於案件%s的文件更改。"
 
-#: tracker/views.py:1059
+#: tracker/views.py:1050
 msgid "There is already a document with that name. Please try to reupload with a different name."
 msgstr "已經有這樣名稱的文件，請用別的名稱來重新上傳。"
 
-#: tracker/views.py:1071
+#: tracker/views.py:1062
 #, python-format
 msgid "File %(filename)s has been saved."
 msgstr "檔案%(filename)s已儲存。"
 
-#: tracker/views.py:1235
+#: tracker/views.py:1226
 msgid "Your details have been saved."
 msgstr "已儲存您的詳情。"
 
-#: tracker/views.py:1274
+#: tracker/views.py:1265
 msgid "Bank account was succesfully created."
 msgstr ""
 
-#: tracker/views.py:1290
+#: tracker/views.py:1281
 msgid "Bank account was successfully removed."
 msgstr ""
 
-#: tracker/views.py:1737
+#: tracker/views.py:1728
 msgid "You must be staffer in order to export users"
 msgstr "您必須是成員才能匯出使用者"
 
-#: tracker/views.py:1739
+#: tracker/views.py:1730
 msgid "You must fill the form validly"
 msgstr "您必須要正確地填寫表單"
 
-#: tracker/views.py:1758
+#: tracker/views.py:1749
 #, python-format
 msgid "You do not have permission to import more than %(input_row_limit)s rows. First %(input_row_limit)s rows have already been imported."
 msgstr "您沒有權限來匯入超過 %(input_row_limit)s 列。前 %(input_row_limit)s 個列已有匯入。"
 
-#: tracker/views.py:1785
+#: tracker/views.py:1776
 msgid "You must be a staffer in order to be able to import topics."
 msgstr "您必須是成員才能匯入主題。"
 
-#: tracker/views.py:1818
+#: tracker/views.py:1809
 msgid "You must be a staffer in order to be able to import grants."
 msgstr "您必須是成員才能匯入授予。"
 
-#: tracker/views.py:1848 tracker/views.py:1862
+#: tracker/views.py:1839 tracker/views.py:1853
 msgid "You can't add preexpenses to a ticket that you did not create."
 msgstr "您不能對您尚未創建的案件添加預先費用。"
 
-#: tracker/views.py:1886
+#: tracker/views.py:1877
 msgid "You can't add media items to a ticket that you did not create."
 msgstr "您不能添加媒體項目到您尚未創建的案件裡。"
 
-#: tracker/views.py:1892
+#: tracker/views.py:1883
 msgid "You must be a superuser in order to be able to import users."
 msgstr "您必須是超級使用者才能匯入使用者。"
 
-#: tracker/views.py:1910
+#: tracker/views.py:1901
 msgid "The form has returned strange values. Please contact the systemadmin and tell him what you tried to do."
 msgstr "表單回傳異常數值，請聯絡系統管理員並告知您所嘗試做出的行為。"
 
-#: tracker/views.py:1912
+#: tracker/views.py:1903
 msgid "Your CSV file was imported."
 msgstr "您的 CSV 檔案已匯入。"
 
-#: tracker/views.py:1920
+#: tracker/views.py:1911
 msgid "Name of a ticket"
 msgstr "案件名稱"
 
-#: tracker/views.py:1920 tracker/views.py:1925
+#: tracker/views.py:1911 tracker/views.py:1916
 msgid "Name of a topic"
 msgstr "主題名稱"
 
-#: tracker/views.py:1925
+#: tracker/views.py:1916
 msgid "Name of a grant"
 msgstr "授予名稱"
 
-#: tracker/views.py:1925
+#: tracker/views.py:1916
 msgid "Form description"
 msgstr "表單描述"
 
-#: tracker/views.py:1930
+#: tracker/views.py:1921
 msgid "Full name"
 msgstr "全名"
 
-#: tracker/views.py:1930
+#: tracker/views.py:1921
 msgid "Short name"
 msgstr "簡稱"
 
-#: tracker/views.py:1930
+#: tracker/views.py:1921
 msgid "Slug"
 msgstr "Slug"
 
-#: tracker/views.py:1953
+#: tracker/views.py:1944
 msgid "Password"
 msgstr "密碼"
 
-#: tracker/views.py:1977
+#: tracker/views.py:1968
 msgid "Preexpeditures were succesfully copied to expeditures."
 msgstr "預先支出成功複製到支出。"
 
-#: tracker/views.py:1993
+#: tracker/views.py:1984
 msgid "Executing API call with any action than whitelisted is prohibited."
 msgstr "禁止不在白名單內執行任何 API 呼叫的操作。"
 
-#: tracker/views.py:2004
+#: tracker/views.py:1995
 msgid "No media to show are available"
 msgstr "沒有可顯示的媒體"
 
-#: tracker/views.py:2024
+#: tracker/views.py:2015
 msgid "Updating of medias for this ticket was successfully scheduled."
 msgstr "已成功安排用於此案件的媒體更新。"
 
-#: tracker/views.py:2029
+#: tracker/views.py:2020
 msgid "List of media was successfully updated"
 msgstr "媒體清單更新成功"
 
-#: tracker/views.py:2034
+#: tracker/views.py:2025
 msgid "There was an error while processing your request"
 msgstr "在處理您的請求時發生錯誤。"
 
-#: tracker/views.py:2068
+#: tracker/views.py:2059
 msgid "Import status was successfully cleared."
 msgstr ""
 
-#: tracker/views.py:2070
+#: tracker/views.py:2061
 msgid "Cannot revert import: missing import info."
 msgstr ""
 
-#: tracker/views.py:2160
+#: tracker/views.py:2151
 msgid "Invalid or past execution date selected."
 msgstr ""
 
-#: tracker/views.py:2167
+#: tracker/views.py:2158
 msgid "No valid expenditures selected for import."
 msgstr ""
 
-#: tracker/views.py:2173
+#: tracker/views.py:2164
 #, python-brace-format
 msgid "Successfully sent {} payments to Fio API."
 msgstr ""
